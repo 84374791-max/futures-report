@@ -1,962 +1,932 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>期货报告 · v2.1</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #F3F5F8;
-  --surface: #FFFFFF;
-  --surface-alt: #F8FAFC;
-  --surface-hover: #F1F5F9;
-  --header-bg: rgba(255, 255, 255, 0.90);
-  --header-border: #E2E8F0;
-  --ink: #0B1220;
-  --ink2: #334155;
-  --mute: #64748B;
-  --subtle: #94A3B8;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 10px 28px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>期货品种研究报告｜最新报告</title>
+  <style>
+    :root {
+      --paper: oklch(97.2% 0.008 250);
+      --paper-2: oklch(94.5% 0.012 250);
+      --ink: oklch(22% 0.024 250);
+      --ink-soft: oklch(42% 0.02 250);
+      --ink-faint: oklch(58% 0.016 250);
+      --navy: oklch(28% 0.055 250);
+      --navy-2: oklch(21% 0.045 250);
+      --line: oklch(86% 0.012 250);
+      --line-strong: oklch(76% 0.016 250);
+      --accent: oklch(48% 0.09 245);
+      --bull: oklch(56% 0.19 28);
+      --bull-bg: oklch(94% 0.04 28);
+      --bear: oklch(50% 0.13 155);
+      --bear-bg: oklch(93% 0.035 155);
+      --warn: oklch(67% 0.11 72);
+      --gold: oklch(72% 0.09 80);
+      --shadow: 0 18px 45px oklch(25% 0.03 250 / 0.08);
+      --sidebar-w: 13rem;
+      --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --space-1: 0.5rem;
+      --space-2: 0.75rem;
+      --space-3: 1rem;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --space-6: 3rem;
+      --space-7: 4.5rem;
+      --space-8: 6.5rem;
+    }
 
-  /* 考究的金融红涨绿跌（白天模式 · AAA级对比） */
-  --bull: #C81E1E;
-  --bull-bg: #FFF1F2;
-  --bull-border: #FECDD3;
-  --bull-bar: #DC2626;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 82% 4%, oklch(92% 0.025 245 / 0.55), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--gold); color: var(--navy-2); }
 
-  --bear: #057A55;
-  --bear-bg: #ECFDF5;
-  --bear-border: #A7F3D0;
-  --bear-bar: #059669;
+    /* 桌面端固定侧栏 */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      width: var(--sidebar-w);
+      height: 100vh;
+      padding: 1.35rem 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      color: oklch(96% 0.008 250);
+      background:
+        linear-gradient(180deg, oklch(29% 0.055 250) 0%, var(--navy-2) 100%);
+      border-right: 1px solid oklch(38% 0.04 250);
+    }
+    .brand { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.55rem; align-items: center; margin-bottom: 1.6rem; }
+    .brand-mark {
+      width: 2.2rem; height: 2.2rem;
+      display: grid; place-items: center;
+      border: 1px solid oklch(72% 0.08 80 / 0.6);
+      border-radius: 0.7rem;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1rem;
+      letter-spacing: -0.05em;
+    }
+    .brand-title { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
+    .brand-sub { margin-top: 0.1rem; font-size: 0.58rem; color: oklch(80% 0.015 250); letter-spacing: 0.1em; }
 
-  --watch: #B45309;
-  --watch-bg: #FFFBEB;
-  --watch-border: #FDE68A;
-  --watch-bar: #D97706;
+    .nav { flex: 1; overflow-y: auto; padding-right: 0.15rem; scrollbar-width: thin; }
+    .nav::-webkit-scrollbar { width: 4px; }
+    .nav::-webkit-scrollbar-thumb { background: oklch(55% 0.04 250); border-radius: 999px; }
+    .nav-group + .nav-group { margin-top: 1.1rem; }
+    .nav-label {
+      margin: 0 0 0.35rem 0.45rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: oklch(72% 0.02 250);
+      text-transform: uppercase;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.1rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 0.55rem;
+      color: oklch(88% 0.012 250);
+      font-size: 0.78rem;
+      transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+    }
+    .nav-link:hover { background: oklch(38% 0.05 250 / 0.55); transform: translateX(2px); }
+    .nav-link.active {
+      background: oklch(88% 0.02 250 / 0.12);
+      color: oklch(99% 0.005 250);
+      box-shadow: inset 2px 0 0 var(--gold);
+    }
+    .nav-dot { width: 0.36rem; height: 0.36rem; border-radius: 50%; background: oklch(55% 0.03 250); flex: none; }
+    .nav-link.active .nav-dot { background: var(--gold); }
+    .nav-link.bull .nav-dot { background: var(--bull); }
+    .nav-link.bear .nav-dot { background: var(--bear); }
+    .nav-link.neutral .nav-dot { background: var(--ink-faint); }
 
-  --insuff: #475569;
-  --insuff-bg: #F1F5F9;
-  --insuff-border: #E2E8F0;
-}
+    .side-foot { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid oklch(42% 0.035 250); }
+    .side-meta { font-size: 0.62rem; line-height: 1.5; color: oklch(76% 0.015 250); }
+    .side-meta strong { color: oklch(96% 0.008 250); font-weight: 600; }
+    .side-tag {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      margin-top: 0.45rem; padding: 0.2rem 0.45rem;
+      border: 1px solid oklch(55% 0.06 250); border-radius: 999px;
+      font-size: 0.58rem; color: oklch(82% 0.02 250);
+    }
 
-html.dark {
-  --bg: #070B14;
-  --surface: #0F172A;
-  --surface-alt: #162033;
-  --surface-hover: #1E293B;
-  --header-bg: rgba(7, 11, 20, 0.88);
-  --header-border: rgba(148, 163, 184, 0.14);
-  --ink: #F8FAFC;
-  --ink2: #CBD5E1;
-  --mute: #94A3B8;
-  --subtle: #64748B;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.26);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.28);
+    .mobile-topbar, .drawer-backdrop { display: none; }
 
-  /* 暗夜终端高辨识度红涨绿跌 */
-  --bull: #FB7185;
-  --bull-bg: rgba(225, 29, 72, 0.14);
-  --bull-border: rgba(251, 113, 133, 0.32);
-  --bull-bar: #F43F5E;
+    .content { min-height: 100vh; margin-left: var(--sidebar-w); }
+    .wrap { max-width: 90rem; margin: 0 auto; padding: 0.9rem clamp(1rem, 2.4vw, 2.75rem) 3rem; }
 
-  --bear: #34D399;
-  --bear-bg: rgba(16, 185, 129, 0.14);
-  --bear-border: rgba(52, 211, 153, 0.32);
-  --bear-bar: #10B981;
+    .utility-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.45rem; }
+    .eyebrow { font-size: 0.58rem; letter-spacing: 0.18em; color: var(--accent); font-weight: 700; }
+    .date-line { font-size: 0.66rem; color: var(--ink-faint); }
 
-  --watch: #FBBF24;
-  --watch-bg: rgba(245, 158, 11, 0.14);
-  --watch-border: rgba(251, 191, 36, 0.32);
-  --watch-bar: #F59E0B;
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.3vw, 2.15rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 650;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .lead { display: none; }
+    .notice { display: none; }
 
-  --insuff: #94A3B8;
-  --insuff-bg: rgba(51, 65, 85, 0.45);
-  --insuff-border: rgba(148, 163, 184, 0.18);
-}
+    .hero-side { display: grid; gap: 0.5rem; }
+    .print-card {
+      width: auto;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      box-shadow: none;
+    }
+    .print-card h3, .print-card p, .print-hint { display: none !important; }
+    .print-card .btn { min-height: 1.9rem; padding: 0.25rem 0.7rem; font-size: 0.72rem; border-radius: 0.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      min-height: 2.75rem; padding: 0.6rem 1rem;
+      border: 1px solid var(--navy); border-radius: 0.7rem;
+      background: var(--navy); color: oklch(98% 0.005 250);
+      font-size: 0.9rem; font-weight: 650; cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px oklch(25% 0.03 250 / 0.16); background: var(--accent); }
+    .btn.secondary { background: transparent; color: var(--navy); border-color: var(--line-strong); }
+    .btn.secondary:hover { background: oklch(94% 0.012 250); }
+    .btn svg { width: 1rem; height: 1rem; flex: none; }
+    .print-hint { margin-top: 0.65rem !important; font-size: 0.72rem !important; color: var(--ink-faint) !important; }
 
-*, *::before, *::after { box-sizing: border-box; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 0.55rem;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+    .stat { padding: 0.45rem 0.75rem; background: oklch(98.5% 0.004 250); }
+    .stat b { display: block; font-family: var(--serif); font-size: 1.18rem; line-height: 1.1; letter-spacing: -0.04em; }
+    .stat span { display: block; margin-top: 0.05rem; font-size: 0.62rem; color: var(--ink-faint); letter-spacing: 0.04em; }
+    .stat.bull b { color: var(--bull); }
+    .stat.bear b { color: var(--bear); }
 
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.28s ease, color 0.28s ease;
-  overflow-x: hidden;
-}
+    section { scroll-margin-top: 0.75rem; }
+    .section { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.75rem; }
+    .section-num { font-family: var(--serif); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.2; letter-spacing: -0.03em; }
+    .section-head p { margin: 0 0 0 auto; max-width: 46ch; color: var(--ink-faint); font-size: 0.68rem; text-align: right; }
 
-.mono {
-  font-family: 'IBM Plex Mono', monospace;
-  font-variant-numeric: tabular-nums;
-}
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr); gap: 1.25rem; align-items: start; }
+    .guide-steps { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.75rem; padding: 0.85rem 1rem; background: oklch(99% 0.003 250); }
+    .step i {
+      display: grid; place-items: center; width: 2rem; height: 2rem;
+      font-family: var(--serif); font-style: normal; color: var(--accent);
+      border: 1px solid var(--line-strong); border-radius: 50%;
+      font-size: 0.78rem;
+    }
+    .step h4 { margin: 0 0 0.15rem; font-size: 0.9rem; }
+    .step p { margin: 0; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.5; }
+    .guide-aside { padding: 1rem; border-top: 3px solid var(--gold); background: var(--paper-2); }
+    .guide-aside h3 { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.05rem; }
+    .guide-aside ul { margin: 0; padding-left: 1rem; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.6; }
 
-.glass-header {
-  background: var(--header-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--header-border);
-}
+    .snapshot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; align-items: stretch; }
+    .variety {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 15.5rem;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: oklch(99% 0.004 250);
+      box-shadow: 0 10px 24px oklch(25% 0.03 250 / 0.05);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .variety:hover { transform: translateY(-2px); box-shadow: 0 16px 32px oklch(25% 0.03 250 / 0.09); border-color: var(--line-strong); }
+    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.45rem; align-items: center; }
+    .variety-index { font-family: var(--serif); font-size: 1.55rem; line-height: 0.9; color: var(--line-strong); letter-spacing: -0.08em; }
+    .variety-kicker { font-size: 0.54rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
+    .variety h3 { margin: 0.1rem 0 0.05rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.04em; }
+    .variety-code { font-size: 0.58rem; color: var(--ink-faint); }
+    .direction {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      min-width: 5rem; padding: 0.32rem 0.48rem;
+      border: 1px solid currentColor; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; justify-content: center;
+      white-space: nowrap;
+    }
+    .direction svg { width: 0.8rem; height: 0.8rem; }
+    .direction.bull { color: var(--bull); background: var(--bull-bg); }
+    .direction.bear { color: var(--bear); background: var(--bear-bg); }
+    .direction.neutral { color: var(--ink-soft); background: oklch(95% 0.005 250); }
+    .direction.watch {
+      color: oklch(50% 0.15 40); background: oklch(93% 0.05 55); border-width: 1.5px;
+      font-weight: 900; box-shadow: 0 1px 0 oklch(70% 0.12 45 / 0.35);
+    }
+    .direction.pending { color: var(--ink-faint); background: oklch(95.5% 0.004 250); font-weight: 700; }
 
-.card-surface {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-  position: relative;
-  overflow: hidden;
-}
+    .variety-body { display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .variety-body > div { display: contents; }
+    .guide-summary { order: 1; padding-left: 0.6rem; border-left: 2px solid var(--navy); }
+    .guide-summary h4 { margin: 0 0 0.15rem; font-family: var(--sans); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); }
+    .guide-summary p {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tag-row { order: 2; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .tag { padding: 0.1rem 0.42rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.58rem; color: var(--ink-soft); background: oklch(99% 0.003 250); }
+    .tag-watch { color: oklch(48% 0.17 38); background: oklch(93% 0.06 55); border-color: oklch(78% 0.1 50); font-weight: 800; }
+    .data-panel { order: 3; padding: 0.5rem 0.55rem; background: oklch(94.5% 0.012 250 / 0.72); border: 1px solid var(--line); }
+    .data-panel h4 { display: none; }
+    .trade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+    .trade-cell { padding: 0.4rem 0.2rem; border: 1px solid var(--line); border-radius: 0.5rem; background: oklch(99% 0.003 250); text-align: center; }
+    .trade-cell span { display: block; font-size: 0.56rem; color: var(--ink-faint); white-space: nowrap; }
+    .trade-cell strong {
+      display: block; margin-top: 0.16rem; font-size: 0.88rem; letter-spacing: -0.02em;
+      font-weight: 900; font-variant-numeric: tabular-nums;
+    }
+    .trade-cell.entry { border-color: oklch(80% 0.06 250); background: oklch(95% 0.03 250); }
+    .trade-cell.entry strong { color: oklch(35% 0.11 250); }
+    .trade-cell.stop { border-color: oklch(82% 0.08 55); background: oklch(95% 0.04 55); }
+    .trade-cell.stop strong { color: oklch(49% 0.16 40); }
+    .trade-cell.target { border-color: oklch(82% 0.06 155); background: oklch(95% 0.03 155); }
+    .trade-cell.target strong { color: oklch(38% 0.11 155); }
+    .trade-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.55rem; margin-top: 0.35rem; font-size: 0.58rem; color: var(--ink-soft); }
+    .trade-meta b { color: var(--ink); font-weight: 700; }
+    .risk-line { margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px solid var(--line); font-size: 0.6rem; line-height: 1.4; color: var(--ink-soft); }
+    .variety-actions { order: 4; display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.1rem; }
+    .variety-actions .btn { min-height: 1.9rem; padding: 0.25rem 0.55rem; font-size: 0.68rem; border-radius: 0.5rem; }
+    .analysis-section { background: oklch(95% 0.01 250 / 0.7); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .detail-block { padding: 1.25rem 1.35rem 1.4rem; background: oklch(99% 0.003 250); }
+    .detail-block.full { grid-column: 1 / -1; }
+    .detail-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
+      padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px solid var(--line);
+    }
+    .detail-eyebrow { font-size: 0.56rem; letter-spacing: 0.15em; color: var(--accent); font-weight: 800; }
+    .detail-head h4 { margin: 0.15rem 0 0; font-family: var(--serif); font-size: 1.12rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .detail-head .direction { min-width: auto; padding: 0.16rem 0.5rem; font-size: 0.62rem; }
+    .detail-meta-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-bottom: 0.85rem; font-size: 0.68rem; color: var(--ink-faint); }
+    .detail-meta-row b { color: var(--ink); font-weight: 700; }
+    .detail-label {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin: 0.9rem 0 0.55rem;
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent);
+    }
+    .detail-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .detail-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+    .detail-points li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+    .point-no { padding-top: 0.12rem; font-family: var(--serif); font-size: 0.72rem; line-height: 1.5; color: var(--line-strong); font-variant-numeric: tabular-nums; }
+    .detail-points p { margin: 0; font-size: 0.82rem; line-height: 1.65; color: var(--ink-soft); }
+    .detail-guide { display: grid; gap: 0.35rem; padding: 0.65rem 0.85rem; border-left: 3px solid var(--navy); background: oklch(96.5% 0.008 250); }
+    .detail-guide p { margin: 0; font-size: 0.8rem; line-height: 1.62; color: var(--ink); }
+    .detail-concl {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: start;
+      margin-top: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 0.55rem;
+      background: var(--paper-2); border: 1px solid var(--line);
+    }
+    .detail-concl.bull { background: var(--bull-bg); border-color: oklch(82% 0.07 28); }
+    .detail-concl.bear { background: var(--bear-bg); border-color: oklch(82% 0.06 155); }
+    .concl-tag { padding-top: 0.05rem; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-soft); white-space: nowrap; }
+    .detail-concl.bull .concl-tag { color: var(--bull); }
+    .detail-concl.bear .concl-tag { color: var(--bear); }
+    .detail-concl p { margin: 0; font-size: 0.82rem; line-height: 1.6; font-weight: 650; color: var(--ink); }
+    .detail-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem;
+      margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line);
+    }
+    .detail-links a { font-size: 0.72rem; font-weight: 700; color: var(--accent); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+    .detail-links a:hover { color: var(--navy); }
+    .detail-links .pending-link { font-size: 0.7rem; color: var(--ink-faint); }
 
-.card-surface:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--border-strong);
-}
+    .risk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .risk-card { padding: 1.5rem; border-top: 3px solid var(--warn); background: oklch(99% 0.004 250); box-shadow: var(--shadow); }
+    .risk-card h4 { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.15rem; }
+    .risk-card p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
 
-.card-surface:focus-visible {
-  outline: 2px solid var(--bull-bar);
-  outline-offset: 2px;
-}
+    .download-band {
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+      padding: 2rem; margin-top: 3rem;
+      color: oklch(97% 0.006 250);
+      background: linear-gradient(115deg, var(--navy), oklch(34% 0.06 250));
+      border-radius: 1.1rem;
+    }
+    .download-band h3 { margin: 0 0 0.4rem; font-family: var(--serif); font-size: 1.6rem; }
+    .download-band p { margin: 0; color: oklch(82% 0.015 250); font-size: 0.86rem; }
+    .download-band .btn { background: var(--gold); border-color: var(--gold); color: var(--navy-2); }
+    .download-band .btn:hover { background: oklch(78% 0.09 80); }
 
-.card-accent-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-}
+    footer { padding-top: 2.5rem; color: var(--ink-faint); font-size: 0.78rem; text-align: center; }
 
-.badge-bull { color: var(--bull); background: var(--bull-bg); border: 1px solid var(--bull-border); }
-.badge-bear { color: var(--bear); background: var(--bear-bg); border: 1px solid var(--bear-border); }
-.badge-watch { color: var(--watch); background: var(--watch-bg); border: 1px solid var(--watch-border); }
-.badge-insuff { color: var(--insuff); background: var(--insuff-bg); border: 1px solid var(--insuff-border); }
+    @media (max-width: 1023px) {
+      .sidebar { transform: translateX(-102%); transition: transform 260ms cubic-bezier(.22,1,.36,1); width: min(18rem, 86vw); padding: 1.5rem 1rem 1rem; }
+      body.nav-open .sidebar { transform: translateX(0); }
+      .drawer-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 35;
+        background: oklch(20% 0.02 250 / 0.42);
+        opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 200ms ease;
+      }
+      body.nav-open .drawer-backdrop { opacity: 1; visibility: visible; }
+      .mobile-topbar {
+        display: flex; position: sticky; top: 0; z-index: 30;
+        height: 4.25rem; padding: 0 1.1rem; align-items: center; justify-content: space-between;
+        background: oklch(97% 0.008 250 / 0.92); backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .mobile-brand { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; }
+      .menu-toggle {
+        min-width: 2.75rem; min-height: 2.75rem;
+        display: grid; place-items: center;
+        border: 1px solid var(--line-strong); border-radius: 0.75rem;
+        background: oklch(99% 0.003 250); cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 1.1rem; height: 1px; background: var(--ink); position: relative; }
+      .menu-toggle span::before, .menu-toggle span::after { content:""; position:absolute; left:0; width:1.1rem; height:1px; background: var(--ink); }
+      .menu-toggle span::before { top: -0.32rem; }
+      .menu-toggle span::after { top: 0.32rem; }
+      .content { margin-left: 0; }
+      .wrap { padding-top: 0.75rem; }
+      .hero { grid-template-columns: 1fr auto; align-items: center; }
+      .hero-side { grid-template-columns: 1fr; }
+      .print-card { width: auto; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .snapshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .variety { min-height: 0; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .risk-grid { grid-template-columns: 1fr; }
+      .download-band { grid-template-columns: 1fr; }
+    }
 
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 640px) {
+      body { font-size: 0.96rem; }
+      .wrap { padding-inline: 1rem; }
+      .utility-row { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+      .hero { grid-template-columns: 1fr; gap: 0.45rem; }
+      .hero-side { justify-self: start; }
+      .hero h1 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); line-height: 1.15; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 1rem; }
+      .stat b { font-size: 1.7rem; }
+      .section { padding: 2rem 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+      .section-head p { margin-left: 0; text-align: left; max-width: none; }
+      .snapshot-grid { grid-template-columns: 1fr; }
+      .variety { min-height: auto; padding: 0.85rem; }
+      .variety-head { grid-template-columns: 1.7rem 1fr auto; gap: 0.4rem; }
+      .variety-index { font-size: 1.35rem; }
+      .variety h3 { font-size: 1.25rem; }
+      .direction { min-width: 4.8rem; font-size: 0.68rem; }
+      .trade-cell strong { font-size: 0.72rem; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-block { padding: 1rem 0.9rem 1.1rem; }
+      .detail-head h4 { font-size: 1.05rem; }
+      .detail-block.full { grid-column: auto; }
+      .btn { width: 100%; }
+    }
 
-.drawer-backdrop {
-  background: rgba(2, 6, 23, 0.62);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
+    @media print {
+      @page { size: A4 portrait; margin: 16mm 14mm 18mm; }
+      html, body { background: #fff !important; color: #111 !important; }
+      body { font-size: 10.5pt; line-height: 1.55; }
+      .sidebar, .mobile-topbar, .drawer-backdrop, .utility-row, .print-card, .notice, .variety-actions, .download-band, footer, .print-hint { display: none !important; }
+      .content { margin: 0 !important; }
+      .wrap { max-width: none !important; padding: 0 !important; }
+      .hero { display: block !important; padding-bottom: 12mm !important; border-bottom: 2px solid #111 !important; }
+      .hero h1 { font-size: 28pt !important; color: #111 !important; }
+      .lead { color: #333 !important; max-width: none !important; }
+      .stats { margin-top: 8mm !important; grid-template-columns: repeat(4, 1fr) !important; }
+      .stat { background: #fff !important; border-color: #bbb !important; }
+      .stat b, .stat.bull b, .stat.bear b { color: #111 !important; }
+      .section { padding: 8mm 0 !important; }
+      .snapshot-grid { grid-template-columns: 1fr 1fr !important; gap: 4mm !important; }
+      .variety {
+        min-height: 0 !important;
+        padding: 5mm !important;
+        border-color: #bbb !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .variety-head { grid-template-columns: 12mm 1fr auto !important; gap: 3mm !important; }
+      .variety-index { color: #777 !important; font-size: 16pt !important; }
+      .variety h3 { font-size: 18pt !important; color: #111 !important; }
+      .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; }
+      .direction svg { width: 10pt !important; height: 10pt !important; }
+      .variety-body { gap: 3mm !important; }
+      .guide-summary { border-left-color: #111 !important; }
+      .data-panel, .guide-aside, .detail-block, .risk-card { background: #fff !important; box-shadow: none !important; }
+      .analysis-section { background: #fff !important; }
+      .detail-head { border-bottom-color: #999 !important; }
+      .detail-eyebrow, .detail-label, .concl-tag { color: #444 !important; }
+      .detail-points p, .detail-guide p, .detail-concl p { color: #222 !important; font-size: 9.5pt !important; }
+      .point-no { color: #666 !important; }
+      .detail-guide { border-left-color: #333 !important; background: #fff !important; }
+      .detail-concl, .detail-concl.bull, .detail-concl.bear { background: #fff !important; border: 1px solid #bbb !important; }
+      .detail-links a { color: #222 !important; }
+      .detail-grid { grid-template-columns: 1fr 1fr !important; }
+      .tag { border-color: #999 !important; color: #333 !important; }
+      .trade-cell { background: #fff !important; border-color: #bbb !important; }
+      .trade-cell strong { font-size: 11pt !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .direction.watch { color: #111 !important; background: #eee !important; border-width: 1.5pt !important; }
+      .print-only { display: block !important; margin-bottom: 8mm; font-size: 8pt; color: #555; border-bottom: 1px solid #bbb; padding-bottom: 4mm; }
+      a { text-decoration: none !important; }
 
-.seg-wrap {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-}
-
-.seg-btn-active {
-  background: var(--ink);
-  color: var(--surface);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-}
-
-.seg-btn-idle {
-  color: var(--mute);
-}
-.seg-btn-idle:hover {
-  color: var(--ink);
-}
-</style>
+      body[data-print-target] .hero,
+      body[data-print-target] .stats,
+      body[data-print-target] .section,
+      body[data-print-target] footer { display: none !important; }
+      body[data-print-target] section[aria-labelledby="variety-title"] {
+        display: block !important;
+        padding: 0 !important;
+        border: 0 !important;
+      }
+      body[data-print-target] section[aria-labelledby="variety-title"] .section-head { display: none !important; }
+      body[data-print-target] .snapshot-grid { display: block !important; }
+      body[data-print-target] .variety { display: none !important; break-before: auto !important; page-break-before: auto !important; }
+      body[data-print-target] .variety[data-print-match="true"] { display: flex !important; width: 100% !important; }
+    }
+    .print-only { display: none; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-<!-- Sticky Glassmorphic Global Header -->
-<header class="glass-header sticky top-0 z-30">
-  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
-    <div class="flex items-center justify-between gap-3">
-      <!-- Left: Brand + Status -->
-      <div class="min-w-0 flex items-center gap-3">
-        <div class="w-1.5 h-9 rounded-full shrink-0" style="background: linear-gradient(180deg, var(--bull-bar) 0%, var(--bear-bar) 100%);"></div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight whitespace-nowrap" style="color: var(--ink);">期货报告</h1>
-            <span class="mono text-[10px] font-medium px-1.5 py-0.5 rounded-full shrink-0" style="background: var(--surface-alt); color: var(--mute); border: 1px solid var(--border);">v2.1</span>
-          </div>
-          <div class="flex items-center gap-2 mt-0.5 text-xs sm:text-[13px]" style="color: var(--mute);">
-            <span id="liveClock" class="mono">2026-12-01 04:24:00</span>
-            <span class="hidden sm:inline opacity-40">·</span>
-            <span id="tradingDayBadge" class="hidden sm:inline-flex items-center px-1.5 py-0.2 rounded text-[11px] font-medium">工作日 · 交易日</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center: Desktop Signal Summary & Schedule Countdowns -->
-      <div class="hidden xl:flex items-center gap-4">
-        <div class="flex items-center gap-3.5 px-4 py-1.5 rounded-full text-[13px] mono" style="background: var(--surface-alt); border: 1px solid var(--border);">
-          <span class="font-semibold" style="color: var(--bull);">▲ 看涨 <span id="cntBull">0</span></span>
-          <span style="color: var(--border-strong);">|</span>
-          <span class="font-semibold" style="color: var(--bear);">▼ 看空 <span id="cntBear">0</span></span>
-          <span style="color: var(--border-strong);">|</span>
-          <span class="font-semibold" style="color: var(--watch);">⏸ 观察 <span id="cntWatch">0</span></span>
-        </div>
-
-      </div>
-
-      <!-- Right: Segmented Day/Night Theme Switcher -->
-      <div class="flex items-center gap-0.5 p-0.5 sm:p-1 rounded-lg seg-wrap text-[11px] sm:text-xs shrink-0" role="group" aria-label="昼夜主题切换">
-        <button type="button" data-theme-btn="auto" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">自动</button>
-        <button type="button" data-theme-btn="light" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">白天</button>
-        <button type="button" data-theme-btn="dark" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">夜间</button>
-      </div>
-    </div>
-
-    <!-- Tablet / Mobile Secondary Status Strip (Clean, Zero Overflow) -->
-    <div class="flex xl:hidden flex-wrap items-center justify-between gap-2 mt-2.5 pt-2.5 border-t text-[13px]" style="border-color: var(--border);">
-      <div class="flex items-center gap-3 mono">
-        <span class="font-semibold" style="color: var(--bull);">▲ 看涨 <span id="cntBullMob">0</span></span>
-        <span class="font-semibold" style="color: var(--bear);">▼ 看空 <span id="cntBearMob">0</span></span>
-        <span class="font-semibold" style="color: var(--watch);">⏸ 观察 <span id="cntWatchMob">0</span></span>
-      </div>
-
-    </div>
-  </div>
-</header>
-
-<!-- Main Dashboard Container -->
-<main class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8">
-  <!-- Subtle Editorial Bar -->
-  <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-    <div class="flex items-center gap-2 text-[13px] sm:text-sm font-medium" style="color: var(--ink2);">
-      <span>数据基准：<strong class="mono" style="color: var(--ink);">2026-11-30</strong></span>
-      <span class="opacity-35">·</span>
-      <span style="color: var(--mute);">红涨绿跌 · 多空对称 · 依据不足不硬凑</span>
-    </div>
-    <div class="text-xs hidden sm:block" style="color: var(--mute);">
-      上行：黑色与能化（20:45） ｜ 下行：油脂与农畜（20:45 / 08:45）
-    </div>
-  </div>
-
-  <!-- 3x2 Responsive Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
-  <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-    <!-- Rendered via JS -->
-  </div>
-</main>
-
-<!-- Refined Footer -->
-<footer class="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2" style="border-color: var(--border); color: var(--mute);">
-  <span>纪律声明：本终端严格执行「红涨绿跌、短中长三周期独立隔离、依据不足绝不硬凑结论」，仅作方法论研究，不构成投资建议。</span>
-  <span class="mono shrink-0">数据基准：2026-11-30</span>
-</footer>
-
-<!-- Responsive Detail Drawer (Full-screen bottom-sheet feel on mobile, sleek side panel on desktop) -->
-<div id="detailModal" class="fixed inset-0 z-50 hidden">
-  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0"></div>
-  <div class="fixed inset-x-0 bottom-0 top-8 sm:top-0 sm:inset-x-auto sm:right-0 w-full sm:max-w-3xl lg:max-w-4xl flex flex-col rounded-t-2xl sm:rounded-none shadow-2xl overflow-hidden" style="background: var(--surface); color: var(--ink); border-left: 1px solid var(--border);">
-    <!-- Drawer Header -->
-    <div class="px-4 sm:px-7 py-3.5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0" style="border-color: var(--border); background: var(--surface-alt);">
-      <!-- Horizontal scrollable commodity pills on mobile -->
-      <div id="drawerTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
-      <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-        <select id="historySelect" class="text-xs mono px-2.5 py-2 rounded-lg border min-h-[36px]" style="background: var(--surface); color: var(--ink); border-color: var(--border-strong);">
-          <option value="latest">2026-11-30（最新）</option>
-          <option value="prev">2026-11-27（上期）</option>
-        </select>
-        <button id="closeDrawerBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors min-h-[36px]" style="background: var(--surface); border-color: var(--border-strong); color: var(--ink);">关闭 ✕</button>
-      </div>
-    </div>
-
-    <!-- Drawer Scrollable Body -->
-    <div id="drawerBody" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-6 space-y-6">
-      <!-- Dynamic Content -->
-    </div>
-  </div>
-</div>
-
-<script>
-const COMMODITIES = [
-  {
-    id: 'jm',
-    name: '焦煤',
-    code: 'JM2705',
-    exchange: 'DCE',
-    group: '黑色系',
-    schedule: '20:45 晚班',
-    price: '1,332.0',
-    changePct: '-0.78%',
-    changeDir: 'down',
-    basisNote: '11-30 日盘收盘（对昨收）',
-    mainSignal: 'bear',
-    mainLabel: '▼ 看空 · 挂单',
-    actionSummary: '现价 1,332 追空盈亏比仅 0.36:1（否决），仅在反弹至 1,380–1,395 挂空；已有空单待 1,300 止盈①。',
-    timeframes: {
-      short: { dir: 'bear', text: '▼ 偏空' },
-      medium: { dir: 'bear', text: '▼ 偏空' },
-      long: { dir: 'insuff', text: '⏸ 待确认' }
-    },
-    tradeParams: {
-      entry: '1,380.0 – 1,395.0',
-      stopLoss: '1,420.0（收盘）',
-      takeProfit: 'T1: 1,300 / T2: 1,250',
-      sizing: '40% / 60% 分批 · 总仓 ≤ 5%'
-    },
-    watchReason: null,
-    levels: { min: 1230, max: 1450, curr: 1332, stop: 1420, entryLow: 1380, entryHigh: 1395, t1: 1300, t2: 1250 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '1,342.5',
-      signal: '▼ 看空（双顶确认）',
-      note: '11-26 夜盘与 11-27 日盘两度触及 1389.5 受阻，因子首次转负（−0.12），确立 1380–1400 挂空方案。'
-    },
-    audits: [
-      { item: '6 道数据硬校验', status: '✅ 通过', detail: '对昨收 −0.78%，ATR(20)=41.2；已剔除局部小样本流拍率干扰。' },
-      { item: '盈亏比硬闸门', status: '⚠️ 现价否决', detail: '现价 1332 追空仅 0.36:1（禁止）；挂 1380 盈亏比 2.00:1（通过）。' },
-      { item: '三周期独立说明', status: '短/中明确 · 长留白', detail: '长期因国内安监托底与 2027 进口增量对冲，依据不足不预判。' }
-    ],
-    fundamentals: [
-      '247 家钢厂日均铁水连续 7 周回落至 227.21 万吨（跌破 228），钢厂盈利率仅 9.52%。',
-      '523 家矿山精煤日产 64.3 万吨（同比 −12.1 万吨），矿山精煤库存累至 255.4 万吨，钢厂焦化降至 716 万吨。',
-      '汾渭/温澳连续竞拍流拍率降至 8.8%，甘其毛都蒙 5# 原煤 1,490 元/吨、安泽低硫主焦 2,180 元/吨。'
-    ],
-    sources: [
-      { title: '新浪财经：煤焦估值修复已启，趋势尚待补库接力（11-30）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkapcim0045266.d.html?vt=4&cid=79649&node_id=79649' },
-      { title: 'Mysteel：11月焦炭市场回顾及12月预测（11-30）', url: 'https://cj.sina.com.cn/articles/view/2299163722/890a744a00102ipck?finpagefr=p_103' }
-    ]
-  },
-  {
-    id: 'rb',
-    name: '螺纹钢',
-    code: 'RB2705',
-    exchange: 'SHFE',
-    group: '黑色系',
-    schedule: '20:45 晚班',
-    price: '3,046',
-    changePct: '+0.56%',
-    changeDir: 'up',
-    basisNote: '11-30 官方收盘（增仓 15.1 万手接棒主力）',
-    mainSignal: 'watch',
-    mainLabel: '⏸ 观察 · 中轴',
-    actionSummary: 'RB2705 收于 3,000–3,100 震荡中轴，多空力量对冲且盈亏比不足，当前空仓观望，仅待边缘信号。',
-    timeframes: {
-      short: { dir: 'watch', text: '⏸ 观望' },
-      medium: { dir: 'insuff', text: '⏸ 观望' },
-      long: { dir: 'insuff', text: '⏸ 待确认' }
-    },
-    tradeParams: null,
-    watchReason: {
-      whyNot: '现价 3,046 位于 3,000–3,100 箱体正中轴，上下盈亏比均不足 1.5:1；厂库连累 2 周（155.47 万吨）与极低社库（302.78 万吨）+ 环保限产相互对冲。',
-      trigger: '▲ 做多：回踩 2,980–3,000（止损 2,930）；▼ 做空：反弹至 3,100–3,120 滞涨（止损 3,165）。'
-    },
-    levels: { min: 2900, max: 3200, curr: 3046, stop: 2930, entryLow: 2980, entryHigh: 3000, t1: 3090, t2: 3140 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '3,029',
-      signal: '⏸ 移仓观察',
-      note: '11-27 RB2701 尚为主力，11-30 完成向 RB2705 换月（RB2701 减仓 13.3 万手，RB2705 增仓 15.1 万手）。'
-    },
-    audits: [
-      { item: '6 道数据硬校验', status: '✅ 通过', detail: '上期所 11-30 官方表验证通过：RB2705 收 3,046（+17），RB2701 收 3,073（0）。' },
-      { item: '多空对称门控', status: '⏸ 触发留白', detail: '厂库累库偏空 vs 低社库+环保限产偏多，按 v2.1 铁律中/长期暂不硬下结论。' },
-      { item: '后续关键节点', status: '盯周四钢联', detail: '周四 14:00 关注螺纹厂库是否继续累积及 12 月中央经济工作会议定调。' }
-    ],
-    fundamentals: [
-      '11-26 当周螺纹周产量回升 +6.40 万吨至 189.04 万吨（年内高位），表观需求 191.16 万吨（+2.85）。',
-      '社库降至 302.78 万吨（杭州同比 −45.88%），但厂库连续 2 周累积至 155.47 万吨（+5.32 万吨）。',
-      '全国废钢指数跌 58.8 元至 2,078 元/吨，江浙沪 HRB400 现货 3,129.5 元/吨，247 家钢厂盈利率仅 9.52%。'
-    ],
-    sources: [
-      { title: '上期所 / 金属资讯网：11-30 螺纹钢官方收盘行情', url: 'http://www.i001.com/showxjs_0_302463.shtml' },
-      { title: '生意社：11-30 淡季特征深化，螺纹钢底部震荡', url: 'https://www.100ppi.com/forecast/detail-20261130-211240.html' }
-    ]
-  },
-  {
-    id: 'bu',
-    name: '沥青',
-    code: 'BU2703',
-    exchange: 'SHFE',
-    group: '能化系',
-    schedule: '20:45 晚班',
-    price: '4,203',
-    changePct: '-1.08%',
-    changeDir: 'down',
-    basisNote: '11-30 上期所行情（主力 BU2701 报 4,308 移仓中）',
-    mainSignal: 'bear',
-    mainLabel: '▼ 看空 · 挂单',
-    actionSummary: 'BU2703（避开 2702 春节月）跌至 4,203，现价不追空，等反弹至 4,250–4,290 压力区分批挂空，严守 4,350 止损。',
-    timeframes: {
-      short: { dir: 'bear', text: '▼ 偏空' },
-      medium: { dir: 'bear', text: '▼ 排产增' },
-      long: { dir: 'bear', text: '▼ 油过剩' }
-    },
-    tradeParams: {
-      entry: '4,250 – 4,290',
-      stopLoss: '4,350（收盘止损）',
-      takeProfit: 'T1: 4,090 / T2: 3,980',
-      sizing: '40% / 60% 分批 · 总仓 ≤ 5%'
-    },
-    watchReason: null,
-    levels: { min: 3920, max: 4400, curr: 4203, stop: 4350, entryLow: 4250, entryHigh: 4290, t1: 4090, t2: 3980 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '4,249',
-      signal: '▼ 重构切换至 BU2703',
-      note: 'BU2701 临近移仓、BU2702（4,254）交割撞春节剔除，锁定活跃安全月 BU2703（T−105 天）。'
-    },
-    audits: [
-      { item: '合约与官方行情', status: '✅ 上期所核验', detail: '11-30 上期所官方：BU2703 报 4,203（−46 / −1.08%），BU2701 报 4,308，BU2702 报 4,254。' },
-      { item: '盈亏比与风控', status: '✅ 2.25 : 1 达标', detail: '均价 4,270 挂空至 T1（4,090）赚 180 点、至止损 4,350 亏 80 点（单手风险 800 元）。' },
-      { item: '原油跳空防线', status: '⚠️ 轻仓 ≤ 5%', detail: '受美伊地缘局势影响，原油易隔夜跳空，总仓位严控 ≤5%（大商所/上期所同步监控 SC 598.1）。' }
-    ],
-    fundamentals: [
-      '11-30 国内沥青社库 27.3 万吨（较 11-26 降 8.7%），厂库 35.0 万吨（降 4.4%），但低库存支撑正在递减。',
-      '百川盈孚统计 12 月计划排产 181 万吨（+7.2%），其中地炼环比大增 16.2 万吨（+18.8%）至 102.2 万吨，即将转累库。',
-      'IEA 与 EIA 均将 Q4 原油改判过剩，预估 2027 年过剩扩大至 380–405 万桶/日；山东 70# 现货 4,970–5,010 元/吨。'
-    ],
-    sources: [
-      { title: '上海期货交易所：2026-11-30 石油沥青 BU2701/2702/2703 官方行情', url: 'https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_options=1&query_date=20261130&query_params=kx&query_product_code=bu_f' },
-      { title: '光大期货：11-30 能源化工日报（百川排产 181 万吨与原油过剩）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8085511.d.html?vt=4&cid=76576&node_id=76576' },
-      { title: '东方财富期货快讯：11-30 沥青社库与厂库数据', url: 'https://qhweb.eastmoney.com/kuaixun' }
-    ]
-  },
-  {
-    id: 'p',
-    name: '棕榈油',
-    code: 'P2705',
-    exchange: 'DCE',
-    group: '油脂系',
-    schedule: '20:45 晚班',
-    price: '8,901',
-    changePct: '-0.44%',
-    changeDir: 'down',
-    basisNote: '11-30 最新参考价（11-27 官方收 8,963）',
-    mainSignal: 'watch',
-    mainLabel: '⏸ 观察 · 走弱',
-    actionSummary: '5-1 月差连续三期跌破生命线至 +434，现价做多盈亏比仅 0.28:1 且未触及反弹做空阻力区，空仓等待。',
-    timeframes: {
-      short: { dir: 'watch', text: '⏸ 观望' },
-      medium: { dir: 'bear', text: '▼ 偏空' },
-      long: { dir: 'insuff', text: '⏸ 待确认' }
-    },
-    tradeParams: null,
-    watchReason: {
-      whyNot: '5-1 月差由 475→455→434 连续三期低于 489 生命线，S 价差缩至 −39；现价做多盈亏比仅 0.28:1（否决）。',
-      trigger: '▼ 对称做空：月差走弱且反弹至 9,100+ 滞涨（盈亏比 ≥1.8:1）；▲ 做多须等月差重回 489 上方。'
-    },
-    levels: { min: 8500, max: 9250, curr: 8901, stop: 8550, entryLow: 8800, entryHigh: 8900, t1: 9000, t2: 9150 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '8,963',
-      signal: '⏸ 不动手（双条件缺一）',
-      note: '11-27 虽收反包阳线但月差降至 455，严守结构优先原则未追高，成功避开后续回落至 8,901。'
-    },
-    audits: [
-      { item: '3 道硬闸门核对', status: '❌ 盈亏比/证伪未过', detail: '流动性通过（成交 12.08 万手），但现价盈亏比 0.28:1 否决，且触发 F3/F4。' },
-      { item: '置信度因子得分', status: '1 / 4 项（0% 仓）', detail: '仅 3 日持仓增长达标，高库存与走弱月差均不支持建仓。' },
-      { item: 'v2.1 对称性修正', status: '✅ 已补做空通道', detail: '打破原版“只等低买”倾向，月差破位+高库存下反弹至阻力区可对称做空。' }
-    ],
-    fundamentals: [
-      'SPPOMA 11 月 1–25 日马来产量环比 −11.46%，但产量绝对值仍偏高且 11 月产区降水增多，天气升水消退。',
-      '光大期货指出 12 月进口窗口阶段性打开、国内油脂现货继续受高库存困扰，一季度供应宽松。',
-      'BMD 毛棕榈油 11-30 在 4,264–4,326 MYR/吨区间运行，P2701 报 8,467，P2709 报 8,940。'
-    ],
-    sources: [
-      { title: '光大期货：11-30 农产品日报（油脂高库存与天气降水分析）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8086129.d.html?vt=4&cid=76576&node_id=76576' },
-      { title: '东方财富：棕榈油 P2705 / P2701 / P2709 行情数据', url: 'https://quote.eastmoney.com/qihuo/p2705.html?jump_to_web=true' }
-    ]
-  },
-  {
-    id: 'lh',
-    name: '生猪',
-    code: 'LH2703',
-    exchange: 'DCE',
-    group: '农畜系',
-    schedule: '08:45 早班',
-    price: '9,560',
-    changePct: '+3.74% (周)',
-    changeDir: 'up',
-    basisNote: '11-27 收 9,560（11-30 早盘涨超 2% 逼近 9,700）',
-    mainSignal: 'bear',
-    mainLabel: '▼ 看空 · 挂单',
-    actionSummary: '11-30 早盘拉升逼近 9,700 第一档空区，等 15:00 收盘确认后按 9,700/9,800/9,900 三档挂空（禁空 LH2709）。',
-    timeframes: {
-      short: { dir: 'watch', text: '⏸ 等收盘' },
-      medium: { dir: 'bear', text: '▼ 看空' },
-      long: { dir: 'insuff', text: '⏸ 待确认' }
-    },
-    tradeParams: {
-      entry: '9,700 / 9,800 / 9,900',
-      stopLoss: '10,100（收盘硬止损）',
-      takeProfit: 'T1: 9,000 / T2: 8,700',
-      sizing: '30% / 40% / 30% · 总仓 ≤ 10%'
-    },
-    watchReason: null,
-    levels: { min: 8600, max: 10200, curr: 9560, stop: 10100, entryLow: 9700, entryHigh: 9900, t1: 9000, t2: 8700 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '9,560',
-      signal: '▼ 维持挂单不追空',
-      note: '11-27 收 9,560 距第一档仅 140 点，追空盈亏比仅 1.04:1 不合格，坚持不改线、不追空。'
-    },
-    audits: [
-      { item: '剔除伪相关自检', status: '✅ 已净化', detail: 'v2.1 已移除 −0.934 伪相关，纯粹以隐含交割现货（F÷0.959）对照季节性定价。' },
-      { item: '反方证据与保证金', status: '⚠️ 保证金 10%', detail: '大商所已将 LH2703/05 保证金调至 10%；猪粮比低位提示远期风险，拒空 LH2709。' },
-      { item: '长期反转门控', status: '⏸ 依据不足', detail: '能繁 3,602 万头但 PSY 提升对冲去化，须见仔猪与冻品双降才考虑反转做多。' }
-    ],
-    fundamentals: [
-      '11-30 全国瘦肉型均价 9.66 元/kg（养猪网 9.81、河南 9.85），连续下跌势头暂缓但末端二育大猪压在 12 月中下旬。',
-      '冻品库容率仍达 29.97%（同比 +11.67pct），出栏均重 125.69kg，屠宰开工率 32.98%（同比 −1.86pct）。',
-      '若 LH2703 触及 9,700–9,900，隐含 3 月现货达 10.1–10.3 元/kg，显著偏离 11→3 月季节性中位（−5.3%）。'
-    ],
-    sources: [
-      { title: '华泰期货：11-30 生猪市场要闻与冻品/均重数据', url: 'https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn8097625.shtml' },
-      { title: '中国养猪网：11-30 猪评及全国外三元均价 9.81 元/kg', url: 'https://cj.sina.cn/articles/view/3049150892/b5be59ac00101wtqt?finpagefr=p_103&vt=4' }
-    ]
-  },
-  {
-    id: 'jd',
-    name: '鸡蛋',
-    code: 'JD2706',
-    exchange: 'DCE',
-    group: '农畜系',
-    schedule: '08:45 早班',
-    price: '2,835',
-    changePct: '+0.28%',
-    changeDir: 'up',
-    basisNote: '11-27 官方收盘（成交 5,101 手重回双达标）',
-    mainSignal: 'bull',
-    mainLabel: '▲ 看涨 · 接多',
-    actionSummary: 'JD2706 坚守 2,750–2,800 三档限价低接（不追虚涨）；逆纪律仓 JD2703（T−116）须立即逢高平仓。',
-    timeframes: {
-      short: { dir: 'bull', text: '▲ 接多' },
-      medium: { dir: 'insuff', text: '⏸ 暂不定' },
-      long: { dir: 'insuff', text: '⏸ 待确认' }
-    },
-    tradeParams: {
-      entry: '2,750 / 2,775 / 2,800',
-      stopLoss: '2,700（收盘·破位 2,695）',
-      takeProfit: '2,920 减半 ｜ 12-02 时间止损',
-      sizing: '每档 ≤ 5% · 单合约上限 20%'
-    },
-    watchReason: null,
-    levels: { min: 2670, max: 2960, curr: 2835, stop: 2700, entryLow: 2750, entryHigh: 2800, t1: 2920, t2: 2950 },
-    prevSnapshot: {
-      date: '2026-11-27',
-      price: '2,835',
-      signal: '▲ 区间下沿接多 / 清 2703',
-      note: '2,750–2,950 箱体第 8 次验证有效；破位三条镜像 0/3 解除，但现货回落至 3.85 元/斤列为关注项。'
-    },
-    audits: [
-      { item: '修正生鲜伪基差', status: '✅ 已修正', detail: '不再将远月贴水视为无风险支撑，接多仅锚定行业现金成本区与区间纪律。' },
-      { item: '滚动前沿与避逼仓', status: '✅ 剔除 2702', detail: '2702 撞春节逼仓、2701 禁区、2703（2 手@2,821）须在 2,840–2,860 清仓。' },
-      { item: 'v2.1 对称破位规则', status: '✅ 已取消偏多保护', detail: '若后续放量有效跌破 2,695 且第 9 变量转累产能，允许对称反手做空。' }
-    ],
-    fundamentals: [
-      '卓创褐壳蛋均价自 11-07 高点 4.31 跌至 3.85 元/斤（生意社基准 4.015 元/斤，双口径标注）。',
-      '8 月补栏对应 11 月新开产增加，对冲老鸡淘汰高位，Mysteel 第 48 周 38 家样本产量 2,824.5 吨环比持平。',
-      '短期需求仍处淡季，但随着元旦春节临近，节前备货即将步入全年次高点窗口。'
-    ],
-    sources: [
-      { title: '生意社鸡蛋频道：大商所各合约官方收盘及基准价', url: 'https://egg.100ppi.com/futures/' },
-      { title: '光大期货：11-30 农产品日报（卓创蛋价 3.85 与存栏预期）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8086129.d.html?vt=4&cid=76576&node_id=76576' }
-    ]
-  }
-];
-
-let state = {
-  themeMode: 'auto',
-  activeId: null,
-  historyVer: 'latest'
-};
-
-function initTheme() {
-  try {
-    const saved = localStorage.getItem('fm_theme_mode');
-    if (saved === 'light' || saved === 'dark' || saved === 'auto') {
-      state.themeMode = saved;
-    }
-  } catch (e) {}
-  applyTheme();
-}
-
-function applyTheme() {
-  let isDark = false;
-  if (state.themeMode === 'dark') {
-    isDark = true;
-  } else if (state.themeMode === 'auto') {
-    const h = new Date().getHours();
-    isDark = (h >= 18 || h < 6);
-  }
-  document.documentElement.classList.toggle('dark', isDark);
-
-  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-    const mode = btn.getAttribute('data-theme-btn');
-    btn.className = 'px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px] ' +
-      (mode === state.themeMode ? 'seg-btn-active' : 'seg-btn-idle');
-  });
-}
-
-function getBadgeClass(dir) {
-  if (dir === 'bull') return 'badge-bull';
-  if (dir === 'bear') return 'badge-bear';
-  if (dir === 'watch') return 'badge-watch';
-  return 'badge-insuff';
-}
-
-function getAccentBarColor(dir) {
-  if (dir === 'bull') return 'var(--bull-bar)';
-  if (dir === 'bear') return 'var(--bear-bar)';
-  return 'var(--watch-bar)';
-}
-
-function updateClockAndSchedule() {
-  const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  const str = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  document.getElementById('liveClock').textContent = str;
-
-  const day = now.getDay();
-  const isWeekend = (day === 0 || day === 6);
-  const badge = document.getElementById('tradingDayBadge');
-  if (isWeekend) {
-    badge.textContent = '周末休市 · 沿用上交易日';
-    badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium badge-insuff';
-  } else {
-    badge.textContent = '工作日 · 交易日';
-    badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium badge-bear';
-  }
-
-
-}
-
-function renderCards() {
-  let bull = 0, bear = 0, watch = 0;
-  COMMODITIES.forEach(c => {
-    if (c.mainSignal === 'bull') bull++;
-    else if (c.mainSignal === 'bear') bear++;
-    else watch++;
-  });
-  ['cntBull', 'cntBullMob'].forEach(id => { document.getElementById(id).textContent = bull; });
-  ['cntBear', 'cntBearMob'].forEach(id => { document.getElementById(id).textContent = bear; });
-  ['cntWatch', 'cntWatchMob'].forEach(id => { document.getElementById(id).textContent = watch; });
-
-  const grid = document.getElementById('cardsGrid');
-  grid.innerHTML = COMMODITIES.map(c => {
-    const priceColor = c.changeDir === 'up' ? 'var(--bull)' : 'var(--bear)';
-    const mainBadgeCls = getBadgeClass(c.mainSignal);
-    const barColor = getAccentBarColor(c.mainSignal);
-
-    const paramBlock = c.tradeParams ? `
-      <div class="grid grid-cols-2 gap-x-3 gap-y-3 mt-4 p-3.5 rounded-xl" style="background: var(--surface-alt); border: 1px solid var(--border);">
-        <div class="min-w-0">
-          <div class="text-xs font-medium" style="color: var(--mute);">入手区间（限价）</div>
-          <div class="mono text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.entry}</div>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-medium" style="color: var(--mute);">硬止损线</div>
-          <div class="mono text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.stopLoss}</div>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-medium" style="color: var(--mute);">分批止盈线</div>
-          <div class="mono text-[13px] sm:text-sm font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.takeProfit}</div>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-medium" style="color: var(--mute);">分仓与仓位上限</div>
-          <div class="text-[13px] sm:text-sm font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.sizing}</div>
-        </div>
-      </div>
-    ` : `
-      <div class="mt-4 p-3.5 rounded-xl space-y-2.5" style="background: var(--surface-alt); border: 1px solid var(--border);">
-        <div class="text-[13px] sm:text-sm leading-relaxed" style="color: var(--ink2);">
-          <span class="inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded badge-insuff mr-1.5 align-middle">不动手原因</span>
-          <span class="align-middle">${c.watchReason.whyNot}</span>
-        </div>
-        <div class="pt-2 border-t text-[13px] sm:text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink);">
-          <span class="inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded badge-watch mr-1.5 align-middle">触发条件</span>
-          <span class="align-middle font-medium">${c.watchReason.trigger}</span>
-        </div>
-      </div>
-    `;
-
-    return `
-      <article data-card-id="${c.id}" class="card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer" tabindex="0">
-        <div class="card-accent-bar" style="background: ${barColor};"></div>
-        <div>
-          <!-- Card Header -->
-          <div class="flex items-start justify-between gap-2 pt-0.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-xl sm:text-[22px] font-bold tracking-tight" style="color: var(--ink);">${c.name}</h2>
-                <span class="mono text-xs font-semibold px-2 py-0.5 rounded-md" style="background: var(--surface-alt); color: var(--ink2); border: 1px solid var(--border);">${c.code}</span>
-              </div>
-              <div class="text-xs mt-1 truncate" style="color: var(--mute);">${c.basisNote}</div>
-            </div>
-            <span class="mono text-xs font-medium px-2.5 py-0.5 rounded-full shrink-0" style="background: var(--surface-alt); color: var(--mute); border: 1px solid var(--border);">${c.schedule}</span>
-          </div>
-
-          <!-- Hero Price & Main Signal -->
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pb-3.5 border-b" style="border-color: var(--border);">
-            <div class="flex items-baseline gap-1.5 shrink-0">
-              <span class="mono text-2xl sm:text-[28px] font-bold tracking-tight" style="color: var(--ink);">${c.price}</span>
-              <span class="mono text-[13px] sm:text-sm font-semibold" style="color: ${priceColor};">${c.changePct}</span>
-            </div>
-            <span class="text-xs sm:text-[13px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${mainBadgeCls}">${c.mainLabel}</span>
-          </div>
-
-          <!-- 3-Timeframe Matrix -->
-          <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3.5">
-            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.short.dir)}">
-              <div class="text-[11px] opacity-80 font-medium">短期</div>
-              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.short.text}">${c.timeframes.short.text}</div>
-            </div>
-            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.medium.dir)}">
-              <div class="text-[11px] opacity-80 font-medium">中期</div>
-              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.medium.text}">${c.timeframes.medium.text}</div>
-            </div>
-            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.long.dir)}">
-              <div class="text-[11px] opacity-80 font-medium">长期</div>
-              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.long.text}">${c.timeframes.long.text}</div>
-            </div>
-          </div>
-
-          <!-- Concise Reasoning -->
-          <p class="text-sm leading-relaxed mt-3.5" style="color: var(--ink2);">${c.actionSummary}</p>
-
-          <!-- Dynamic Core Params or Watch Prompt -->
-          ${paramBlock}
-        </div>
-
-        <!-- Card Footer -->
-        <div class="mt-4 pt-3.5 border-t flex items-center justify-between text-[13px] sm:text-sm" style="border-color: var(--border);">
-          <span class="mono font-medium" style="color: var(--mute);">${c.exchange} · ${c.group}</span>
-          <span class="font-semibold flex items-center gap-1" style="color: var(--ink);">查看完整分析 <span aria-hidden="true">→</span></span>
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  document.querySelectorAll('[data-card-id]').forEach(card => {
-    card.addEventListener('click', () => openDrawer(card.getAttribute('data-card-id')));
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openDrawer(card.getAttribute('data-card-id'));
-      }
-    });
-  });
-}
-
-function buildPriceSvg(c) {
-  if (!c.levels) {
-    return `<div class="p-4 rounded-xl text-xs leading-relaxed" style="background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink2);">该品种当前采用动态 ATR 与原油相关性对冲模型（无固定单一绝对点位图），核心参照 Brent 85–95 美元中枢与 1.5–2.0×ATR(20) 止损执行。</div>`;
-  }
-  const { min, max, curr, stop, entryLow, entryHigh, t1, t2 } = c.levels;
-  const span = max - min;
-  const toY = val => 210 - ((val - min) / span) * 176;
-  const yCurr = toY(curr).toFixed(1);
-  const yStop = toY(stop).toFixed(1);
-  const yELow = toY(entryLow).toFixed(1);
-  const yEHigh = toY(entryHigh).toFixed(1);
-  const yT1 = toY(t1).toFixed(1);
-  const yT2 = toY(t2).toFixed(1);
-  const boxTop = Math.min(Number(yELow), Number(yEHigh)).toFixed(1);
-  const boxH = Math.max(10, Math.abs(Number(yELow) - Number(yEHigh))).toFixed(1);
-
-  return `
-    <div class="w-full overflow-x-auto rounded-xl p-3" style="background: var(--surface-alt); border: 1px solid var(--border);">
-      <svg viewBox="0 0 640 236" class="w-full min-w-[460px] h-auto block">
-        <rect x="102" y="${boxTop}" width="298" height="${boxH}" fill="rgba(217, 119, 6, 0.22)" stroke="var(--watch)" stroke-width="1"/>
-        <line x1="102" y1="${yStop}" x2="400" y2="${yStop}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5,3"/>
-        <line x1="102" y1="${yCurr}" x2="400" y2="${yCurr}" stroke="var(--bull)" stroke-width="2"/>
-        <line x1="102" y1="${yT1}" x2="400" y2="${yT1}" stroke="var(--bear)" stroke-width="1.8"/>
-        <line x1="102" y1="${yT2}" x2="400" y2="${yT2}" stroke="var(--bear)" stroke-width="1.2" stroke-dasharray="4,3"/>
-
-        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" text-anchor="end">
-          <text x="92" y="${Number(yStop)+4}">${stop}</text>
-          <text x="92" y="${Number(yCurr)+4}" font-weight="700">${curr}</text>
-          <text x="92" y="${Number(yT1)+4}">${t1}</text>
-          <text x="92" y="${Number(yT2)+4}">${t2}</text>
-        </g>
-
-        <g font-family="Noto Sans SC, sans-serif" font-size="12" fill="currentColor">
-          <text x="414" y="${Number(yStop)+4}" font-weight="600">硬止损线（收盘口径）</text>
-          <text x="414" y="${Number(boxTop)+Number(boxH)/2+4}">挂单介入区 (${entryLow}–${entryHigh})</text>
-          <text x="414" y="${Number(yCurr)+4}" font-weight="700">当前基准价 (${curr})</text>
-          <text x="414" y="${Number(yT1)+4}">第一止盈 T1 (${t1})</text>
-          <text x="414" y="${Number(yT2)+4}">第二止盈 T2 (${t2})</text>
-        </g>
-      </svg>
-    </div>
-  `;
-}
-
-function openDrawer(id) {
-  state.activeId = id;
-  renderDrawer();
-  document.getElementById('detailModal').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeDrawer() {
-  document.getElementById('detailModal').classList.add('hidden');
-  document.body.style.overflow = '';
-}
-
-function renderDrawer() {
-  const c = COMMODITIES.find(x => x.id === state.activeId);
-  if (!c) return;
-
-  const tabs = document.getElementById('drawerTabs');
-  tabs.innerHTML = COMMODITIES.map(item => {
-    const active = item.id === c.id;
-    return `<button type="button" data-switch-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all shrink-0 min-h-[34px]" style="${active ? 'background: var(--ink); color: var(--surface); border-color: var(--ink);' : 'background: var(--surface); color: var(--ink2); border-color: var(--border);'}">${item.name}</button>`;
-  }).join('');
-
-  tabs.querySelectorAll('[data-switch-id]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.activeId = btn.getAttribute('data-switch-id');
-      renderDrawer();
-    });
-  });
-
-  const body = document.getElementById('drawerBody');
-  const isPrev = state.historyVer === 'prev';
-
-  if (isPrev) {
-    body.innerHTML = `
-      <div class="p-5 rounded-xl border" style="background: var(--surface-alt); border-color: var(--border);">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-lg font-bold">${c.name}（${c.code}）· 上期对照记录</h3>
-          <span class="mono text-xs px-2.5 py-1 rounded-md border shrink-0" style="background: var(--surface); border-color: var(--border-strong);">${c.prevSnapshot.date}</span>
-        </div>
-        <div class="mt-4 flex items-baseline gap-4">
-          <span class="mono text-2xl font-bold">${c.prevSnapshot.price}</span>
-          <span class="text-sm font-semibold">${c.prevSnapshot.signal}</span>
-        </div>
-        <p class="text-sm mt-3 leading-relaxed" style="color: var(--ink2);">${c.prevSnapshot.note}</p>
-      </div>
-      <div class="text-xs" style="color: var(--mute);">提示：切换右上角下拉框至「2026-11-30（最新）」即可查看完整操作指令与基本面数据。</div>
-    `;
-    return;
-  }
-
-  const mainBadgeCls = getBadgeClass(c.mainSignal);
-  body.innerHTML = `
-    <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style="border-color: var(--border);">
+  <aside class="sidebar" id="sidebar" aria-label="报告导航">
+    <div class="brand">
+      <div class="brand-mark">期</div>
       <div>
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${c.name} <span class="mono font-semibold opacity-75">${c.code}</span></h2>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${mainBadgeCls}">${c.mainLabel}</span>
-        </div>
-        <p class="text-xs mt-1.5" style="color: var(--mute);">${c.basisNote} ｜ 更新批次：${c.schedule}</p>
-      </div>
-      <div class="text-left sm:text-right">
-        <div class="mono text-2xl sm:text-3xl font-bold tracking-tight">${c.price}</div>
-        <div class="mono text-xs font-semibold mt-0.5" style="color: ${c.changeDir === 'up' ? 'var(--bull)' : 'var(--bear)'};">${c.changePct}</div>
+        <div class="brand-title">期货研究报告</div>
+        <div class="brand-sub">FUTURES RESEARCH</div>
       </div>
     </div>
 
-    <div>
-      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">一、短 / 中 / 长三周期独立结论（依据不足不硬凑）</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.short.dir)}">
-          <div class="text-[11px] opacity-80">短期（1–10 个交易日）</div>
-          <div class="text-sm font-bold mt-1">${c.timeframes.short.text}</div>
-        </div>
-        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.medium.dir)}">
-          <div class="text-[11px] opacity-80">中期（2 周–2 个月波段）</div>
-          <div class="text-sm font-bold mt-1">${c.timeframes.medium.text}</div>
-        </div>
-        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.long.dir)}">
-          <div class="text-[11px] opacity-80">长期（1 季度+ 大趋势）</div>
-          <div class="text-sm font-bold mt-1">${c.timeframes.long.text}</div>
-        </div>
+    <nav class="nav">
+      <div class="nav-group">
+        <p class="nav-label">报告导览</p>
+        <a class="nav-link active" href="#overview"><span class="nav-dot"></span>报告总览</a>
+        <a class="nav-link" href="#guide"><span class="nav-dot"></span>操作指引</a>
       </div>
-      <p class="text-sm mt-3.5 leading-relaxed" style="color: var(--ink2);">${c.actionSummary}</p>
-    </div>
 
-    <div>
-      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">二、关键价位与盈亏比结构</h3>
-      ${buildPriceSvg(c)}
-    </div>
-
-    <div>
-      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">三、6 道硬校验与风控闸门核对</h3>
-      <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border);">
-        <table class="w-full text-left text-[13px] sm:text-sm">
-          <thead style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
-            <tr>
-              <th class="py-3 px-3.5 font-semibold whitespace-nowrap">核对项目</th>
-              <th class="py-3 px-3.5 font-semibold whitespace-nowrap">状态</th>
-              <th class="py-3 px-3.5 font-semibold">详细说明</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y" style="border-color: var(--border);">
-            ${c.audits.map(a => `
-              <tr>
-                <td class="py-3 px-3.5 font-semibold whitespace-nowrap">${a.item}</td>
-                <td class="py-3 px-3.5 mono whitespace-nowrap">${a.status}</td>
-                <td class="py-3 px-3.5 leading-relaxed" style="color: var(--ink2);">${a.detail}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+      <div class="nav-group">
+        <p class="nav-label">品种速览</p>
+        <a class="nav-link neutral" href="#hog"><span class="nav-dot"></span>生猪</a>
+        <a class="nav-link neutral" href="#egg"><span class="nav-dot"></span>鸡蛋</a>
+        <a class="nav-link neutral" href="#palm"><span class="nav-dot"></span>棕榈油</a>
+        <a class="nav-link bear" href="#coal"><span class="nav-dot"></span>焦煤</a>
+        <a class="nav-link neutral" href="#bitumen"><span class="nav-dot"></span>沥青</a>
+        <a class="nav-link neutral" href="#rebar"><span class="nav-dot"></span>螺纹钢</a>
       </div>
+
+      <div class="nav-group">
+        <p class="nav-label">深入阅读</p>
+        <a class="nav-link" href="#analysis"><span class="nav-dot"></span>详细分析</a>
+        <a class="nav-link" href="#risk"><span class="nav-dot"></span>风险提示</a>
+        <a class="nav-link" href="#download"><span class="nav-dot"></span>报告下载</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-meta">
+        <strong>本期覆盖</strong> 6 个品种<br />
+        <strong>更新频率</strong> 自动定时任务
+      </div>
+      <span class="side-tag">2026-12-01 21:04 · 自动同步</span>
     </div>
+  </aside>
 
-    <div>
-      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">四、产业链核心事实与数据交叉验证</h3>
-      <ul class="space-y-2.5 text-[15px] list-disc pl-5 leading-relaxed" style="color: var(--ink2);">
-        ${c.fundamentals.map(f => `<li>${f}</li>`).join('')}
-      </ul>
+  <header class="mobile-topbar">
+    <div class="mobile-brand">期货研究报告</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开导航菜单"><span></span></button>
+  </header>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="print-only">期货品种研究报告 · 2026-12-01 · HTML / PDF 同源生成版本</div>
+
+      <div class="utility-row">
+        <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
+        <div class="date-line">数据截至：2026-12-01 19:52　|　网站刷新：2026-12-01 21:04</div>
+      </div>
+
+      <header class="hero" id="overview">
+        <div>
+          <h1>6品种期货<em>研究观察</em></h1>
+          <p class="lead">首页直接呈现各品种最新方向判断、操作指引与关键观察；点击卡片查看详细摘要，点击 PDF 按钮保存离线版。</p>
+          <div class="notice"></div>
+        </div>
+
+        <div class="hero-side">
+          <div class="print-card">
+            <h3>本期报告</h3>
+            <p>HTML 在线浏览与 PDF 下载使用同一份内容源，保证两种格式一致。</p>
+            <button class="btn" type="button" data-action="print">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              下载本期 PDF
+            </button>
+            <p class="print-hint">点击后在打印窗口选择“另存为 PDF”即可下载离线版。</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="stats" aria-label="市场方向统计">
+        <div class="stat bull"><b>0</b><span>看涨品种</span></div>
+        <div class="stat bear"><b>6</b><span>看空 / 观望品种</span></div>
+        <div class="stat"><b>6</b><span>覆盖品种</span></div>
+        <div class="stat"><b>21:04</b><span>最近更新</span></div>
+      </div>
+
+      <!-- 阅读指引已移至品种总览之后 -->
+
+      <section class="section" aria-labelledby="variety-title">
+        <div class="section-head">
+          <span class="section-num">01 / MARKET SNAPSHOT</span>
+          <h2 id="variety-title">本期品种总览</h2>
+          <p>两行三列 · 方向徽章 · 入手区间 / 止损 / 止盈同屏</p>
+        </div>
+
+        <div class="snapshot-grid">
+        <article class="variety" id="hog">
+          <div class="variety-head">
+            <div class="variety-index">01</div>
+            <div><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-01</div></div>
+            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>做空LH2703等反弹：9,650/9,750/9,850三档(30/40/30)，均价9,750；止盈9,000减半→8,700清仓；止损9,950收盘价；仓位20%。现价9,550追空盈亏比1.38:1不合格，挂限价单不追价。</p>
+              </div>
+              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-hog">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>2026—11</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>9</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>9</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>以报告为准</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        <article class="variety" id="egg">
+          <div class="variety-head">
+            <div class="variety-index">02</div>
+            <div><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-01</div></div>
+            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>震荡市区间模式：JD2703退出区2手今开盘限价2850了结(+540)；JD2706持有(+200)，明日12-02收盘&lt;2862无条件减半；2706买入区2750/2775/2800限价等回落，减仓线2920、止损2700；▼不挂空单（破位镜像0/3）。</p>
+              </div>
+              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-egg">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>12—02</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>2700</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>—</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>以报告为准</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        <article class="variety" id="palm">
+          <div class="variety-head">
+            <div class="variety-index">03</div>
+            <div><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-01</div></div>
+            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>不动手：收8818跌破反包线8862，F12新增触发；月差422连续四日收窄未回489、S价差-29处撤销线下方；评分-1.30偏空但远月Contango未坍塌、SPPOMA全月-16.47%减产强化不做空。做多区8800-8900须月差≥489+S≥+100；止损8550；否决线8745/8577。</p>
+              </div>
+              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-palm">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>8800—8900</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>8550</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>—</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>10—13日</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        <article class="variety" id="coal">
+          <div class="variety-head">
+            <div class="variety-index">04</div>
+            <div><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-01</div></div>
+            <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>做空JM2705：1380–1400限价挂单（今日高1388三顶受阻），止损1420，止盈1300平50%/1250平33%；现价1379追空否决，收盘上1400撤单；仓位≤5%，2027-01-31前退场。</p>
+              </div>
+              <div class="tag-row"><span class="tag ">看空</span><span class="tag ">最新报告</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-coal">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>1380—1400</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>1420</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>1300</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>12—01日</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        <article class="variety" id="bitumen">
+          <div class="variety-head">
+            <div class="variety-index">05</div>
+            <div><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 待更新</div></div>
+            <div class="direction neutral pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>待更新</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>暂无报告，等待自动任务生成并同步。</p>
+              </div>
+              <div class="tag-row"><span class="tag ">待更新</span><span class="tag ">待同步</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-bitumen">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>—</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>—</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>—</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>以报告为准</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        <article class="variety" id="rebar">
+          <div class="variety-head">
+            <div class="variety-index">06</div>
+            <div><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-01</div></div>
+            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+          </div>
+          <div class="variety-body">
+            <div>
+              <div class="guide-summary">
+                <h4>操作指引</h4>
+                <p>空仓观望：RB2705收3052处触发区间[2954,3064]内，距翻多线3064仅12点。收盘&gt;3064做多(止损≈3011/止盈≈3169)；收盘&lt;2954做空(止损≈3007/止盈≈2849)；只认日盘收盘，只开1手。</p>
+              </div>
+              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="variety-actions"><a class="btn secondary" href="#detail-rebar">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
+            </div>
+            <aside class="data-panel">
+              <div class="trade-grid">
+                <div class="trade-cell entry"><span>入手区间</span><strong>2026—12</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>—</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>—</strong></div>
+              </div>
+              <div class="trade-meta"><span>周期 <b>12—01日</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：关键失效条件以原报告为准</div>
+            </aside>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="section" id="guide">
+        <div class="section-head">
+          <span class="section-num">02 / HOW TO READ</span>
+          <h2>怎么用这份报告</h2>
+          <p>适合在工作台中快速浏览：30 秒看方向，3 分钟看逻辑，10 分钟看完整分析。</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-steps">
+            <div class="step"><i>01</i><div><h4>先看方向标签</h4><p>红色上升箭头代表看涨，绿色下降箭头代表看空。方向标签放在每个品种卡片的右上角。</p></div></div>
+            <div class="step"><i>02</i><div><h4>再读操作指引概要</h4><p>每张卡片用一段话概括当前观察结论、节奏和需要回避的情形。</p></div></div>
+            <div class="step"><i>03</i><div><h4>确认核心数据与风险</h4><p>卡片下方展示关键变量，风险提示说明观点可能失效的条件。</p></div></div>
+            <div class="step"><i>04</i><div><h4>进入详细分析</h4><p>点击下方按钮跳转到完整摘要与详细分析；PDF 中对应为章节分页。</p></div></div>
+          </div>
+          <aside class="guide-aside">
+            <h3>内容一致性规则</h3>
+            <ul>
+              <li>HTML 与 PDF 使用同一份结构化数据。</li>
+              <li>菜单在 HTML 中固定定位，在 PDF 中转为目录。</li>
+              <li>页面样式与打印样式独立维护。</li>
+              <li>品种增减后，目录、卡片、详情和 PDF 自动同步。</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section analysis-section" id="analysis">
+        <div class="section-head">
+          <span class="section-num">03 / DEEP DIVE</span>
+          <h2>详细分析摘要</h2>
+          <p>每个品种在 HTML 中为可定位章节；在 PDF 中自动拆分为独立页面。</p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-block" id="detail-hog">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 01</div><h4>生猪 · 详细摘要</h4></div>
+              <span class="direction neutral">观望</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-01</b></span><span>品种代码 <b>LH</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>基准2026-11-30收盘：现货10.01元/公斤(10,010元/吨)单周+6.6%，四口径一致</p></li><li><span class="point-no">02</span><p>LH2703收9,550，升水由+1.8%转为-4.60%(贴水)，隐含交割现货9,958已低于现货，升水收敛逻辑走完，降级为季节性下跌。</p></li><li><span class="point-no">03</span><p>远月2705/2707/2709升水+6.14%/+17.78%/+27.37%，03-09价差-3,200走阔35点。</p></li><li><span class="point-no">04</span><p>七条验证与127观测/128次收储基线不变</p></li><li><span class="point-no">05</span><p>开工率40.18%回升但库存双高、猪粮比4.18深亏。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>做空LH2703等反弹：9,650/9,750/9,850三档(30/40/30)，均价9,750</p><p>止盈9,000减半→8,700清仓</p><p>止损9,950收盘价</p><p>仓位20%。</p><p>现价9,550追空盈亏比1.38:1不合格，挂限价单不追价。</p></div>
+            <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>下调入场与止损至9,950、仓位砍半至20%，不追空，挂单等9,650，收盘价确认。</p></div>
+            <div class="detail-links"><a href="reports/%E7%94%9F%E7%8C%AA/%E7%94%9F%E7%8C%AA%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a></div>
+          </div>
+          <div class="detail-block" id="detail-egg">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 02</div><h4>鸡蛋 · 详细摘要</h4></div>
+              <span class="direction neutral">观望</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-01</b></span><span>品种代码 <b>JD</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>数据基准2026-11-30收盘：JD2706收2824(-0.39%)增仓+2032列新空关注</p></li><li><span class="point-no">02</span><p>现货主产区3.81元/斤周末破3.80转弱</p></li><li><span class="point-no">03</span><p>基差+986深贴水</p></li><li><span class="point-no">04</span><p>9变量双层背离判震荡市</p></li><li><span class="point-no">05</span><p>12月胜率16.7%全年最弱警示。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>震荡市区间模式：JD2703退出区2手今开盘限价2850了结(+540)</p><p>JD2706持有(+200)，明日12-02收盘&lt;2862无条件减半</p><p>2706买入区2750/2775/2800限价等回落，减仓线2920、止损2700</p><p>▼不挂空单（破位镜像0/3）。</p></div>
+            <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>重点合约2704/2705/2706黄金区，2707流动性不达标只观察。</p></div>
+            <div class="detail-links"><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
+          </div>
+          <div class="detail-block" id="detail-palm">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 03</div><h4>棕榈油 · 详细摘要</h4></div>
+              <span class="direction neutral">观望</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-01</b></span><span>品种代码 <b>P</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>P2705收8818（对昨收-82/-0.92%，对昨结-0.98%）、增仓21907手收阴，P2701主力收8396。</p></li><li><span class="point-no">02</span><p>月差+422连续四日收窄（F3触发中），S价差-29为撤销线下方第5日、≤+30第2日。</p></li><li><span class="point-no">03</span><p>资金三日累计+78834转正但内涵为01→05移仓+增仓收阴。</p></li><li><span class="point-no">04</span><p>SPPOMA马来11月全月产量-16.47%月末加速</p></li><li><span class="point-no">05</span><p>出口ITS-9.2%/AmSpec-12.87%走扩</p></li><li><span class="point-no">06</span><p>马来10月库存362.1万吨历史新高、国内120.69万吨高位</p></li><li><span class="point-no">07</span><p>11月布伦特-12.69%/WTI-19%。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>不动手：收8818跌破反包线8862，F12新增触发</p><p>月差422连续四日收窄未回489、S价差-29处撤销线下方</p><p>评分-1.30偏空但远月Contango未坍塌、SPPOMA全月-16.47%减产强化不做空。</p><p>做多区8800-8900须月差≥489+S≥+100</p><p>止损8550</p><p>否决线8745/8577。</p></div>
+            <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>五维评分-1.30偏空，闸门2通过/3未过（新增F12），不动手。</p></div>
+            <div class="detail-links"><a href="reports/%E6%A3%95%E6%A6%88%E6%B2%B9/%E6%A3%95%E6%A6%88%E6%B2%B9%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201_%E6%94%B6%E7%9B%98%E7%89%88.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E6%A3%95%E6%A6%88%E6%B2%B9/%E6%A3%95%E6%A6%88%E6%B2%B9%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201_%E6%94%B6%E7%9B%98%E7%89%88.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
+          </div>
+          <div class="detail-block" id="detail-coal">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 04</div><h4>焦煤 · 详细摘要</h4></div>
+              <span class="direction bear">看空</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-01</b></span><span>品种代码 <b>JM</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>基准2026-12-01日盘收盘：JM2705收1379（对昨收+3.53%/对昨结+2.83%），高1388第三次触及1380–1400做空区未破1389.5三顶，持仓+12.3%增仓上行、信号强度下降。</p></li><li><span class="point-no">02</span><p>因子综合分-0.08连续3期为负：供给收缩（停产矿48–49座）vs需求弱（铁水227.21七连降、盈利率9.52%）</p></li><li><span class="point-no">03</span><p>进出口新进偏空（甘其毛都连续5日通关868–1126车、监管库186万吨三连累）</p></li><li><span class="point-no">04</span><p>竞拍改善（流拍6.5%局部、现货指数首涨）上修需求至-1.0。</p></li><li><span class="point-no">05</span><p>01–05价差11.13%（95.5分位）收窄、远月贴水563、近月基差转负。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>做空JM2705：1380–1400限价挂单（今日高1388三顶受阻），止损1420，止盈1300平50%/1250平33%</p><p>现价1379追空否决，收盘上1400撤单</p><p>仓位≤5%，2027-01-31前退场。</p></div>
+            <div class="detail-concl bear"><span class="concl-tag">结论</span><p>时间条件（中央经济工作会议）未满足→只挂单不追空。</p></div>
+            <div class="detail-links"><a href="reports/%E7%84%A6%E7%85%A4/%E7%84%A6%E7%85%A4%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E7%84%A6%E7%85%A4/%E7%84%A6%E7%85%A4%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
+          </div>
+          <div class="detail-block" id="detail-bitumen">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 05</div><h4>沥青 · 详细摘要</h4></div>
+              <span class="direction neutral">待更新</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>待更新</b></span><span>品种代码 <b>BU</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>本期暂无可用摘要。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>暂无操作指引。</p></div>
+            
+            <div class="detail-links"><span class="pending-link">完整报告同步中，暂不可下载</span></div>
+          </div>
+          <div class="detail-block" id="detail-rebar">
+            <div class="detail-head">
+              <div><div class="detail-eyebrow">DETAIL / 06</div><h4>螺纹钢 · 详细摘要</h4></div>
+              <span class="direction neutral">观望</span>
+            </div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-01</b></span><span>品种代码 <b>RB</b></span></div>
+            <div class="detail-label">行情与逻辑</div>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>基准2026-12-01日盘收盘：RB2705收3052(+6)，mom20由-4转正+52、连续两日增仓(+6.4万手)但MA20&lt;MA60仍中性</p></li><li><span class="point-no">02</span><p>ATR20 29.2、250日分位67.2%</p></li><li><span class="point-no">03</span><p>触发线3064/2954连续第3期未漂移</p></li><li><span class="point-no">04</span><p>主力连续RB0自11-30锚定RB2705（换月边界）。</p></li><li><span class="point-no">05</span><p>资讯：铁水227.21续降、库存458.25绝对偏低但降幅收窄、建材成交淡季偏弱，多空无共振。</p></li><li><span class="point-no">06</span><p>八闸1手全通过，3手破G1/G2。</p></li></ol>
+            <div class="detail-label">操作指引</div>
+            <div class="detail-guide"><p>空仓观望：RB2705收3052处触发区间[2954,3064]内，距翻多线3064仅12点。</p><p>收盘&gt;3064做多(止损≈3011/止盈≈3169)</p><p>收盘&lt;2954做空(止损≈3007/止盈≈2849)</p><p>只认日盘收盘，只开1手。</p></div>
+            <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>数据C级自洽+B级媒体核对（东财502降级，弱于独立双源）。</p></div>
+            <div class="detail-links"><a href="reports/%E8%9E%BA%E7%BA%B9%E9%92%A2/%E8%9E%BA%E7%BA%B9%E9%92%A2%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261201_%E7%AC%AC9%E6%9C%9F.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="risk">
+        <div class="section-head">
+          <span class="section-num">04 / RISK NOTICE</span>
+          <h2>风险提示</h2>
+          <p>内容与 PDF 页脚同步展示，避免在线版与下载版出现信息差异。</p>
+        </div>
+        <div class="risk-grid">
+          <div class="risk-card"><h4>数据风险</h4><p>报告数据来自自动任务与公开信息整理，可能存在延迟、口径差异或录入错误。</p></div>
+          <div class="risk-card"><h4>市场风险</h4><p>期货价格波动受宏观、政策、天气、资金与突发事件影响，观点可能快速失效。</p></div>
+          <div class="risk-card"><h4>使用边界</h4><p>本报告仅用于研究交流与信息浏览，不构成任何交易指令、收益承诺或投资建议。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="section-head">
+          <span class="section-num">05 / DOWNLOAD</span>
+          <h2>报告下载</h2>
+          <p>提供整份 PDF 下载；单品种 PDF 可点击对应卡片上的 PDF 按钮后另存为 PDF。</p>
+        </div>
+        <div class="download-band">
+          <div><h3>需要离线阅读或归档？</h3><p>点击右侧按钮可直接下载整份 PDF；单品种 PDF 可从上方品种卡片单独生成。</p></div>
+          <button class="btn" type="button" data-action="print">下载完整报告 PDF</button>
+        </div>
+      </section>
+
+      <footer>© 2026 期货品种研究报告 · 数据来自项目自动任务 · 不构成投资建议</footer>
     </div>
+  </main>
 
-    <div class="pt-4 pb-6 border-t" style="border-color: var(--border);">
-      <h3 class="text-xs font-bold mb-2.5" style="color: var(--mute);">权威信源链接</h3>
-      <ul class="space-y-1.5 text-xs">
-        ${c.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-80" style="color: var(--ink);">${s.title} ↗</a></li>`).join('')}
-      </ul>
-    </div>
-  `;
-}
+  <script>
+    const body = document.body;
+    const menuToggle = document.getElementById('menuToggle');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
-document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.themeMode = btn.getAttribute('data-theme-btn');
-    try { localStorage.setItem('fm_theme_mode', state.themeMode); } catch (e) {}
-    applyTheme();
-  });
-});
+    function closeMenu() { body.classList.remove('nav-open'); }
+    menuToggle.addEventListener('click', () => body.classList.toggle('nav-open'));
+    backdrop.addEventListener('click', closeMenu);
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
 
-document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
-document.getElementById('historySelect').addEventListener('change', e => {
-  state.historyVer = e.target.value;
-  renderDrawer();
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeDrawer();
-});
-
-initTheme();
-renderCards();
-updateClockAndSchedule();
-setInterval(updateClockAndSchedule, 1000);
-
-async function loadRemoteData() {
-  try {
-    const res = await fetch('./data/latest.json?t=' + Date.now());
-    if (res.ok) {
-      const remote = await res.json();
-      if (Array.isArray(remote.commodities) && remote.commodities.length === 6) {
-        COMMODITIES.splice(0, COMMODITIES.length, ...remote.commodities);
-        renderCards();
-      }
+    function clearPrintTarget() {
+      delete body.dataset.printTarget;
+      document.querySelectorAll('[data-print-match]').forEach(node => node.removeAttribute('data-print-match'));
     }
-  } catch (e) {}
-}
-loadRemoteData();
 
-</script>
+    document.querySelectorAll('[data-action="print"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const variety = btn.closest('.variety');
+        if (variety) {
+          body.dataset.printTarget = variety.id;
+          variety.dataset.printMatch = 'true';
+        } else {
+          clearPrintTarget();
+        }
+        window.print();
+      });
+    });
+
+    window.addEventListener('afterprint', clearPrintTarget);
+
+    const observedIds = Array.from(new Set(Array.from(document.querySelectorAll('section[id], article.variety[id]')).map(el => el.id)));
+    const observed = observedIds.map(id => document.getElementById(id)).filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + visible.target.id);
+      });
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0.01, 0.2, 0.6] });
+
+    observed.forEach(section => observer.observe(section));
+  </script>
 </body>
 </html>
