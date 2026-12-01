@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>期货报告 · v2.1</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --surface-hover: #F1F5F9;
+  --header-bg: rgba(255, 255, 255, 0.90);
+  --header-border: #E2E8F0;
+  --ink: #0B1220;
+  --ink2: #334155;
+  --mute: #64748B;
+  --subtle: #94A3B8;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 10px 28px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  /* 考究的金融红涨绿跌（白天模式 · AAA级对比） */
+  --bull: #C81E1E;
+  --bull-bg: #FFF1F2;
+  --bull-border: #FECDD3;
+  --bull-bar: #DC2626;
+
+  --bear: #057A55;
+  --bear-bg: #ECFDF5;
+  --bear-border: #A7F3D0;
+  --bear-bar: #059669;
+
+  --watch: #B45309;
+  --watch-bg: #FFFBEB;
+  --watch-border: #FDE68A;
+  --watch-bar: #D97706;
+
+  --insuff: #475569;
+  --insuff-bg: #F1F5F9;
+  --insuff-border: #E2E8F0;
+}
+
+html.dark {
+  --bg: #070B14;
+  --surface: #0F172A;
+  --surface-alt: #162033;
+  --surface-hover: #1E293B;
+  --header-bg: rgba(7, 11, 20, 0.88);
+  --header-border: rgba(148, 163, 184, 0.14);
+  --ink: #F8FAFC;
+  --ink2: #CBD5E1;
+  --mute: #94A3B8;
+  --subtle: #64748B;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.28);
+
+  /* 暗夜终端高辨识度红涨绿跌 */
+  --bull: #FB7185;
+  --bull-bg: rgba(225, 29, 72, 0.14);
+  --bull-border: rgba(251, 113, 133, 0.32);
+  --bull-bar: #F43F5E;
+
+  --bear: #34D399;
+  --bear-bg: rgba(16, 185, 129, 0.14);
+  --bear-border: rgba(52, 211, 153, 0.32);
+  --bear-bar: #10B981;
+
+  --watch: #FBBF24;
+  --watch-bg: rgba(245, 158, 11, 0.14);
+  --watch-border: rgba(251, 191, 36, 0.32);
+  --watch-bar: #F59E0B;
+
+  --insuff: #94A3B8;
+  --insuff-bg: rgba(51, 65, 85, 0.45);
+  --insuff-border: rgba(148, 163, 184, 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-surface:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.card-surface:focus-visible {
+  outline: 2px solid var(--bull-bar);
+  outline-offset: 2px;
+}
+
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.badge-bull { color: var(--bull); background: var(--bull-bg); border: 1px solid var(--bull-border); }
+.badge-bear { color: var(--bear); background: var(--bear-bg); border: 1px solid var(--bear-border); }
+.badge-watch { color: var(--watch); background: var(--watch-bg); border: 1px solid var(--watch-border); }
+.badge-insuff { color: var(--insuff); background: var(--insuff-bg); border: 1px solid var(--insuff-border); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.drawer-backdrop {
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.seg-wrap {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.seg-btn-active {
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.seg-btn-idle {
+  color: var(--mute);
+}
+.seg-btn-idle:hover {
+  color: var(--ink);
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Sticky Glassmorphic Global Header -->
+<header class="glass-header sticky top-0 z-30">
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+    <div class="flex items-center justify-between gap-3">
+      <!-- Left: Brand + Status -->
+      <div class="min-w-0 flex items-center gap-3">
+        <div class="w-1.5 h-9 rounded-full shrink-0" style="background: linear-gradient(180deg, var(--bull-bar) 0%, var(--bear-bar) 100%);"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight whitespace-nowrap" style="color: var(--ink);">期货报告</h1>
+            <span class="mono text-[10px] font-medium px-1.5 py-0.5 rounded-full shrink-0" style="background: var(--surface-alt); color: var(--mute); border: 1px solid var(--border);">v2.1</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 text-xs sm:text-[13px]" style="color: var(--mute);">
+            <span id="liveClock" class="mono">2026-12-01 04:24:00</span>
+            <span class="hidden sm:inline opacity-40">·</span>
+            <span id="tradingDayBadge" class="hidden sm:inline-flex items-center px-1.5 py-0.2 rounded text-[11px] font-medium">工作日 · 交易日</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Desktop Signal Summary & Schedule Countdowns -->
+      <div class="hidden xl:flex items-center gap-4">
+        <div class="flex items-center gap-3.5 px-4 py-1.5 rounded-full text-[13px] mono" style="background: var(--surface-alt); border: 1px solid var(--border);">
+          <span class="font-semibold" style="color: var(--bull);">▲ 看涨 <span id="cntBull">0</span></span>
+          <span style="color: var(--border-strong);">|</span>
+          <span class="font-semibold" style="color: var(--bear);">▼ 看空 <span id="cntBear">0</span></span>
+          <span style="color: var(--border-strong);">|</span>
+          <span class="font-semibold" style="color: var(--watch);">⏸ 观察 <span id="cntWatch">0</span></span>
+        </div>
+
+      </div>
+
+      <!-- Right: Segmented Day/Night Theme Switcher -->
+      <div class="flex items-center gap-0.5 p-0.5 sm:p-1 rounded-lg seg-wrap text-[11px] sm:text-xs shrink-0" role="group" aria-label="昼夜主题切换">
+        <button type="button" data-theme-btn="auto" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">自动</button>
+        <button type="button" data-theme-btn="light" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">白天</button>
+        <button type="button" data-theme-btn="dark" class="px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px]">夜间</button>
+      </div>
+    </div>
+
+    <!-- Tablet / Mobile Secondary Status Strip (Clean, Zero Overflow) -->
+    <div class="flex xl:hidden flex-wrap items-center justify-between gap-2 mt-2.5 pt-2.5 border-t text-[13px]" style="border-color: var(--border);">
+      <div class="flex items-center gap-3 mono">
+        <span class="font-semibold" style="color: var(--bull);">▲ 看涨 <span id="cntBullMob">0</span></span>
+        <span class="font-semibold" style="color: var(--bear);">▼ 看空 <span id="cntBearMob">0</span></span>
+        <span class="font-semibold" style="color: var(--watch);">⏸ 观察 <span id="cntWatchMob">0</span></span>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- Main Dashboard Container -->
+<main class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8">
+  <!-- Subtle Editorial Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+    <div class="flex items-center gap-2 text-[13px] sm:text-sm font-medium" style="color: var(--ink2);">
+      <span>数据基准：<strong class="mono" style="color: var(--ink);">2026-11-30</strong></span>
+      <span class="opacity-35">·</span>
+      <span style="color: var(--mute);">红涨绿跌 · 多空对称 · 依据不足不硬凑</span>
+    </div>
+    <div class="text-xs hidden sm:block" style="color: var(--mute);">
+      上行：黑色与能化（20:45） ｜ 下行：油脂与农畜（20:45 / 08:45）
+    </div>
+  </div>
+
+  <!-- 3x2 Responsive Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+  <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+    <!-- Rendered via JS -->
+  </div>
+</main>
+
+<!-- Refined Footer -->
+<footer class="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2" style="border-color: var(--border); color: var(--mute);">
+  <span>纪律声明：本终端严格执行「红涨绿跌、短中长三周期独立隔离、依据不足绝不硬凑结论」，仅作方法论研究，不构成投资建议。</span>
+  <span class="mono shrink-0">数据基准：2026-11-30</span>
+</footer>
+
+<!-- Responsive Detail Drawer (Full-screen bottom-sheet feel on mobile, sleek side panel on desktop) -->
+<div id="detailModal" class="fixed inset-0 z-50 hidden">
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0"></div>
+  <div class="fixed inset-x-0 bottom-0 top-8 sm:top-0 sm:inset-x-auto sm:right-0 w-full sm:max-w-3xl lg:max-w-4xl flex flex-col rounded-t-2xl sm:rounded-none shadow-2xl overflow-hidden" style="background: var(--surface); color: var(--ink); border-left: 1px solid var(--border);">
+    <!-- Drawer Header -->
+    <div class="px-4 sm:px-7 py-3.5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0" style="border-color: var(--border); background: var(--surface-alt);">
+      <!-- Horizontal scrollable commodity pills on mobile -->
+      <div id="drawerTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+        <select id="historySelect" class="text-xs mono px-2.5 py-2 rounded-lg border min-h-[36px]" style="background: var(--surface); color: var(--ink); border-color: var(--border-strong);">
+          <option value="latest">2026-11-30（最新）</option>
+          <option value="prev">2026-11-27（上期）</option>
+        </select>
+        <button id="closeDrawerBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors min-h-[36px]" style="background: var(--surface); border-color: var(--border-strong); color: var(--ink);">关闭 ✕</button>
+      </div>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div id="drawerBody" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-6 space-y-6">
+      <!-- Dynamic Content -->
+    </div>
+  </div>
+</div>
+
+<script>
+const COMMODITIES = [
+  {
+    id: 'jm',
+    name: '焦煤',
+    code: 'JM2705',
+    exchange: 'DCE',
+    group: '黑色系',
+    schedule: '20:45 晚班',
+    price: '1,332.0',
+    changePct: '-0.78%',
+    changeDir: 'down',
+    basisNote: '11-30 日盘收盘（对昨收）',
+    mainSignal: 'bear',
+    mainLabel: '▼ 看空 · 挂单',
+    actionSummary: '现价 1,332 追空盈亏比仅 0.36:1（否决），仅在反弹至 1,380–1,395 挂空；已有空单待 1,300 止盈①。',
+    timeframes: {
+      short: { dir: 'bear', text: '▼ 偏空' },
+      medium: { dir: 'bear', text: '▼ 偏空' },
+      long: { dir: 'insuff', text: '⏸ 待确认' }
+    },
+    tradeParams: {
+      entry: '1,380.0 – 1,395.0',
+      stopLoss: '1,420.0（收盘）',
+      takeProfit: 'T1: 1,300 / T2: 1,250',
+      sizing: '40% / 60% 分批 · 总仓 ≤ 5%'
+    },
+    watchReason: null,
+    levels: { min: 1230, max: 1450, curr: 1332, stop: 1420, entryLow: 1380, entryHigh: 1395, t1: 1300, t2: 1250 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '1,342.5',
+      signal: '▼ 看空（双顶确认）',
+      note: '11-26 夜盘与 11-27 日盘两度触及 1389.5 受阻，因子首次转负（−0.12），确立 1380–1400 挂空方案。'
+    },
+    audits: [
+      { item: '6 道数据硬校验', status: '✅ 通过', detail: '对昨收 −0.78%，ATR(20)=41.2；已剔除局部小样本流拍率干扰。' },
+      { item: '盈亏比硬闸门', status: '⚠️ 现价否决', detail: '现价 1332 追空仅 0.36:1（禁止）；挂 1380 盈亏比 2.00:1（通过）。' },
+      { item: '三周期独立说明', status: '短/中明确 · 长留白', detail: '长期因国内安监托底与 2027 进口增量对冲，依据不足不预判。' }
+    ],
+    fundamentals: [
+      '247 家钢厂日均铁水连续 7 周回落至 227.21 万吨（跌破 228），钢厂盈利率仅 9.52%。',
+      '523 家矿山精煤日产 64.3 万吨（同比 −12.1 万吨），矿山精煤库存累至 255.4 万吨，钢厂焦化降至 716 万吨。',
+      '汾渭/温澳连续竞拍流拍率降至 8.8%，甘其毛都蒙 5# 原煤 1,490 元/吨、安泽低硫主焦 2,180 元/吨。'
+    ],
+    sources: [
+      { title: '新浪财经：煤焦估值修复已启，趋势尚待补库接力（11-30）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkapcim0045266.d.html?vt=4&cid=79649&node_id=79649' },
+      { title: 'Mysteel：11月焦炭市场回顾及12月预测（11-30）', url: 'https://cj.sina.com.cn/articles/view/2299163722/890a744a00102ipck?finpagefr=p_103' }
+    ]
+  },
+  {
+    id: 'rb',
+    name: '螺纹钢',
+    code: 'RB2705',
+    exchange: 'SHFE',
+    group: '黑色系',
+    schedule: '20:45 晚班',
+    price: '3,046',
+    changePct: '+0.56%',
+    changeDir: 'up',
+    basisNote: '11-30 官方收盘（增仓 15.1 万手接棒主力）',
+    mainSignal: 'watch',
+    mainLabel: '⏸ 观察 · 中轴',
+    actionSummary: 'RB2705 收于 3,000–3,100 震荡中轴，多空力量对冲且盈亏比不足，当前空仓观望，仅待边缘信号。',
+    timeframes: {
+      short: { dir: 'watch', text: '⏸ 观望' },
+      medium: { dir: 'insuff', text: '⏸ 观望' },
+      long: { dir: 'insuff', text: '⏸ 待确认' }
+    },
+    tradeParams: null,
+    watchReason: {
+      whyNot: '现价 3,046 位于 3,000–3,100 箱体正中轴，上下盈亏比均不足 1.5:1；厂库连累 2 周（155.47 万吨）与极低社库（302.78 万吨）+ 环保限产相互对冲。',
+      trigger: '▲ 做多：回踩 2,980–3,000（止损 2,930）；▼ 做空：反弹至 3,100–3,120 滞涨（止损 3,165）。'
+    },
+    levels: { min: 2900, max: 3200, curr: 3046, stop: 2930, entryLow: 2980, entryHigh: 3000, t1: 3090, t2: 3140 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '3,029',
+      signal: '⏸ 移仓观察',
+      note: '11-27 RB2701 尚为主力，11-30 完成向 RB2705 换月（RB2701 减仓 13.3 万手，RB2705 增仓 15.1 万手）。'
+    },
+    audits: [
+      { item: '6 道数据硬校验', status: '✅ 通过', detail: '上期所 11-30 官方表验证通过：RB2705 收 3,046（+17），RB2701 收 3,073（0）。' },
+      { item: '多空对称门控', status: '⏸ 触发留白', detail: '厂库累库偏空 vs 低社库+环保限产偏多，按 v2.1 铁律中/长期暂不硬下结论。' },
+      { item: '后续关键节点', status: '盯周四钢联', detail: '周四 14:00 关注螺纹厂库是否继续累积及 12 月中央经济工作会议定调。' }
+    ],
+    fundamentals: [
+      '11-26 当周螺纹周产量回升 +6.40 万吨至 189.04 万吨（年内高位），表观需求 191.16 万吨（+2.85）。',
+      '社库降至 302.78 万吨（杭州同比 −45.88%），但厂库连续 2 周累积至 155.47 万吨（+5.32 万吨）。',
+      '全国废钢指数跌 58.8 元至 2,078 元/吨，江浙沪 HRB400 现货 3,129.5 元/吨，247 家钢厂盈利率仅 9.52%。'
+    ],
+    sources: [
+      { title: '上期所 / 金属资讯网：11-30 螺纹钢官方收盘行情', url: 'http://www.i001.com/showxjs_0_302463.shtml' },
+      { title: '生意社：11-30 淡季特征深化，螺纹钢底部震荡', url: 'https://www.100ppi.com/forecast/detail-20261130-211240.html' }
+    ]
+  },
+  {
+    id: 'bu',
+    name: '沥青',
+    code: 'BU2703',
+    exchange: 'SHFE',
+    group: '能化系',
+    schedule: '20:45 晚班',
+    price: '4,203',
+    changePct: '-1.08%',
+    changeDir: 'down',
+    basisNote: '11-30 上期所行情（主力 BU2701 报 4,308 移仓中）',
+    mainSignal: 'bear',
+    mainLabel: '▼ 看空 · 挂单',
+    actionSummary: 'BU2703（避开 2702 春节月）跌至 4,203，现价不追空，等反弹至 4,250–4,290 压力区分批挂空，严守 4,350 止损。',
+    timeframes: {
+      short: { dir: 'bear', text: '▼ 偏空' },
+      medium: { dir: 'bear', text: '▼ 排产增' },
+      long: { dir: 'bear', text: '▼ 油过剩' }
+    },
+    tradeParams: {
+      entry: '4,250 – 4,290',
+      stopLoss: '4,350（收盘止损）',
+      takeProfit: 'T1: 4,090 / T2: 3,980',
+      sizing: '40% / 60% 分批 · 总仓 ≤ 5%'
+    },
+    watchReason: null,
+    levels: { min: 3920, max: 4400, curr: 4203, stop: 4350, entryLow: 4250, entryHigh: 4290, t1: 4090, t2: 3980 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '4,249',
+      signal: '▼ 重构切换至 BU2703',
+      note: 'BU2701 临近移仓、BU2702（4,254）交割撞春节剔除，锁定活跃安全月 BU2703（T−105 天）。'
+    },
+    audits: [
+      { item: '合约与官方行情', status: '✅ 上期所核验', detail: '11-30 上期所官方：BU2703 报 4,203（−46 / −1.08%），BU2701 报 4,308，BU2702 报 4,254。' },
+      { item: '盈亏比与风控', status: '✅ 2.25 : 1 达标', detail: '均价 4,270 挂空至 T1（4,090）赚 180 点、至止损 4,350 亏 80 点（单手风险 800 元）。' },
+      { item: '原油跳空防线', status: '⚠️ 轻仓 ≤ 5%', detail: '受美伊地缘局势影响，原油易隔夜跳空，总仓位严控 ≤5%（大商所/上期所同步监控 SC 598.1）。' }
+    ],
+    fundamentals: [
+      '11-30 国内沥青社库 27.3 万吨（较 11-26 降 8.7%），厂库 35.0 万吨（降 4.4%），但低库存支撑正在递减。',
+      '百川盈孚统计 12 月计划排产 181 万吨（+7.2%），其中地炼环比大增 16.2 万吨（+18.8%）至 102.2 万吨，即将转累库。',
+      'IEA 与 EIA 均将 Q4 原油改判过剩，预估 2027 年过剩扩大至 380–405 万桶/日；山东 70# 现货 4,970–5,010 元/吨。'
+    ],
+    sources: [
+      { title: '上海期货交易所：2026-11-30 石油沥青 BU2701/2702/2703 官方行情', url: 'https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/?query_options=1&query_date=20261130&query_params=kx&query_product_code=bu_f' },
+      { title: '光大期货：11-30 能源化工日报（百川排产 181 万吨与原油过剩）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8085511.d.html?vt=4&cid=76576&node_id=76576' },
+      { title: '东方财富期货快讯：11-30 沥青社库与厂库数据', url: 'https://qhweb.eastmoney.com/kuaixun' }
+    ]
+  },
+  {
+    id: 'p',
+    name: '棕榈油',
+    code: 'P2705',
+    exchange: 'DCE',
+    group: '油脂系',
+    schedule: '20:45 晚班',
+    price: '8,901',
+    changePct: '-0.44%',
+    changeDir: 'down',
+    basisNote: '11-30 最新参考价（11-27 官方收 8,963）',
+    mainSignal: 'watch',
+    mainLabel: '⏸ 观察 · 走弱',
+    actionSummary: '5-1 月差连续三期跌破生命线至 +434，现价做多盈亏比仅 0.28:1 且未触及反弹做空阻力区，空仓等待。',
+    timeframes: {
+      short: { dir: 'watch', text: '⏸ 观望' },
+      medium: { dir: 'bear', text: '▼ 偏空' },
+      long: { dir: 'insuff', text: '⏸ 待确认' }
+    },
+    tradeParams: null,
+    watchReason: {
+      whyNot: '5-1 月差由 475→455→434 连续三期低于 489 生命线，S 价差缩至 −39；现价做多盈亏比仅 0.28:1（否决）。',
+      trigger: '▼ 对称做空：月差走弱且反弹至 9,100+ 滞涨（盈亏比 ≥1.8:1）；▲ 做多须等月差重回 489 上方。'
+    },
+    levels: { min: 8500, max: 9250, curr: 8901, stop: 8550, entryLow: 8800, entryHigh: 8900, t1: 9000, t2: 9150 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '8,963',
+      signal: '⏸ 不动手（双条件缺一）',
+      note: '11-27 虽收反包阳线但月差降至 455，严守结构优先原则未追高，成功避开后续回落至 8,901。'
+    },
+    audits: [
+      { item: '3 道硬闸门核对', status: '❌ 盈亏比/证伪未过', detail: '流动性通过（成交 12.08 万手），但现价盈亏比 0.28:1 否决，且触发 F3/F4。' },
+      { item: '置信度因子得分', status: '1 / 4 项（0% 仓）', detail: '仅 3 日持仓增长达标，高库存与走弱月差均不支持建仓。' },
+      { item: 'v2.1 对称性修正', status: '✅ 已补做空通道', detail: '打破原版“只等低买”倾向，月差破位+高库存下反弹至阻力区可对称做空。' }
+    ],
+    fundamentals: [
+      'SPPOMA 11 月 1–25 日马来产量环比 −11.46%，但产量绝对值仍偏高且 11 月产区降水增多，天气升水消退。',
+      '光大期货指出 12 月进口窗口阶段性打开、国内油脂现货继续受高库存困扰，一季度供应宽松。',
+      'BMD 毛棕榈油 11-30 在 4,264–4,326 MYR/吨区间运行，P2701 报 8,467，P2709 报 8,940。'
+    ],
+    sources: [
+      { title: '光大期货：11-30 农产品日报（油脂高库存与天气降水分析）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8086129.d.html?vt=4&cid=76576&node_id=76576' },
+      { title: '东方财富：棕榈油 P2705 / P2701 / P2709 行情数据', url: 'https://quote.eastmoney.com/qihuo/p2705.html?jump_to_web=true' }
+    ]
+  },
+  {
+    id: 'lh',
+    name: '生猪',
+    code: 'LH2703',
+    exchange: 'DCE',
+    group: '农畜系',
+    schedule: '08:45 早班',
+    price: '9,560',
+    changePct: '+3.74% (周)',
+    changeDir: 'up',
+    basisNote: '11-27 收 9,560（11-30 早盘涨超 2% 逼近 9,700）',
+    mainSignal: 'bear',
+    mainLabel: '▼ 看空 · 挂单',
+    actionSummary: '11-30 早盘拉升逼近 9,700 第一档空区，等 15:00 收盘确认后按 9,700/9,800/9,900 三档挂空（禁空 LH2709）。',
+    timeframes: {
+      short: { dir: 'watch', text: '⏸ 等收盘' },
+      medium: { dir: 'bear', text: '▼ 看空' },
+      long: { dir: 'insuff', text: '⏸ 待确认' }
+    },
+    tradeParams: {
+      entry: '9,700 / 9,800 / 9,900',
+      stopLoss: '10,100（收盘硬止损）',
+      takeProfit: 'T1: 9,000 / T2: 8,700',
+      sizing: '30% / 40% / 30% · 总仓 ≤ 10%'
+    },
+    watchReason: null,
+    levels: { min: 8600, max: 10200, curr: 9560, stop: 10100, entryLow: 9700, entryHigh: 9900, t1: 9000, t2: 8700 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '9,560',
+      signal: '▼ 维持挂单不追空',
+      note: '11-27 收 9,560 距第一档仅 140 点，追空盈亏比仅 1.04:1 不合格，坚持不改线、不追空。'
+    },
+    audits: [
+      { item: '剔除伪相关自检', status: '✅ 已净化', detail: 'v2.1 已移除 −0.934 伪相关，纯粹以隐含交割现货（F÷0.959）对照季节性定价。' },
+      { item: '反方证据与保证金', status: '⚠️ 保证金 10%', detail: '大商所已将 LH2703/05 保证金调至 10%；猪粮比低位提示远期风险，拒空 LH2709。' },
+      { item: '长期反转门控', status: '⏸ 依据不足', detail: '能繁 3,602 万头但 PSY 提升对冲去化，须见仔猪与冻品双降才考虑反转做多。' }
+    ],
+    fundamentals: [
+      '11-30 全国瘦肉型均价 9.66 元/kg（养猪网 9.81、河南 9.85），连续下跌势头暂缓但末端二育大猪压在 12 月中下旬。',
+      '冻品库容率仍达 29.97%（同比 +11.67pct），出栏均重 125.69kg，屠宰开工率 32.98%（同比 −1.86pct）。',
+      '若 LH2703 触及 9,700–9,900，隐含 3 月现货达 10.1–10.3 元/kg，显著偏离 11→3 月季节性中位（−5.3%）。'
+    ],
+    sources: [
+      { title: '华泰期货：11-30 生猪市场要闻与冻品/均重数据', url: 'https://finance.sina.com.cn/money/future/fmnews/2026-11-30/doc-inkannmn8097625.shtml' },
+      { title: '中国养猪网：11-30 猪评及全国外三元均价 9.81 元/kg', url: 'https://cj.sina.cn/articles/view/3049150892/b5be59ac00101wtqt?finpagefr=p_103&vt=4' }
+    ]
+  },
+  {
+    id: 'jd',
+    name: '鸡蛋',
+    code: 'JD2706',
+    exchange: 'DCE',
+    group: '农畜系',
+    schedule: '08:45 早班',
+    price: '2,835',
+    changePct: '+0.28%',
+    changeDir: 'up',
+    basisNote: '11-27 官方收盘（成交 5,101 手重回双达标）',
+    mainSignal: 'bull',
+    mainLabel: '▲ 看涨 · 接多',
+    actionSummary: 'JD2706 坚守 2,750–2,800 三档限价低接（不追虚涨）；逆纪律仓 JD2703（T−116）须立即逢高平仓。',
+    timeframes: {
+      short: { dir: 'bull', text: '▲ 接多' },
+      medium: { dir: 'insuff', text: '⏸ 暂不定' },
+      long: { dir: 'insuff', text: '⏸ 待确认' }
+    },
+    tradeParams: {
+      entry: '2,750 / 2,775 / 2,800',
+      stopLoss: '2,700（收盘·破位 2,695）',
+      takeProfit: '2,920 减半 ｜ 12-02 时间止损',
+      sizing: '每档 ≤ 5% · 单合约上限 20%'
+    },
+    watchReason: null,
+    levels: { min: 2670, max: 2960, curr: 2835, stop: 2700, entryLow: 2750, entryHigh: 2800, t1: 2920, t2: 2950 },
+    prevSnapshot: {
+      date: '2026-11-27',
+      price: '2,835',
+      signal: '▲ 区间下沿接多 / 清 2703',
+      note: '2,750–2,950 箱体第 8 次验证有效；破位三条镜像 0/3 解除，但现货回落至 3.85 元/斤列为关注项。'
+    },
+    audits: [
+      { item: '修正生鲜伪基差', status: '✅ 已修正', detail: '不再将远月贴水视为无风险支撑，接多仅锚定行业现金成本区与区间纪律。' },
+      { item: '滚动前沿与避逼仓', status: '✅ 剔除 2702', detail: '2702 撞春节逼仓、2701 禁区、2703（2 手@2,821）须在 2,840–2,860 清仓。' },
+      { item: 'v2.1 对称破位规则', status: '✅ 已取消偏多保护', detail: '若后续放量有效跌破 2,695 且第 9 变量转累产能，允许对称反手做空。' }
+    ],
+    fundamentals: [
+      '卓创褐壳蛋均价自 11-07 高点 4.31 跌至 3.85 元/斤（生意社基准 4.015 元/斤，双口径标注）。',
+      '8 月补栏对应 11 月新开产增加，对冲老鸡淘汰高位，Mysteel 第 48 周 38 家样本产量 2,824.5 吨环比持平。',
+      '短期需求仍处淡季，但随着元旦春节临近，节前备货即将步入全年次高点窗口。'
+    ],
+    sources: [
+      { title: '生意社鸡蛋频道：大商所各合约官方收盘及基准价', url: 'https://egg.100ppi.com/futures/' },
+      { title: '光大期货：11-30 农产品日报（卓创蛋价 3.85 与存栏预期）', url: 'https://finance.sina.cn/futuremarket/qsyw/2026-11-30/detail-inkannmn8086129.d.html?vt=4&cid=76576&node_id=76576' }
+    ]
+  }
+];
+
+let state = {
+  themeMode: 'auto',
+  activeId: null,
+  historyVer: 'latest'
+};
+
+function initTheme() {
+  try {
+    const saved = localStorage.getItem('fm_theme_mode');
+    if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+      state.themeMode = saved;
+    }
+  } catch (e) {}
+  applyTheme();
+}
+
+function applyTheme() {
+  let isDark = false;
+  if (state.themeMode === 'dark') {
+    isDark = true;
+  } else if (state.themeMode === 'auto') {
+    const h = new Date().getHours();
+    isDark = (h >= 18 || h < 6);
+  }
+  document.documentElement.classList.toggle('dark', isDark);
+
+  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+    const mode = btn.getAttribute('data-theme-btn');
+    btn.className = 'px-2 sm:px-3 py-1.5 rounded-md transition-all min-h-[30px] ' +
+      (mode === state.themeMode ? 'seg-btn-active' : 'seg-btn-idle');
+  });
+}
+
+function getBadgeClass(dir) {
+  if (dir === 'bull') return 'badge-bull';
+  if (dir === 'bear') return 'badge-bear';
+  if (dir === 'watch') return 'badge-watch';
+  return 'badge-insuff';
+}
+
+function getAccentBarColor(dir) {
+  if (dir === 'bull') return 'var(--bull-bar)';
+  if (dir === 'bear') return 'var(--bear-bar)';
+  return 'var(--watch-bar)';
+}
+
+function updateClockAndSchedule() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const str = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('liveClock').textContent = str;
+
+  const day = now.getDay();
+  const isWeekend = (day === 0 || day === 6);
+  const badge = document.getElementById('tradingDayBadge');
+  if (isWeekend) {
+    badge.textContent = '周末休市 · 沿用上交易日';
+    badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium badge-insuff';
+  } else {
+    badge.textContent = '工作日 · 交易日';
+    badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium badge-bear';
+  }
+
+
+}
+
+function renderCards() {
+  let bull = 0, bear = 0, watch = 0;
+  COMMODITIES.forEach(c => {
+    if (c.mainSignal === 'bull') bull++;
+    else if (c.mainSignal === 'bear') bear++;
+    else watch++;
+  });
+  ['cntBull', 'cntBullMob'].forEach(id => { document.getElementById(id).textContent = bull; });
+  ['cntBear', 'cntBearMob'].forEach(id => { document.getElementById(id).textContent = bear; });
+  ['cntWatch', 'cntWatchMob'].forEach(id => { document.getElementById(id).textContent = watch; });
+
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = COMMODITIES.map(c => {
+    const priceColor = c.changeDir === 'up' ? 'var(--bull)' : 'var(--bear)';
+    const mainBadgeCls = getBadgeClass(c.mainSignal);
+    const barColor = getAccentBarColor(c.mainSignal);
+
+    const paramBlock = c.tradeParams ? `
+      <div class="grid grid-cols-2 gap-x-3 gap-y-3 mt-4 p-3.5 rounded-xl" style="background: var(--surface-alt); border: 1px solid var(--border);">
+        <div class="min-w-0">
+          <div class="text-xs font-medium" style="color: var(--mute);">入手区间（限价）</div>
+          <div class="mono text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.entry}</div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-medium" style="color: var(--mute);">硬止损线</div>
+          <div class="mono text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.stopLoss}</div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-medium" style="color: var(--mute);">分批止盈线</div>
+          <div class="mono text-[13px] sm:text-sm font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.takeProfit}</div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-medium" style="color: var(--mute);">分仓与仓位上限</div>
+          <div class="text-[13px] sm:text-sm font-semibold mt-0.5 leading-snug break-words" style="color: var(--ink);">${c.tradeParams.sizing}</div>
+        </div>
+      </div>
+    ` : `
+      <div class="mt-4 p-3.5 rounded-xl space-y-2.5" style="background: var(--surface-alt); border: 1px solid var(--border);">
+        <div class="text-[13px] sm:text-sm leading-relaxed" style="color: var(--ink2);">
+          <span class="inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded badge-insuff mr-1.5 align-middle">不动手原因</span>
+          <span class="align-middle">${c.watchReason.whyNot}</span>
+        </div>
+        <div class="pt-2 border-t text-[13px] sm:text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink);">
+          <span class="inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded badge-watch mr-1.5 align-middle">触发条件</span>
+          <span class="align-middle font-medium">${c.watchReason.trigger}</span>
+        </div>
+      </div>
+    `;
+
+    return `
+      <article data-card-id="${c.id}" class="card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer" tabindex="0">
+        <div class="card-accent-bar" style="background: ${barColor};"></div>
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-2 pt-0.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-xl sm:text-[22px] font-bold tracking-tight" style="color: var(--ink);">${c.name}</h2>
+                <span class="mono text-xs font-semibold px-2 py-0.5 rounded-md" style="background: var(--surface-alt); color: var(--ink2); border: 1px solid var(--border);">${c.code}</span>
+              </div>
+              <div class="text-xs mt-1 truncate" style="color: var(--mute);">${c.basisNote}</div>
+            </div>
+            <span class="mono text-xs font-medium px-2.5 py-0.5 rounded-full shrink-0" style="background: var(--surface-alt); color: var(--mute); border: 1px solid var(--border);">${c.schedule}</span>
+          </div>
+
+          <!-- Hero Price & Main Signal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pb-3.5 border-b" style="border-color: var(--border);">
+            <div class="flex items-baseline gap-1.5 shrink-0">
+              <span class="mono text-2xl sm:text-[28px] font-bold tracking-tight" style="color: var(--ink);">${c.price}</span>
+              <span class="mono text-[13px] sm:text-sm font-semibold" style="color: ${priceColor};">${c.changePct}</span>
+            </div>
+            <span class="text-xs sm:text-[13px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${mainBadgeCls}">${c.mainLabel}</span>
+          </div>
+
+          <!-- 3-Timeframe Matrix -->
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3.5">
+            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.short.dir)}">
+              <div class="text-[11px] opacity-80 font-medium">短期</div>
+              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.short.text}">${c.timeframes.short.text}</div>
+            </div>
+            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.medium.dir)}">
+              <div class="text-[11px] opacity-80 font-medium">中期</div>
+              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.medium.text}">${c.timeframes.medium.text}</div>
+            </div>
+            <div class="px-2 py-1.5 rounded-lg ${getBadgeClass(c.timeframes.long.dir)}">
+              <div class="text-[11px] opacity-80 font-medium">长期</div>
+              <div class="text-xs sm:text-[13px] font-bold mt-0.5 whitespace-nowrap" title="${c.timeframes.long.text}">${c.timeframes.long.text}</div>
+            </div>
+          </div>
+
+          <!-- Concise Reasoning -->
+          <p class="text-sm leading-relaxed mt-3.5" style="color: var(--ink2);">${c.actionSummary}</p>
+
+          <!-- Dynamic Core Params or Watch Prompt -->
+          ${paramBlock}
+        </div>
+
+        <!-- Card Footer -->
+        <div class="mt-4 pt-3.5 border-t flex items-center justify-between text-[13px] sm:text-sm" style="border-color: var(--border);">
+          <span class="mono font-medium" style="color: var(--mute);">${c.exchange} · ${c.group}</span>
+          <span class="font-semibold flex items-center gap-1" style="color: var(--ink);">查看完整分析 <span aria-hidden="true">→</span></span>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  document.querySelectorAll('[data-card-id]').forEach(card => {
+    card.addEventListener('click', () => openDrawer(card.getAttribute('data-card-id')));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDrawer(card.getAttribute('data-card-id'));
+      }
+    });
+  });
+}
+
+function buildPriceSvg(c) {
+  if (!c.levels) {
+    return `<div class="p-4 rounded-xl text-xs leading-relaxed" style="background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink2);">该品种当前采用动态 ATR 与原油相关性对冲模型（无固定单一绝对点位图），核心参照 Brent 85–95 美元中枢与 1.5–2.0×ATR(20) 止损执行。</div>`;
+  }
+  const { min, max, curr, stop, entryLow, entryHigh, t1, t2 } = c.levels;
+  const span = max - min;
+  const toY = val => 210 - ((val - min) / span) * 176;
+  const yCurr = toY(curr).toFixed(1);
+  const yStop = toY(stop).toFixed(1);
+  const yELow = toY(entryLow).toFixed(1);
+  const yEHigh = toY(entryHigh).toFixed(1);
+  const yT1 = toY(t1).toFixed(1);
+  const yT2 = toY(t2).toFixed(1);
+  const boxTop = Math.min(Number(yELow), Number(yEHigh)).toFixed(1);
+  const boxH = Math.max(10, Math.abs(Number(yELow) - Number(yEHigh))).toFixed(1);
+
+  return `
+    <div class="w-full overflow-x-auto rounded-xl p-3" style="background: var(--surface-alt); border: 1px solid var(--border);">
+      <svg viewBox="0 0 640 236" class="w-full min-w-[460px] h-auto block">
+        <rect x="102" y="${boxTop}" width="298" height="${boxH}" fill="rgba(217, 119, 6, 0.22)" stroke="var(--watch)" stroke-width="1"/>
+        <line x1="102" y1="${yStop}" x2="400" y2="${yStop}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5,3"/>
+        <line x1="102" y1="${yCurr}" x2="400" y2="${yCurr}" stroke="var(--bull)" stroke-width="2"/>
+        <line x1="102" y1="${yT1}" x2="400" y2="${yT1}" stroke="var(--bear)" stroke-width="1.8"/>
+        <line x1="102" y1="${yT2}" x2="400" y2="${yT2}" stroke="var(--bear)" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" text-anchor="end">
+          <text x="92" y="${Number(yStop)+4}">${stop}</text>
+          <text x="92" y="${Number(yCurr)+4}" font-weight="700">${curr}</text>
+          <text x="92" y="${Number(yT1)+4}">${t1}</text>
+          <text x="92" y="${Number(yT2)+4}">${t2}</text>
+        </g>
+
+        <g font-family="Noto Sans SC, sans-serif" font-size="12" fill="currentColor">
+          <text x="414" y="${Number(yStop)+4}" font-weight="600">硬止损线（收盘口径）</text>
+          <text x="414" y="${Number(boxTop)+Number(boxH)/2+4}">挂单介入区 (${entryLow}–${entryHigh})</text>
+          <text x="414" y="${Number(yCurr)+4}" font-weight="700">当前基准价 (${curr})</text>
+          <text x="414" y="${Number(yT1)+4}">第一止盈 T1 (${t1})</text>
+          <text x="414" y="${Number(yT2)+4}">第二止盈 T2 (${t2})</text>
+        </g>
+      </svg>
+    </div>
+  `;
+}
+
+function openDrawer(id) {
+  state.activeId = id;
+  renderDrawer();
+  document.getElementById('detailModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('detailModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function renderDrawer() {
+  const c = COMMODITIES.find(x => x.id === state.activeId);
+  if (!c) return;
+
+  const tabs = document.getElementById('drawerTabs');
+  tabs.innerHTML = COMMODITIES.map(item => {
+    const active = item.id === c.id;
+    return `<button type="button" data-switch-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all shrink-0 min-h-[34px]" style="${active ? 'background: var(--ink); color: var(--surface); border-color: var(--ink);' : 'background: var(--surface); color: var(--ink2); border-color: var(--border);'}">${item.name}</button>`;
+  }).join('');
+
+  tabs.querySelectorAll('[data-switch-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeId = btn.getAttribute('data-switch-id');
+      renderDrawer();
+    });
+  });
+
+  const body = document.getElementById('drawerBody');
+  const isPrev = state.historyVer === 'prev';
+
+  if (isPrev) {
+    body.innerHTML = `
+      <div class="p-5 rounded-xl border" style="background: var(--surface-alt); border-color: var(--border);">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">${c.name}（${c.code}）· 上期对照记录</h3>
+          <span class="mono text-xs px-2.5 py-1 rounded-md border shrink-0" style="background: var(--surface); border-color: var(--border-strong);">${c.prevSnapshot.date}</span>
+        </div>
+        <div class="mt-4 flex items-baseline gap-4">
+          <span class="mono text-2xl font-bold">${c.prevSnapshot.price}</span>
+          <span class="text-sm font-semibold">${c.prevSnapshot.signal}</span>
+        </div>
+        <p class="text-sm mt-3 leading-relaxed" style="color: var(--ink2);">${c.prevSnapshot.note}</p>
+      </div>
+      <div class="text-xs" style="color: var(--mute);">提示：切换右上角下拉框至「2026-11-30（最新）」即可查看完整操作指令与基本面数据。</div>
+    `;
+    return;
+  }
+
+  const mainBadgeCls = getBadgeClass(c.mainSignal);
+  body.innerHTML = `
+    <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style="border-color: var(--border);">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${c.name} <span class="mono font-semibold opacity-75">${c.code}</span></h2>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${mainBadgeCls}">${c.mainLabel}</span>
+        </div>
+        <p class="text-xs mt-1.5" style="color: var(--mute);">${c.basisNote} ｜ 更新批次：${c.schedule}</p>
+      </div>
+      <div class="text-left sm:text-right">
+        <div class="mono text-2xl sm:text-3xl font-bold tracking-tight">${c.price}</div>
+        <div class="mono text-xs font-semibold mt-0.5" style="color: ${c.changeDir === 'up' ? 'var(--bull)' : 'var(--bear)'};">${c.changePct}</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">一、短 / 中 / 长三周期独立结论（依据不足不硬凑）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.short.dir)}">
+          <div class="text-[11px] opacity-80">短期（1–10 个交易日）</div>
+          <div class="text-sm font-bold mt-1">${c.timeframes.short.text}</div>
+        </div>
+        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.medium.dir)}">
+          <div class="text-[11px] opacity-80">中期（2 周–2 个月波段）</div>
+          <div class="text-sm font-bold mt-1">${c.timeframes.medium.text}</div>
+        </div>
+        <div class="p-3.5 rounded-xl ${getBadgeClass(c.timeframes.long.dir)}">
+          <div class="text-[11px] opacity-80">长期（1 季度+ 大趋势）</div>
+          <div class="text-sm font-bold mt-1">${c.timeframes.long.text}</div>
+        </div>
+      </div>
+      <p class="text-sm mt-3.5 leading-relaxed" style="color: var(--ink2);">${c.actionSummary}</p>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">二、关键价位与盈亏比结构</h3>
+      ${buildPriceSvg(c)}
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">三、6 道硬校验与风控闸门核对</h3>
+      <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border);">
+        <table class="w-full text-left text-[13px] sm:text-sm">
+          <thead style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+            <tr>
+              <th class="py-3 px-3.5 font-semibold whitespace-nowrap">核对项目</th>
+              <th class="py-3 px-3.5 font-semibold whitespace-nowrap">状态</th>
+              <th class="py-3 px-3.5 font-semibold">详细说明</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="border-color: var(--border);">
+            ${c.audits.map(a => `
+              <tr>
+                <td class="py-3 px-3.5 font-semibold whitespace-nowrap">${a.item}</td>
+                <td class="py-3 px-3.5 mono whitespace-nowrap">${a.status}</td>
+                <td class="py-3 px-3.5 leading-relaxed" style="color: var(--ink2);">${a.detail}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-base font-bold mb-3" style="color: var(--ink);">四、产业链核心事实与数据交叉验证</h3>
+      <ul class="space-y-2.5 text-[15px] list-disc pl-5 leading-relaxed" style="color: var(--ink2);">
+        ${c.fundamentals.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="pt-4 pb-6 border-t" style="border-color: var(--border);">
+      <h3 class="text-xs font-bold mb-2.5" style="color: var(--mute);">权威信源链接</h3>
+      <ul class="space-y-1.5 text-xs">
+        ${c.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:opacity-80" style="color: var(--ink);">${s.title} ↗</a></li>`).join('')}
+      </ul>
+    </div>
+  `;
+}
+
+document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.themeMode = btn.getAttribute('data-theme-btn');
+    try { localStorage.setItem('fm_theme_mode', state.themeMode); } catch (e) {}
+    applyTheme();
+  });
+});
+
+document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+document.getElementById('historySelect').addEventListener('change', e => {
+  state.historyVer = e.target.value;
+  renderDrawer();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+initTheme();
+renderCards();
+updateClockAndSchedule();
+setInterval(updateClockAndSchedule, 1000);
+
+async function loadRemoteData() {
+  try {
+    const res = await fetch('./data/latest.json?t=' + Date.now());
+    if (res.ok) {
+      const remote = await res.json();
+      if (Array.isArray(remote.commodities) && remote.commodities.length === 6) {
+        COMMODITIES.splice(0, COMMODITIES.length, ...remote.commodities);
+        renderCards();
+      }
+    }
+  } catch (e) {}
+}
+loadRemoteData();
+
+</script>
+</body>
+</html>
