@@ -282,11 +282,23 @@
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     }
     .variety:hover { transform: translateY(-2px); box-shadow: 0 16px 32px oklch(25% 0.03 250 / 0.09); border-color: var(--line-strong); }
-    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.45rem; align-items: center; }
+    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto auto; gap: 0.45rem; align-items: center; }
     .variety-index { font-family: var(--serif); font-size: 1.55rem; line-height: 0.9; color: var(--line-strong); letter-spacing: -0.08em; }
     .variety-kicker { font-size: 0.54rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
     .variety h3 { margin: 0.1rem 0 0.05rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.04em; }
     .variety-code { font-size: 0.58rem; color: var(--ink-faint); }
+    .quote {
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+      line-height: 1.05; white-space: nowrap; min-width: 4.6rem;
+      padding: 0.15rem 0.55rem; border-left: 1px solid var(--line);
+    }
+    .quote .qcontract { font-size: 0.55rem; color: var(--ink-faint); letter-spacing: 0.02em; }
+    .quote strong { font-family: var(--serif); font-size: 1.28rem; letter-spacing: -0.03em; color: var(--navy); }
+    .quote .qchg { font-style: normal; font-size: 0.6rem; font-weight: 700; }
+    .quote .qchg.up { color: var(--bull); }
+    .quote .qchg.down { color: var(--bear); }
+    .quote .qchg.flat { color: oklch(50% 0.15 40); }
+    .quote .qasof { font-size: 0.5rem; color: var(--ink-faint); }
     .direction {
       display: inline-flex; align-items: center; gap: 0.3rem;
       min-width: 5rem; padding: 0.32rem 0.48rem;
@@ -475,9 +487,14 @@
       .pf-summary { grid-template-columns: 1fr 1fr; }
       .pf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .variety { min-height: auto; padding: 0.85rem; }
-      .variety-head { grid-template-columns: 1.7rem 1fr auto; gap: 0.4rem; }
+      .variety-head { grid-template-columns: 1.5rem minmax(0, 1fr) auto auto; gap: 0.35rem; }
       .variety-index { font-size: 1.35rem; }
       .variety h3 { font-size: 1.25rem; }
+      .quote { min-width: 0; padding: 0.1rem 0.35rem; }
+      .quote .qcontract { font-size: 0.5rem; }
+      .quote strong { font-size: 1.05rem; }
+      .quote .qchg { font-size: 0.54rem; }
+      .quote .qasof { font-size: 0.46rem; }
       .direction { min-width: 4.8rem; font-size: 0.68rem; }
       .trade-cell strong { font-size: 0.72rem; }
       .detail-grid { grid-template-columns: 1fr; }
@@ -510,9 +527,12 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .variety-head { grid-template-columns: 12mm 1fr auto !important; gap: 3mm !important; }
+      .variety-head { grid-template-columns: 12mm 1fr auto auto !important; gap: 3mm !important; }
       .variety-index { color: #777 !important; font-size: 16pt !important; }
       .variety h3 { font-size: 18pt !important; color: #111 !important; }
+      .quote { border-left-color: #bbb !important; min-width: 0 !important; padding: 0 2mm !important; }
+      .quote strong, .quote .qchg, .quote .qcontract, .quote .qasof { color: #111 !important; }
+      .quote strong { font-size: 13pt !important; }
       .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; }
       .direction svg { width: 10pt !important; height: 10pt !important; }
       .variety-body { gap: 3mm !important; }
@@ -606,7 +626,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-11 06:16 · 自动同步</span>
+      <span class="side-tag">2026-12-11 06:27 · 自动同步</span>
     </div>
   </aside>
 
@@ -621,7 +641,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-10 20:26　|　网站刷新：2026-12-11 06:16</div>
+        <div class="date-line">数据截至：2026-12-10 20:26　|　网站刷新：2026-12-11 06:27</div>
       </div>
 
       <header class="hero" id="overview">
@@ -664,7 +684,8 @@
         <article class="variety" id="hog" data-direction="bear">
           <div class="variety-head">
             <div class="variety-index">01</div>
-            <div><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">LH2703</span><strong>8,870</strong><em class="qchg down">-2.04%</em><span class="qasof">12-09收盘</span></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
@@ -690,7 +711,8 @@
         <article class="variety" id="egg" data-direction="neutral">
           <div class="variety-head">
             <div class="variety-index">02</div>
-            <div><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JD2706</span><strong>2,788</strong><em class="qchg down">-0.75%</em><span class="qasof">12-09收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -716,7 +738,8 @@
         <article class="variety" id="palm" data-direction="neutral">
           <div class="variety-head">
             <div class="variety-index">03</div>
-            <div><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">P2705</span><strong>8,900</strong><em class="qchg flat">暴涨·反包</em><span class="qasof">12-10收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -742,7 +765,8 @@
         <article class="variety" id="coal" data-direction="bear">
           <div class="variety-head">
             <div class="variety-index">04</div>
-            <div><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JM2705</span><strong>1,337</strong><em class="qchg down">-1.33%</em><span class="qasof">12-10收盘</span></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
@@ -768,7 +792,8 @@
         <article class="variety" id="bitumen" data-direction="neutral">
           <div class="variety-head">
             <div class="variety-index">05</div>
-            <div><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">BU2704</span><strong>4,134</strong><em class="qchg flat">日盘涨</em><span class="qasof">12-10收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -794,7 +819,8 @@
         <article class="variety" id="rebar" data-direction="bear">
           <div class="variety-head">
             <div class="variety-index">06</div>
-            <div><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-10</div></div>
+            <div class="variety-title"><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-10</div></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">RB2705</span><strong>2,995</strong><em class="qchg down">-0.89%</em><span class="qasof">12-10收盘</span></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
@@ -832,7 +858,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+459,521 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+1,370 元</b></div>
-          <div><span>价格时点</span><b>2026-12-11 06:16 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-11 06:27 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
