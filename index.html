@@ -282,19 +282,19 @@
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     }
     .variety:hover { transform: translateY(-2px); box-shadow: 0 16px 32px oklch(25% 0.03 250 / 0.09); border-color: var(--line-strong); }
-    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto auto; gap: 0.45rem; align-items: center; }
+    .variety-head { display: grid; grid-template-columns: 1.9rem auto auto minmax(0, 1fr); gap: 0.45rem; align-items: center; }
     .variety-index { font-family: var(--serif); font-size: 1.55rem; line-height: 0.9; color: var(--line-strong); letter-spacing: -0.08em; }
     .variety-kicker { font-size: 0.54rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
     .variety h3 { margin: 0.1rem 0 0.05rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.04em; }
     .variety-code { font-size: 0.58rem; color: var(--ink-faint); }
     .quote {
       display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
-      line-height: 1.05; white-space: nowrap; min-width: 4.6rem;
-      padding: 0.15rem 0.55rem; border-left: 1px solid var(--line);
+      line-height: 1.1; white-space: nowrap; min-width: 5.2rem;
+      padding: 0.15rem 0.7rem; border-left: 1px solid var(--line);
     }
-    .quote .qcontract { font-size: 0.55rem; color: var(--ink-faint); letter-spacing: 0.02em; }
-    .quote strong { font-family: var(--serif); font-size: 1.28rem; letter-spacing: -0.03em; color: var(--navy); }
-    .quote .qchg { font-style: normal; font-size: 0.6rem; font-weight: 700; }
+    .quote .qcontract { font-size: 0.66rem; color: var(--ink-faint); letter-spacing: 0.02em; }
+    .quote strong { font-family: var(--serif); font-size: 1.62rem; letter-spacing: -0.03em; color: var(--navy); }
+    .quote .qchg { font-style: normal; font-size: 0.72rem; font-weight: 700; }
     .quote .qchg.up { color: var(--bull); }
     .quote .qchg.down { color: var(--bear); }
     .quote .qchg.flat { color: oklch(50% 0.15 40); }
@@ -304,7 +304,7 @@
       min-width: 5rem; padding: 0.32rem 0.48rem;
       border: 1px solid currentColor; border-radius: 999px;
       font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; justify-content: center;
-      white-space: nowrap;
+      white-space: nowrap; justify-self: end;
     }
     .direction svg { width: 0.8rem; height: 0.8rem; }
     .direction.bull { color: var(--bull); background: var(--bull-bg); }
@@ -487,15 +487,15 @@
       .pf-summary { grid-template-columns: 1fr 1fr; }
       .pf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .variety { min-height: auto; padding: 0.85rem; }
-      .variety-head { grid-template-columns: 1.5rem minmax(0, 1fr) auto auto; gap: 0.35rem; }
+      .variety-head { grid-template-columns: 1.5rem auto auto minmax(0, 1fr); gap: 0.3rem; }
       .variety-index { font-size: 1.35rem; }
       .variety h3 { font-size: 1.25rem; }
-      .quote { min-width: 0; padding: 0.1rem 0.35rem; }
-      .quote .qcontract { font-size: 0.5rem; }
-      .quote strong { font-size: 1.05rem; }
-      .quote .qchg { font-size: 0.54rem; }
-      .quote .qasof { font-size: 0.46rem; }
-      .direction { min-width: 4.8rem; font-size: 0.68rem; }
+      .quote { min-width: 4.5rem; padding: 0.1rem 0.4rem; }
+      .quote .qcontract { font-size: 0.58rem; }
+      .quote strong { font-size: 1.42rem; }
+      .quote .qchg { font-size: 0.64rem; }
+      .quote .qasof { font-size: 0.48rem; }
+      .direction { min-width: 4.6rem; font-size: 0.66rem; justify-self: end; }
       .trade-cell strong { font-size: 0.72rem; }
       .detail-grid { grid-template-columns: 1fr; }
       .detail-block { padding: 1rem 0.9rem 1.1rem; }
@@ -527,13 +527,13 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .variety-head { grid-template-columns: 12mm 1fr auto auto !important; gap: 3mm !important; }
+      .variety-head { grid-template-columns: 12mm auto auto minmax(0, 1fr) !important; gap: 3mm !important; }
       .variety-index { color: #777 !important; font-size: 16pt !important; }
       .variety h3 { font-size: 18pt !important; color: #111 !important; }
       .quote { border-left-color: #bbb !important; min-width: 0 !important; padding: 0 2mm !important; }
       .quote strong, .quote .qchg, .quote .qcontract, .quote .qasof { color: #111 !important; }
-      .quote strong { font-size: 13pt !important; }
-      .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; }
+      .quote strong { font-size: 14pt !important; }
+      .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; justify-self: end; }
       .direction svg { width: 10pt !important; height: 10pt !important; }
       .variety-body { gap: 3mm !important; }
       .guide-summary { border-left-color: #111 !important; }
@@ -626,7 +626,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-11 06:27 · 自动同步</span>
+      <span class="side-tag">2026-12-11 06:38 · 自动同步</span>
     </div>
   </aside>
 
@@ -641,7 +641,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-10 20:26　|　网站刷新：2026-12-11 06:27</div>
+        <div class="date-line">数据截至：2026-12-10 20:26　|　网站刷新：2026-12-11 06:38</div>
       </div>
 
       <header class="hero" id="overview">
@@ -858,7 +858,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+459,521 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+1,370 元</b></div>
-          <div><span>价格时点</span><b>2026-12-11 06:27 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-11 06:38 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
