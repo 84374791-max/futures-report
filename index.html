@@ -194,14 +194,6 @@
     .stat.bull b { color: var(--bull); }
     .stat.bear b { color: var(--bear); }
     .stat.watch b { color: oklch(50% 0.15 40); }
-    .stat[data-scroll-dir] { cursor: pointer; transition: background 150ms ease, transform 150ms ease; -webkit-tap-highlight-color: transparent; }
-    .stat[data-scroll-dir]:hover { background: oklch(93% 0.02 250); }
-    .stat[data-scroll-dir]:active { transform: scale(0.98); }
-    .stat[data-scroll-dir]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-    .stat-updated b { font-size: 0.95rem; letter-spacing: -0.01em; white-space: nowrap; }
-    .stat-updated span { white-space: nowrap; }
-    .stat.no-target { animation: stat-nudge 420ms ease; }
-    @keyframes stat-nudge { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
     /* 我的持仓 */
     .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
@@ -246,7 +238,7 @@
     .pf-risk { margin-top: 0.5rem; font-size: 0.65rem; color: var(--ink-soft); }
     .pf-empty { grid-column: 1 / -1; padding: 1rem; color: var(--ink-faint); font-size: 0.8rem; }
 
-    section, article.variety { scroll-margin-top: 0.75rem; }
+    section { scroll-margin-top: 0.75rem; }
     .section { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
     .section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.75rem; }
     .section-num { font-family: var(--serif); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em; }
@@ -282,29 +274,17 @@
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     }
     .variety:hover { transform: translateY(-2px); box-shadow: 0 16px 32px oklch(25% 0.03 250 / 0.09); border-color: var(--line-strong); }
-    .variety-head { display: grid; grid-template-columns: 1.9rem auto auto minmax(0, 1fr); gap: 0.45rem; align-items: center; }
+    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.45rem; align-items: center; }
     .variety-index { font-family: var(--serif); font-size: 1.55rem; line-height: 0.9; color: var(--line-strong); letter-spacing: -0.08em; }
     .variety-kicker { font-size: 0.54rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
     .variety h3 { margin: 0.1rem 0 0.05rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.04em; }
     .variety-code { font-size: 0.58rem; color: var(--ink-faint); }
-    .quote {
-      display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
-      line-height: 1.1; white-space: nowrap; min-width: 5.2rem;
-      padding: 0.15rem 0.7rem; border-left: 1px solid var(--line);
-    }
-    .quote .qcontract { font-size: 0.66rem; color: var(--ink-faint); letter-spacing: 0.02em; }
-    .quote strong { font-family: var(--serif); font-size: 1.62rem; letter-spacing: -0.03em; color: var(--navy); }
-    .quote .qchg { font-style: normal; font-size: 0.72rem; font-weight: 700; }
-    .quote .qchg.up { color: var(--bull); }
-    .quote .qchg.down { color: var(--bear); }
-    .quote .qchg.flat { color: oklch(50% 0.15 40); }
-    .quote .qasof { font-size: 0.5rem; color: var(--ink-faint); }
     .direction {
       display: inline-flex; align-items: center; gap: 0.3rem;
       min-width: 5rem; padding: 0.32rem 0.48rem;
       border: 1px solid currentColor; border-radius: 999px;
       font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; justify-content: center;
-      white-space: nowrap; justify-self: end;
+      white-space: nowrap;
     }
     .direction svg { width: 0.8rem; height: 0.8rem; }
     .direction.bull { color: var(--bull); background: var(--bull-bg); }
@@ -478,7 +458,6 @@
       .stats { grid-template-columns: 1fr 1fr; }
       .stat { padding: 1rem; }
       .stat b { font-size: 1.7rem; }
-      .stat-updated b { font-size: 1rem; }
       .section { padding: 2rem 0; }
       .section-head { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
       .section-head p { margin-left: 0; text-align: left; max-width: none; }
@@ -487,15 +466,10 @@
       .pf-summary { grid-template-columns: 1fr 1fr; }
       .pf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .variety { min-height: auto; padding: 0.85rem; }
-      .variety-head { grid-template-columns: 1.5rem auto auto minmax(0, 1fr); gap: 0.3rem; }
+      .variety-head { grid-template-columns: 1.7rem 1fr auto; gap: 0.4rem; }
       .variety-index { font-size: 1.35rem; }
       .variety h3 { font-size: 1.25rem; }
-      .quote { min-width: 4.5rem; padding: 0.1rem 0.4rem; }
-      .quote .qcontract { font-size: 0.58rem; }
-      .quote strong { font-size: 1.42rem; }
-      .quote .qchg { font-size: 0.64rem; }
-      .quote .qasof { font-size: 0.48rem; }
-      .direction { min-width: 4.6rem; font-size: 0.66rem; justify-self: end; }
+      .direction { min-width: 4.8rem; font-size: 0.68rem; }
       .trade-cell strong { font-size: 0.72rem; }
       .detail-grid { grid-template-columns: 1fr; }
       .detail-block { padding: 1rem 0.9rem 1.1rem; }
@@ -527,13 +501,10 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .variety-head { grid-template-columns: 12mm auto auto minmax(0, 1fr) !important; gap: 3mm !important; }
+      .variety-head { grid-template-columns: 12mm 1fr auto !important; gap: 3mm !important; }
       .variety-index { color: #777 !important; font-size: 16pt !important; }
       .variety h3 { font-size: 18pt !important; color: #111 !important; }
-      .quote { border-left-color: #bbb !important; min-width: 0 !important; padding: 0 2mm !important; }
-      .quote strong, .quote .qchg, .quote .qcontract, .quote .qasof { color: #111 !important; }
-      .quote strong { font-size: 14pt !important; }
-      .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; justify-self: end; }
+      .direction { min-width: 0 !important; padding: 2mm 3mm !important; font-size: 8pt !important; color: #111 !important; background: #fff !important; }
       .direction svg { width: 10pt !important; height: 10pt !important; }
       .variety-body { gap: 3mm !important; }
       .guide-summary { border-left-color: #111 !important; }
@@ -606,7 +577,7 @@
       <div class="nav-group">
         <p class="nav-label">品种速览</p>
         <a class="nav-link bear" href="#hog"><span class="nav-dot"></span>生猪</a>
-        <a class="nav-link neutral" href="#egg"><span class="nav-dot"></span>鸡蛋</a>
+        <a class="nav-link bull" href="#egg"><span class="nav-dot"></span>鸡蛋</a>
         <a class="nav-link neutral" href="#palm"><span class="nav-dot"></span>棕榈油</a>
         <a class="nav-link bear" href="#coal"><span class="nav-dot"></span>焦煤</a>
         <a class="nav-link neutral" href="#bitumen"><span class="nav-dot"></span>沥青</a>
@@ -626,7 +597,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-11 06:38 · 自动同步</span>
+      <span class="side-tag">2026-12-11 08:31 · 自动同步</span>
     </div>
   </aside>
 
@@ -641,7 +612,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-10 20:26　|　网站刷新：2026-12-11 06:38</div>
+        <div class="date-line">数据截至：2026-12-10 08:30　|　网站刷新：2026-12-11 08:31</div>
       </div>
 
       <header class="hero" id="overview">
@@ -665,10 +636,10 @@
       </header>
 
       <div class="stats" aria-label="市场方向统计">
-        <div class="stat bull" data-scroll-dir="bull" role="button" tabindex="0" title="点击跳到第一个看涨品种"><b>0/6</b><span>看涨品种 ↗</span></div>
-        <div class="stat bear" data-scroll-dir="bear" role="button" tabindex="0" title="点击跳到第一个看空品种"><b>3/6</b><span>看空品种 ↗</span></div>
-        <div class="stat watch" data-scroll-dir="neutral" role="button" tabindex="0" title="点击跳到第一个观望品种"><b>3/6</b><span>观望品种 ↗</span></div>
-        <div class="stat stat-updated"><b>12月10日 20:26</b><span>最近更新（后台数据）</span></div>
+        <div class="stat bull"><b>1/6</b><span>看涨品种</span></div>
+        <div class="stat bear"><b>3/6</b><span>看空品种</span></div>
+        <div class="stat watch"><b>2/6</b><span>观望品种</span></div>
+        <div class="stat"><b>08:31</b><span>最近更新</span></div>
       </div>
 
       <!-- 阅读指引已移至品种总览之后 -->
@@ -681,165 +652,159 @@
         </div>
 
         <div class="snapshot-grid">
-        <article class="variety" id="hog" data-direction="bear">
+        <article class="variety" id="hog">
           <div class="variety-head">
             <div class="variety-index">01</div>
-            <div class="variety-title"><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">LH2703</span><strong>8,870</strong><em class="qchg down">-2.04%</em><span class="qasof">12-09收盘</span></div>
+            <div><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-11</div></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【卖跌 / 做空】等价格反弹到合适位置再卖，别追空。进场：9,250 / 9,350 / 9,450（LH2703 三档限价，30%/40%/30%，下移400点）。止损：收盘破 9,550（收盘价） 认赔走人。止盈：到 8,600 减半 / 8,300 清仓 先落袋一部分。具体以完整报告为准。</p>
+                <p>【卖跌 / 做空】反弹是空头回补，不是真反转，维持挂单、不加码。等价格反弹到 9,250 / 9,350 / 9,450 分批挂空，收盘站上 9,550 就认赔，跌到 8,600 / 8,300 分批止盈。现价追空盈亏比不合格，别追。</p>
               </div>
               <div class="tag-row"><span class="tag ">看空</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-hog">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>9,250 / 9,350 / 9,450（LH2703 三档限价，30%/40%/30%，下移400点）</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>9,550（收盘价）</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>8,600 减半 / 8,300 清仓</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>9,250 / 9,350 / 9,450（分批挂空）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>9,550（收盘站上离场）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>8,600 / 8,300（分批止盈）</strong></div>
               </div>
-              <div class="trade-meta"><span>周期 <b>2027-02-20 前未跌破8,600减半；02-28 前全部离场，不进交割月</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：现价8,870追空盈亏比0.40:1&lt;2:1不合格；不追空、不抄底、点位下移400点；仓位自20%降至15%</div>
+              <div class="trade-meta"><span>周期 <b>持至 03 合约临近交割</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：现价追空盈亏比 0.79:1 不合格；反弹缩量减仓属空头回补，非趋势反转</div>
             </aside>
           </div>
         </article>
-        <article class="variety" id="egg" data-direction="neutral">
+        <article class="variety" id="egg">
           <div class="variety-head">
             <div class="variety-index">02</div>
-            <div class="variety-title"><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JD2706</span><strong>2,788</strong><em class="qchg down">-0.75%</em><span class="qasof">12-09收盘</span></div>
-            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+            <div><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-11</div></div>
+            <div class="direction bull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>看涨</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【先不动手 / 观望】现在没有明确机会，先看着，别急着开仓。进场：不新开多；反弹2,850-2,870减2手（JD2706）。止损：收盘破 2,700（收盘破全平）；2,750 先减2手 认赔走人。止盈：到 2,920 减半；2,850-2,870 先减2手 先落袋一部分。具体以完整报告为准。</p>
+                <p>【减仓防守 / 不新开】JD2706 收盘 2,715 跌破箱体下沿 2,750，开盘先用限价单减 2 手、剩 4 手，千万别用市价单砸。剩余 4 手把止损收紧到 2,700，收盘跌破就全平；买入档全部撤销，不挂空单、也不追空。涨到 2,920 再减一半。</p>
               </div>
-              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="tag-row"><span class="tag ">看涨</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-egg">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>不新开多；反弹2,850-2,870减2手（JD2706）</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>2,700（收盘破全平）；2,750 先减2手</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>2,920 减半；2,850-2,870 先减2手</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>2,750—2,800（买入区，本期已暂停）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>2,700（收盘跌破全平）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>2,920（减半）</strong></div>
               </div>
-              <div class="trade-meta"><span>周期 <b>5-8日时间止损（存量6手），不活跃合约限价单</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：方向由多转空：跌价增仓+破位镜像1/3+现货转弱；破2,750先减2手、破2,700全平，不挂空单</div>
+              <div class="trade-meta"><span>周期 <b>1—2 周</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：收盘跌破箱体下沿 2,750 已触发减仓；不活跃合约平仓用限价单，禁市价砸盘</div>
             </aside>
           </div>
         </article>
-        <article class="variety" id="palm" data-direction="neutral">
+        <article class="variety" id="palm">
           <div class="variety-head">
             <div class="variety-index">03</div>
-            <div class="variety-title"><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">P2705</span><strong>8,900</strong><em class="qchg flat">暴涨·反包</em><span class="qasof">12-10收盘</span></div>
+            <div><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-10</div></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【先别动手】棕榈油今天大涨到8,900，但这是抢跑不是真转强，现在追进去不合适，做空也不建议。别急，先空仓看着：等价格回踩到8,700到8,767这一带稳住、月差继续站住489、其他条件也转好，再考虑买。止损放在8,589，真站上8,900并且条件齐了才算翻多，压力在9,000附近。</p>
+                <p>【先不动手 / 观望】MPOB 利空出尽暴涨、反包成立，但五道闸门没全过，追高盈亏比极差，今天仍不动手。等回踩到 8,767 附近再考虑买，跌破 8,589 认赔；只有站稳 8,900 且月差配合才算转强。现价 8,900 到 8,767 之间是空仓观望区。</p>
               </div>
               <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-palm">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>8,700–8,767 回踩企稳才考虑买（现价 8,900 不追高）</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>8,589（今日低点下方，收盘破作废）</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>站稳 8,900 + 月差≥489 + S 脱离证伪才翻多；9,000 压力减仓</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>8,767（回踩买点，现价观望）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>8,589（跌破认赔）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>8,900（翻多确认线）</strong></div>
               </div>
-              <div class="trade-meta"><span>周期 <b>次日确认月差守 489 后重评</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：不动手：五道闸门 3通过/1警告/1未过，S −117 证伪中；追高盈亏比 0.32&lt;2</div>
+              <div class="trade-meta"><span>周期 <b>1—2 周</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：S 价差 −117 深度证伪未解、抢高盈亏比不足 0.4；站稳 8,900 + 月差≥489 才算结构确认</div>
             </aside>
           </div>
         </article>
-        <article class="variety" id="coal" data-direction="bear">
+        <article class="variety" id="coal">
           <div class="variety-head">
             <div class="variety-index">04</div>
-            <div class="variety-title"><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JM2705</span><strong>1,337</strong><em class="qchg down">-1.33%</em><span class="qasof">12-10收盘</span></div>
+            <div><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-10</div></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【做空/空单持有】焦煤方向还是往下，已经拿着3手空单的继续拿，别再加仓，现在浮盈已有6,421元。没仓位的别在1,337追空，太划不来；只挂1,360到1,380的限价空单等反弹。收盘站上1,420就认赔走人；跌到1,300先平一半，1,250再平一部分，1,200全平落袋，2027年1月底前必须退场。</p>
+                <p>【卖跌 / 做空】空单 3 手继续拿，别加仓。跌到 1,300 平 1 手、1,250 再平 1 手、1,200 全平；收盘站上 1,420 就认赔离场。没持仓的别在现价追空，等反弹到 1,360—1,380 再挂空，2027 年 1 月底前必须退场。</p>
               </div>
               <div class="tag-row"><span class="tag ">看空</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-coal">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>1,360–1,380 限价挂空（现价 1,337 禁止追空，盈亏比 0.45）</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>1,420（收盘站上全部离场）</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>1,300 平半 / 1,250 再平 / 1,200 清仓</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>1,360—1,380（限价反弹挂空）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>1,420（收盘站上离场）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>1,300 / 1,250 / 1,200（分批）</strong></div>
               </div>
               <div class="trade-meta"><span>周期 <b>2027-01-31 前退场</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：已持空单 3 手持有不加仓，浮盈 +6,421；三条件 3/3 满足但现价盈亏比不足</div>
+              <div class="risk-line">风险：禁止现价 1,337 追空（盈亏比 0.45 否决）；挂单必须与止损成对</div>
             </aside>
           </div>
         </article>
-        <article class="variety" id="bitumen" data-direction="neutral">
+        <article class="variety" id="bitumen">
           <div class="variety-head">
             <div class="variety-index">05</div>
-            <div class="variety-title"><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">BU2704</span><strong>4,134</strong><em class="qchg flat">日盘涨</em><span class="qasof">12-10收盘</span></div>
+            <div><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 2026-12-10</div></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【先别动手】沥青今天涨了但只是空头回补，现货还在跌、库存也在涨，别追高。现在只是挂单等：BU2704跌到3,928到3,967这一带再分两批买，最多两成仓；收盘跌破3,849就认赔，涨到4,379先卖一半。近月合约只减不加，其他月份最多各5%，5到8天没走出1.5%就减半。</p>
+                <p>【先不动手 / 观望】今天反弹是空头回补，不是需求转好，只挂下沿买单，坚决不追涨。BU2704 等回落到 3,928—3,967 分两批买，收盘跌破 3,849 认赔，涨到 4,379 先减一半。你手里的 BU2703 空单在退出区，只减不加，反弹回成本附近逐步落袋。</p>
               </div>
               <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-bitumen">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>BU2704 3,928–3,967 分两批限价买（现价 4,134 不追涨）</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>3,849（收盘破止损）</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>4,379 减半</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>3,928—3,967（BU2704 分两批买）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>3,849（收盘跌破离场）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>4,379（减半）</strong></div>
               </div>
-              <div class="trade-meta"><span>周期 <b>5–8 日未走出 1.5% 无条件减半，第 8 日收盘终裁</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：空头回补脉冲非需求转好，现货再跌、厂库转累；仓位≤20%，接续梯队 BU2705/2706 各≤5%</div>
+              <div class="trade-meta"><span>周期 <b>5—8 个交易日</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：空头回补脉冲，只挂下沿买单，坚决不追涨；持仓 BU2703 只减不加</div>
             </aside>
           </div>
         </article>
-        <article class="variety" id="rebar" data-direction="bear">
+        <article class="variety" id="rebar">
           <div class="variety-head">
             <div class="variety-index">06</div>
-            <div class="variety-title"><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-10</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">RB2705</span><strong>2,995</strong><em class="qchg down">-0.89%</em><span class="qasof">12-10收盘</span></div>
+            <div><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-10</div></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
             <div>
               <div class="guide-summary">
                 <h4>人话版 · 怎么做</h4>
-                <p>【先别动手】螺纹钢收在2,995，还在2,954到3,072这个区间中间，上下都没真正突破，今天就观望、不挂单。别提前埋伏：只有日盘收盘真的跌破2,954才做空，止损3,006、目标2,850；收盘站上3,072才反过来做多，止损3,020、目标3,176。盘中假突破不算，每次只开1手。</p>
+                <p>【先不动手 / 观望】收盘 2,995 还在 2,954 到 3,072 的观望区里，现在不挂单、不持仓。只有收盘真的跌破 2,954 才做空（止损 3,006、目标 2,850），收盘站上 3,072 才翻多。盘中接近不算数，只看日盘收盘，绝不提前埋伏。</p>
               </div>
               <div class="tag-row"><span class="tag ">看空</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-rebar">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
               <div class="trade-grid">
-                <div class="trade-cell entry"><span>入手区间</span><strong>2,954–3,072 区间内不挂单；收盘&lt;2,954 做空 / &gt;3,072 做多</strong></div>
-                <div class="trade-cell stop"><span>止损线</span><strong>做空 3,006 / 做多 3,020（1R≈52点）</strong></div>
-                <div class="trade-cell target"><span>止盈 / 确认</span><strong>做空 2,850 / 做多 3,176（2R≈104点）</strong></div>
+                <div class="trade-cell entry"><span>入手区间</span><strong>2,954（收盘破位做空参考）/ 3,072（站上翻多）</strong></div>
+                <div class="trade-cell stop"><span>止损线</span><strong>3,006（空单，收盘口径）</strong></div>
+                <div class="trade-cell target"><span>止盈 / 确认</span><strong>2,850（空单，约 2R）</strong></div>
               </div>
-              <div class="trade-meta"><span>周期 <b>只认日盘收盘确认，盘中穿越不算</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
-              <div class="risk-line">风险：当前 2,995 距下线 41 点，放量增仓下跌但未破线，继续观望不提前埋伏；每次只开 1 手</div>
+              <div class="trade-meta"><span>周期 <b>1—2 周</b></span><span>强度 <b>以报告为准</b></span><span>风险 <b>以报告为准</b></span></div>
+              <div class="risk-line">风险：当前 2,995 在 2,954—3,072 观望区内，不提前埋伏；盘中穿越不算，只认日盘收盘</div>
             </aside>
           </div>
         </article>
@@ -858,7 +823,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+459,521 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+1,370 元</b></div>
-          <div><span>价格时点</span><b>2026-12-11 06:38 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-11 08:31 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
@@ -944,30 +909,30 @@
               <div><div class="detail-eyebrow">DETAIL / 01</div><h4>生猪 · 详细摘要</h4></div>
               <span class="direction bear">看空</span>
             </div>
-            <div class="detail-meta-row"><span>报告日期 <b>2026-12-10</b></span><span>品种代码 <b>LH</b></span></div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-11</b></span><span>品种代码 <b>LH</b></span></div>
             <div class="detail-label">行情与逻辑</div>
-            <ol class="detail-points"><li><span class="point-no">01</span><p>基准2026-12-09收盘：现货周度9.97(12-07发布沿用</p></li><li><span class="point-no">02</span><p>资讯口径12-09六连跌至9.32–9.54双标注)。</p></li><li><span class="point-no">03</span><p>LH2703收8,870(-2.04%)，放量增仓破位创上市新低，贴水扩大至−11.03%，隐含交割现货9,249(较现货低7.23%、低于历史中位−5.3%达1.9pct)，升水收敛超调、盘面透支</p></li><li><span class="point-no">04</span><p>03−09价差−3,610走阔70点六年最陡。</p></li><li><span class="point-no">05</span><p>猪粮比约4.2深亏区(&lt;5后4/5涨中位+18.6%)对空头不利。</p></li><li><span class="point-no">06</span><p>逻辑降级为超跌区反弹做空：点位下移9,250三档、止损9,550、止盈8,600/8,300、仓位15%，现价盈亏比0.40:1不合格</p></li></ol>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>本期结论 ② 本期变化 ③ 逻辑与验证 ④ 供需六维 ⑤ 估值翻译 ⑥ 期限与技术位 ⑦ 操作方案 ⑧ 监控清单/事件 ⑨ 数据源与口径 现货基准（沿用） 9,970 12-07 周度 · 资讯口径最新 12-09 为 9.32–9.54 LH2703 收盘 9,020 +1.69% · 缩量减仓反弹，空头回补 LH2703 升水率 -9.53% 贴水收窄 1.50pct，接近历史中位 03−09 价差 -3,510 上期 −3,610 · 收窄 100，最陡略缓和 主策略 维持·挂单 点位仓位不变，等反弹触发 现价追空盈亏比 0.79:1 &lt;2:1 不合格，不追价 ① 本期结论（一句话 +</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【卖跌 / 做空】等价格反弹到合适位置再卖，别追空。进场：9,250 / 9,350 / 9,450（LH2703 三档限价，30%/40%/30%，下移400点）。止损：收盘破 9,550（收盘价） 认赔走人。止盈：到 8,600 减半 / 8,300 清仓 先落袋一部分。具体以完整报告为准。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【卖跌 / 做空】反弹是空头回补，不是真反转，维持挂单、不加码。等价格反弹到 9,250 / 9,350 / 9,450 分批挂空，收盘站上 9,550 就认赔，跌到 8,600 / 8,300 分批止盈。现价追空盈亏比不合格，别追。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>逢反弹做空LH2703(超跌区反弹做空)+LH2705辅助：点位下移400点，挂9,250/9,350/9,450三档、止损9,550、止盈8,600/8,300、仓位降至15%。</p><p>现价8,870追空盈亏比0.40:1不合格，不追价不抄底。</p></div>
-            <div class="detail-concl bear"><span class="concl-tag">结论</span><p>盯资讯跌势能否传导至涌益周度。</p></div>
-            <div class="detail-links"><a href="reports/%E7%94%9F%E7%8C%AA/%E7%94%9F%E7%8C%AA%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a></div>
+            <div class="detail-guide"><p>本期结论 ② 本期变化 ③ 逻辑与验证 ④ 供需六维 ⑤ 估值翻译 ⑥ 期限与技术位 ⑦ 操作方案 ⑧ 监控清单/事件 ⑨ 数据源与口径 现货基准（沿用） 9,970 12-07 周度 · 资讯口径最新 12-09 为 9.32–9.54</p></div>
+            
+            <div class="detail-links"><a href="reports/%E7%94%9F%E7%8C%AA/%E7%94%9F%E7%8C%AA%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261211.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a></div>
           </div>
           <div class="detail-block" id="detail-egg">
             <div class="detail-head">
               <div><div class="detail-eyebrow">DETAIL / 02</div><h4>鸡蛋 · 详细摘要</h4></div>
-              <span class="direction neutral">观望</span>
+              <span class="direction bull">看涨</span>
             </div>
-            <div class="detail-meta-row"><span>报告日期 <b>2026-12-10</b></span><span>品种代码 <b>JD</b></span></div>
+            <div class="detail-meta-row"><span>报告日期 <b>2026-12-11</b></span><span>品种代码 <b>JD</b></span></div>
             <div class="detail-label">行情与逻辑</div>
-            <ol class="detail-points"><li><span class="point-no">01</span><p>基准12-09收盘：全合约由涨转跌(2706收2,788/-0.75%)，昨收与昨结算口径首次同向、上期分歧解除</p></li><li><span class="point-no">02</span><p>2706跌价增仓+4,368＝新空进场，破位镜像1/3(②第1日需连续2日)，成交13,303回闸第3日闸门达标但为空头放量。</p></li><li><span class="point-no">03</span><p>现货12-09产区3.75持平、12-10晨间全面转弱(北京172落4)，基差+962扩大21，2706跌破现金成本2,800下12点。</p></li></ol>
+            <ol class="detail-points"><li><span class="point-no">01</span><p>基准12-10收盘：全合约普跌唯2701逆势微涨+13(移仓减仓-17,305)。</p></li><li><span class="point-no">02</span><p>JD2706收2,715(-73,-2.62%)跌破箱体下沿2,750，减2手触发。</p></li><li><span class="point-no">03</span><p>跌价增仓连续第2日(+13,191)、成交33,088翻倍=新空进场(镜像②)</p></li><li><span class="point-no">04</span><p>现货12-10普跌镜像③→破位镜像2/3，①(收盘破2,695)未到、仅高20点不追空。</p></li><li><span class="point-no">05</span><p>期现5日同向跌+基差扩大(962→1,035)→趋势市2/3防守型</p></li><li><span class="point-no">06</span><p>12-11晨间现货止跌，只减仓不新开。</p></li><li><span class="point-no">07</span><p>2706破现金成本2,800达85点。</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先不动手 / 观望】现在没有明确机会，先看着，别急着开仓。进场：不新开多；反弹2,850-2,870减2手（JD2706）。止损：收盘破 2,700（收盘破全平）；2,750 先减2手 认赔走人。止盈：到 2,920 减半；2,850-2,870 先减2手 先落袋一部分。具体以完整报告为准。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【减仓防守 / 不新开】JD2706 收盘 2,715 跌破箱体下沿 2,750，开盘先用限价单减 2 手、剩 4 手，千万别用市价单砸。剩余 4 手把止损收紧到 2,700，收盘跌破就全平；买入档全部撤销，不挂空单、也不追空。涨到 2,920 再减一半。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>震荡市4/4但方向转空：JD2706持6手@2,807.67浮亏-1,180，破2,750先减2手、2,700收盘全平，反弹2,850-2,870减2手、2,920减半</p><p>不新开多、不挂空单。</p></div>
-            <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>持仓多6手浮亏-1,180元，破2,750先减2手、2,700全平。</p></div>
-            <div class="detail-links"><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
+            <div class="detail-guide"><p>震荡转趋势市2/3防守型：JD2706收2,715跌破箱体下沿2,750，开盘限价减2手剩4手，收盘破2,700全平</p><p>买入档全撤、不挂空单</p><p>破位镜像2/3(①未到)不追空。</p><p>浮亏-5,560元占保证金28.4%。</p></div>
+            <div class="detail-concl bull"><span class="concl-tag">结论</span><p>持仓多6手浮亏-5,560元。</p></div>
+            <div class="detail-links"><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261211.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E9%B8%A1%E8%9B%8B/%E9%B8%A1%E8%9B%8B%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261211.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
           </div>
           <div class="detail-block" id="detail-palm">
             <div class="detail-head">
@@ -978,9 +943,9 @@
             <div class="detail-label">行情与逻辑</div>
             <ol class="detail-points"><li><span class="point-no">01</span><p>一句话：MPOB 利空出尽式暴涨，反包成立、月差回 489，双条件六期来首次齐 2 条——进步是真的</p></li><li><span class="point-no">02</span><p>但 S 价差 −117 深度证伪未解、放量不满足缩量企稳、抢高盈亏比极差，闸门未全过，今天仍不动手。</p></li><li><span class="point-no">03</span><p>一、口径纪律与本期定位 判定口径 · 收盘价与结算价严格分开：P2705 收盘 8900、结算 8767、昨结 8621</p></li><li><span class="point-no">04</span><p>月差、S 价差、基差统一用 收盘价口径 。</p></li><li><span class="point-no">05</span><p>· 判定标的写全合约号 P2705</p></li><li><span class="point-no">06</span><p>近月 P2701 临近交割、流动性下降，不作判定主标的，仅用于月差。</p></li><li><span class="point-no">07</span><p>· 未取得字段标&quot;未取得&quot;不推算</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先别动手】棕榈油今天大涨到8,900，但这是抢跑不是真转强，现在追进去不合适，做空也不建议。别急，先空仓看着：等价格回踩到8,700到8,767这一带稳住、月差继续站住489、其他条件也转好，再考虑买。止损放在8,589，真站上8,900并且条件齐了才算翻多，压力在9,000附近。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先不动手 / 观望】MPOB 利空出尽暴涨、反包成立，但五道闸门没全过，追高盈亏比极差，今天仍不动手。等回踩到 8,767 附近再考虑买，跌破 8,589 认赔；只有站稳 8,900 且月差配合才算转强。现价 8,900 到 8,767 之间是空仓观望区。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>不动手：收 8,900 放量长阳属抢跑，追高盈亏比仅 0.32；不裸空。</p><p>只在回踩 8,700–8,767 企稳且月差守 489、S 脱离证伪、盈亏比≥2 时再买</p><p>现价至 8,767 之间空仓等待。</p></div>
+            <div class="detail-guide"><p>操作卡（先看这里） 不动手 五道闸门 3 通过 / 1 警告 / 1 未过 · 双条件齐 2 条（六期来首次）· 三条件齐 2/3 · 方向评分 +0.53（中性偏多，较昨日 −1.05 大幅转暖） 能做多吗？ 暂不能（不追高） 能做空吗？</p></div>
             <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>盘中/夜盘数据只作提示。</p></div>
             <div class="detail-links"><a href="reports/%E6%A3%95%E6%A6%88%E6%B2%B9/%E6%A3%95%E6%A6%88%E6%B2%B9%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210_%E6%94%B6%E7%9B%98%E7%89%88.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E6%A3%95%E6%A6%88%E6%B2%B9/%E6%A3%95%E6%A6%88%E6%B2%B9%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210_%E6%94%B6%E7%9B%98%E7%89%88.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
           </div>
@@ -993,9 +958,9 @@
             <div class="detail-label">行情与逻辑</div>
             <ol class="detail-points"><li><span class="point-no">01</span><p>JM2705收1337(结算1352)，冲高1372回落、对昨收-1.33%，主力减仓6.83%多头离场。</p></li><li><span class="point-no">02</span><p>中央经济工作会议无超预期刺激，做空时间条件升级满足、三条件3/3全满足，但现价盈亏比0.45一票否决，故持有为主、禁追空。</p></li><li><span class="point-no">03</span><p>铁水225.18万吨连降8周、钢厂盈利率9.52%、蒙煤通关1353车高位</p></li><li><span class="point-no">04</span><p>深贴水基差+419限制下方。</p></li><li><span class="point-no">05</span><p>五维综合分延续偏空，需求维C006零流拍无挂牌量降权不采信。</p></li><li><span class="point-no">06</span><p>做空三条件满足但价格未到位，限价1360-1380挂空、止损1420。</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【做空/空单持有】焦煤方向还是往下，已经拿着3手空单的继续拿，别再加仓，现在浮盈已有6,421元。没仓位的别在1,337追空，太划不来；只挂1,360到1,380的限价空单等反弹。收盘站上1,420就认赔走人；跌到1,300先平一半，1,250再平一部分，1,200全平落袋，2027年1月底前必须退场。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【卖跌 / 做空】空单 3 手继续拿，别加仓。跌到 1,300 平 1 手、1,250 再平 1 手、1,200 全平；收盘站上 1,420 就认赔离场。没持仓的别在现价追空，等反弹到 1,360—1,380 再挂空，2027 年 1 月底前必须退场。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>做空 JM2705≤5%：已持 3 手继续拿、禁加仓</p><p>未持仓只在 1,360–1,380 限价挂空，禁止现价 1,337 追空（盈亏比 0.45）。</p><p>止损收盘站上 1,420</p><p>止盈 1,300/1,250/1,200 分批，2027-01-31 前退场。</p></div>
+            <div class="detail-guide"><p>做空JM2705≤5%</p><p>已持仓持有禁加仓、浮盈+6421元</p><p>未持仓禁现价1337追空(盈亏比0.45否决)，仅限价1360-1380挂空</p><p>止损1420，止盈1300/1250/1200</p><p>2027-01-31前退场</p><p>三条件3/3满足。</p></div>
             <div class="detail-concl bear"><span class="concl-tag">结论</span><p>持仓浮盈+6421元。</p></div>
             <div class="detail-links"><a href="reports/%E7%84%A6%E7%85%A4/%E7%84%A6%E7%85%A4%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E7%84%A6%E7%85%A4/%E7%84%A6%E7%85%A4%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
           </div>
@@ -1008,9 +973,9 @@
             <div class="detail-label">行情与逻辑</div>
             <ol class="detail-points"><li><span class="point-no">01</span><p>12/10日盘全线上涨1.3%~1.8%但外盘原油双跌，属空头回补式脉冲。</p></li><li><span class="point-no">02</span><p>厂库37.0万吨(+7.6%)、社库27.0万吨(+0.3%)转累库，总库64万吨</p></li><li><span class="point-no">03</span><p>山东现货4410(-20)，冬储未启。</p></li><li><span class="point-no">04</span><p>趋势条件3:1但门禁未齐，维持震荡市区间模式。</p></li><li><span class="point-no">05</span><p>主战场BU2704(黄金区T-126、持仓4.7万手、成交连续3日过5000手)下沿3928–3967挂单</p></li><li><span class="point-no">06</span><p>BU2705/2706流动性未达标仅≤5%试仓。</p></li><li><span class="point-no">07</span><p>9变量中库存/现货/需求/第9变量4盏红灯，裂解低估绿灯。</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先别动手】沥青今天涨了但只是空头回补，现货还在跌、库存也在涨，别追高。现在只是挂单等：BU2704跌到3,928到3,967这一带再分两批买，最多两成仓；收盘跌破3,849就认赔，涨到4,379先卖一半。近月合约只减不加，其他月份最多各5%，5到8天没走出1.5%就减半。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先不动手 / 观望】今天反弹是空头回补，不是需求转好，只挂下沿买单，坚决不追涨。BU2704 等回落到 3,928—3,967 分两批买，收盘跌破 3,849 认赔，涨到 4,379 先减一半。你手里的 BU2703 空单在退出区，只减不加，反弹回成本附近逐步落袋。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>不追涨：今日反弹是空头回补，现货再跌、厂库转累。</p><p>BU2704 只在 3,928–3,967 分两批限价买（≤20%），收盘破 3,849 止损，≥4,379 减半</p><p>BU2705/2706 接续≤5%，近月只减不加。</p></div>
+            <div class="detail-guide"><p>震荡市不追涨：全线反弹1.3%~1.8%属空头回补脉冲，现货再跌、厂库转累。</p><p>BU2704下沿3928–3967限价分批买(≤20%)、减≥4379、破3849止损</p><p>BU2705/2706接续≤5%</p><p>近月只减不加。</p></div>
             <div class="detail-concl neutral"><span class="concl-tag">结论</span><p>机构12/10观点偏空占优。</p></div>
             <div class="detail-links"><a href="reports/%E6%B2%A5%E9%9D%92/%E6%B2%A5%E9%9D%92%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a><a href="reports/%E6%B2%A5%E9%9D%92/%E6%B2%A5%E9%9D%92%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210.md" target="_blank" rel="noopener">查看 Markdown 摘要 ↗</a></div>
           </div>
@@ -1023,9 +988,9 @@
             <div class="detail-label">行情与逻辑</div>
             <ol class="detail-points"><li><span class="point-no">01</span><p>本期暂无可用摘要。</p></li></ol>
             <div class="detail-label">人话版 · 怎么做</div>
-            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先别动手】螺纹钢收在2,995，还在2,954到3,072这个区间中间，上下都没真正突破，今天就观望、不挂单。别提前埋伏：只有日盘收盘真的跌破2,954才做空，止损3,006、目标2,850；收盘站上3,072才反过来做多，止损3,020、目标3,176。盘中假突破不算，每次只开1手。</p></div>
+            <div class="detail-plain"><span class="plain-badge">大白话</span><p>【先不动手 / 观望】收盘 2,995 还在 2,954 到 3,072 的观望区里，现在不挂单、不持仓。只有收盘真的跌破 2,954 才做空（止损 3,006、目标 2,850），收盘站上 3,072 才翻多。盘中接近不算数，只看日盘收盘，绝不提前埋伏。</p></div>
             <div class="detail-label">操作指引（专业版）</div>
-            <div class="detail-guide"><p>观望不挂单：收盘 2,995 仍在 2,954–3,072 区间内。</p><p>收盘跌破 2,954 才做空（止损 3,006、目标 2,850）</p><p>收盘站上 3,072 才做多（止损 3,020、目标 3,176）</p><p>只认日盘收盘，盘中穿越不算，1 手。</p></div>
+            <div class="detail-guide"><p>HOW TO TRADE · 操作指令（可直接照抄执行） 当前空仓 收盘 2,995 位于触发区间 [2,954 ~ 3,072] 内 → 观望，不挂单、不持仓。</p><p>距重开空线 2,954 仅 41 点 （上期 72 点），距翻多线 3,07</p></div>
             
             <div class="detail-links"><a href="reports/%E8%9E%BA%E7%BA%B9%E9%92%A2/%E8%9E%BA%E7%BA%B9%E9%92%A2%E6%9C%9F%E8%B4%A7%E7%9B%91%E6%8E%A7%E6%8A%A5%E5%91%8A_20261210_%E7%AC%AC15%E6%9C%9F.html" target="_blank" rel="noopener">查看完整 HTML 报告 ↗</a></div>
           </div>
@@ -1071,29 +1036,6 @@
     menuToggle.addEventListener('click', () => body.classList.toggle('nav-open'));
     backdrop.addEventListener('click', closeMenu);
     navLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-    // 统计卡片点击：滚到对应方向的第一个品种卡片（看涨/看空/观望）
-    document.querySelectorAll('.stat[data-scroll-dir]').forEach(card => {
-      const jump = () => {
-        closeMenu();
-        const dir = card.getAttribute('data-scroll-dir');
-        const target = Array.from(document.querySelectorAll('article.variety[data-direction]'))
-          .find(el => el.getAttribute('data-direction') === dir);
-        if (!target) {
-          // 该方向本期没有品种：轻抖一下给出反馈，而不是点了没反应
-          card.classList.remove('no-target');
-          void card.offsetWidth;
-          card.classList.add('no-target');
-          setTimeout(() => card.classList.remove('no-target'), 450);
-          return;
-        }
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-      card.addEventListener('click', jump);
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); }
-      });
-    });
 
     function clearPrintTarget() {
       delete body.dataset.printTarget;
