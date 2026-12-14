@@ -282,23 +282,24 @@
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     }
     .variety:hover { transform: translateY(-2px); box-shadow: 0 16px 32px oklch(25% 0.03 250 / 0.09); border-color: var(--line-strong); }
-    .variety-head { display: grid; grid-template-columns: 1.9rem auto auto minmax(0, 1fr); gap: 0.45rem; align-items: center; }
+    .variety-head { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto auto; gap: 0.45rem; align-items: center; }
+    .variety-title { min-width: 0; }
     .variety-index { font-family: var(--serif); font-size: 1.55rem; line-height: 0.9; color: var(--line-strong); letter-spacing: -0.08em; }
     .variety-kicker { font-size: 0.54rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
     .variety h3 { margin: 0.1rem 0 0.05rem; font-family: var(--serif); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.04em; }
     .variety-code { font-size: 0.58rem; color: var(--ink-faint); }
     .quote {
       display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
-      line-height: 1.1; white-space: nowrap; min-width: 5.2rem;
-      padding: 0.15rem 0.7rem; border-left: 1px solid var(--line);
+      line-height: 1.15; white-space: nowrap; min-width: 4.2rem; max-width: 5.6rem;
+      padding: 0.15rem 0.6rem; border-left: 1px solid var(--line);
     }
     .quote .qcontract { font-size: 0.66rem; color: var(--ink-faint); letter-spacing: 0.02em; }
     .quote strong { font-family: var(--serif); font-size: 1.62rem; letter-spacing: -0.03em; color: var(--navy); }
-    .quote .qchg { font-style: normal; font-size: 0.72rem; font-weight: 700; }
+    .quote .qchg { font-style: normal; font-size: 0.72rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .quote .qchg.up { color: var(--bull); }
     .quote .qchg.down { color: var(--bear); }
     .quote .qchg.flat { color: oklch(50% 0.15 40); }
-    .quote .qasof { font-size: 0.5rem; color: var(--ink-faint); }
+    .quote .qasof { font-size: 0.5rem; color: var(--ink-faint); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .direction {
       display: inline-flex; align-items: center; gap: 0.3rem;
       min-width: 5rem; padding: 0.32rem 0.48rem;
@@ -487,15 +488,15 @@
       .pf-summary { grid-template-columns: 1fr 1fr; }
       .pf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .variety { min-height: auto; padding: 0.85rem; }
-      .variety-head { grid-template-columns: 1.5rem auto auto minmax(0, 1fr); gap: 0.3rem; }
+      .variety-head { grid-template-columns: 1.4rem minmax(0, 1fr) auto auto; gap: 0.35rem; align-items: center; }
       .variety-index { font-size: 1.35rem; }
       .variety h3 { font-size: 1.25rem; }
-      .quote { min-width: 4.5rem; padding: 0.1rem 0.4rem; }
+      .quote { min-width: 3.9rem; max-width: 5rem; padding: 0.1rem 0.35rem; }
       .quote .qcontract { font-size: 0.58rem; }
-      .quote strong { font-size: 1.42rem; }
-      .quote .qchg { font-size: 0.64rem; }
-      .quote .qasof { font-size: 0.48rem; }
-      .direction { min-width: 4.6rem; font-size: 0.66rem; justify-self: end; }
+      .quote strong { font-size: 1.32rem; }
+      .quote .qchg { font-size: 0.6rem; }
+      .quote .qasof { font-size: 0.46rem; }
+      .direction { min-width: auto; padding: 0.28rem 0.4rem; font-size: 0.64rem; justify-self: end; }
       .trade-cell strong { font-size: 0.72rem; }
       .detail-grid { grid-template-columns: 1fr; }
       .detail-block { padding: 1rem 0.9rem 1.1rem; }
@@ -527,7 +528,7 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .variety-head { grid-template-columns: 12mm auto auto minmax(0, 1fr) !important; gap: 3mm !important; }
+      .variety-head { grid-template-columns: 12mm minmax(0, 1fr) auto auto !important; gap: 3mm !important; }
       .variety-index { color: #777 !important; font-size: 16pt !important; }
       .variety h3 { font-size: 18pt !important; color: #111 !important; }
       .quote { border-left-color: #bbb !important; min-width: 0 !important; padding: 0 2mm !important; }
@@ -626,7 +627,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-14 08:24 · 自动同步</span>
+      <span class="side-tag">2026-12-14 08:54 · 自动同步</span>
     </div>
   </aside>
 
@@ -641,7 +642,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-14 07:50　|　网站刷新：2026-12-14 08:24</div>
+        <div class="date-line">数据截至：2026-12-14 07:50　|　网站刷新：2026-12-14 08:54</div>
       </div>
 
       <header class="hero" id="overview">
@@ -685,7 +686,7 @@
           <div class="variety-head">
             <div class="variety-index">01</div>
             <div class="variety-title"><div class="variety-kicker">LIVE HOG</div><h3>生猪</h3><div class="variety-code">LH · 2026-12-14</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">LH2703</span><strong>9,075</strong><em class="qchg up">+55（+0.61%，12-11收盘）</em><span class="qasof">2026-12-11收盘</span></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">LH2703</span><strong>9,075</strong><em class="qchg up">+0.61%</em><span class="qasof">12-11收盘</span></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
@@ -712,7 +713,7 @@
           <div class="variety-head">
             <div class="variety-index">02</div>
             <div class="variety-title"><div class="variety-kicker">EGG</div><h3>鸡蛋</h3><div class="variety-code">JD · 2026-12-14</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JD2706</span><strong>2,727</strong><em class="qchg up">+12（+0.44%；昨结算口径−15/−0.55%）</em><span class="qasof">2026-12-11收盘</span></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JD2706</span><strong>2,727</strong><em class="qchg up">+0.44%</em><span class="qasof">12-11收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -739,7 +740,7 @@
           <div class="variety-head">
             <div class="variety-index">03</div>
             <div class="variety-title"><div class="variety-kicker">PALM OIL</div><h3>棕榈油</h3><div class="variety-code">P · 2026-12-11</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">P2705</span><strong>8,838</strong><em class="qchg up">+71（+0.81%，对昨结）；对昨收−62（−0.70%）</em><span class="qasof">2026-12-11 日盘收盘</span></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">P2705</span><strong>8,838</strong><em class="qchg up">+0.81%</em><span class="qasof">12-11收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -766,7 +767,7 @@
           <div class="variety-head">
             <div class="variety-index">04</div>
             <div class="variety-title"><div class="variety-kicker">COKING COAL</div><h3>焦煤</h3><div class="variety-code">JM · 2026-12-11</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JM2705</span><strong>1,334.5</strong><em class="qchg flat">−0.19%（对昨收）/ −1.29%（对昨结）</em><span class="qasof">2026-12-11收盘</span></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">JM2705</span><strong>1,334.5</strong><em class="qchg down">-0.19%</em><span class="qasof">12-11收盘</span></div>
             <div class="direction bear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>看空</div>
           </div>
           <div class="variety-body">
@@ -793,8 +794,8 @@
           <div class="variety-head">
             <div class="variety-index">05</div>
             <div class="variety-title"><div class="variety-kicker">BITUMEN</div><h3>沥青</h3><div class="variety-code">BU · 2026-12-11</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">BU2704</span><strong>4,040</strong><em class="qchg flat">−94（−2.27%）</em><span class="qasof">2026-12-11 日盘收盘</span></div>
-            <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">BU2704</span><strong>4,040</strong><em class="qchg down">-2.27%</em><span class="qasof">12-11收盘</span></div>
+            <div class="direction neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>双预案</div>
           </div>
           <div class="variety-body">
             <div>
@@ -802,7 +803,7 @@
                 <h4>人话版 · 怎么做</h4>
                 <p>【买涨怎么买】BU2704现在4040，离便宜区3925–3964只差约1.9%，把限价买单挂在3925–3964，分两批买、最多两成仓；收盘跌破3847认赔出来，涨到4382先卖一半。BU2705/2706只在各自买区试5%。【看空怎么做】今天别追空；只有连续2天收盘都低于3847、增仓下跌、现货再降三条都齐了，才用不超过5%的仓位试空，收盘收回3925上方就回补，跌到3980先回补一半。近月2701/2702/2703只减不加。</p>
               </div>
-              <div class="tag-row"><span class="tag tag-watch">观望</span><span class="tag ">最新报告</span></div>
+              <div class="tag-row"><span class="tag ">双预案</span><span class="tag ">最新报告</span></div>
               <div class="variety-actions"><a class="btn secondary" href="#detail-bitumen">详细分析</a><button class="btn secondary" type="button" data-action="print">PDF</button></div>
             </div>
             <aside class="data-panel">
@@ -820,7 +821,7 @@
           <div class="variety-head">
             <div class="variety-index">06</div>
             <div class="variety-title"><div class="variety-kicker">REBAR</div><h3>螺纹钢</h3><div class="variety-code">RB · 2026-12-11</div></div>
-            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">RB2705</span><strong>2,969</strong><em class="qchg flat">−41（−1.36%，vs昨结算3,010）；较前收−26（−0.87%）</em><span class="qasof">2026-12-11 日盘收盘</span></div>
+            <div class="quote" aria-label="最新收盘报价"><span class="qcontract">RB2705</span><strong>2,969</strong><em class="qchg down">-1.36%</em><span class="qasof">12-11收盘</span></div>
             <div class="direction neutral watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>观望</div>
           </div>
           <div class="variety-body">
@@ -858,7 +859,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+406,060 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+5,220 元</b></div>
-          <div><span>价格时点</span><b>2026-12-14 08:24 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-14 08:54 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
@@ -899,8 +900,8 @@
             <div><span>手数</span><strong>7 手</strong></div>
             <div class="loss"><span>浮动盈亏</span><strong>-5,110 元</strong></div>
           </div>
-          <div class="pf-plain"><span class="plain-badge">大白话</span><p>多单 7 手、成本 2800。最新报告要求先防守：限价减 2 手，剩 5 手；收盘跌破 2700 剩余全平；反弹到 2850–2870 再减 2 手。买入档全撤，别抄底、别追空；这个合约不活跃，平仓一定用限价单。</p></div>
-          <div class="pf-risk">风险线：收盘跌破 2700 剩余全平；2850–2870 再减 2 手；撤销全部买入档；不追空；不活跃合约用限价单</div>
+          <div class="pf-plain"><span class="plain-badge">大白话</span><p>多单 7 手、成本 2800。最新 12-14 报告要求先持有防守：不加仓、不抄底、也不追空；买入档全撤。收盘跌破 2700 全平；反弹到 2850–2870 再用限价减 2 手。这个合约不活跃，平仓一定用限价单。</p></div>
+          <div class="pf-risk">风险线：先不加不减；收盘跌破 2700 全平；2850–2870 再减 2 手；买入档全撤；不追空；不活跃合约用限价单</div>
         </article>
         </div>
       </section>
@@ -1002,7 +1003,7 @@
           <div class="detail-block" id="detail-bitumen">
             <div class="detail-head">
               <div><div class="detail-eyebrow">DETAIL / 05</div><h4>沥青 · 详细摘要</h4></div>
-              <span class="direction neutral">观望</span>
+              <span class="direction neutral">双预案</span>
             </div>
             <div class="detail-meta-row"><span>报告日期 <b>2026-12-11</b></span><span>品种代码 <b>BU</b></span></div>
             <div class="detail-label">行情与逻辑</div>
