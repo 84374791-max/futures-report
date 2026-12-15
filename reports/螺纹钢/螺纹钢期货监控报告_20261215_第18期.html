@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>螺纹钢期货监控报告 · 2026-12-15 · 第18期</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--muted:#5b6472;--line:#e3e7ee;
+    --red:#c0392b;--green:#1e8e5a;--amber:#b7791f;--blue:#1f5fbf;--tagbg:#eef2f8;}
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.65;}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px 14px 48px;}
+  header.hero{background:linear-gradient(135deg,#14304f,#1f5fbf);color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:16px;}
+  header.hero h1{margin:0 0 6px;font-size:22px;}
+  header.hero .sub{font-size:13px;opacity:.92;}
+  .badges{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12.5px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;}
+  .card h2{margin:0 0 12px;font-size:18px;border-left:4px solid var(--blue);padding-left:10px;}
+  .card h3{margin:16px 0 8px;font-size:15px;color:#33415a;}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--tagbg);font-weight:600;white-space:nowrap;}
+  .num{text-align:right;font-variant-numeric:tabular-nums;}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600;margin-right:6px;}
+  .t-green{background:#e6f4ec;color:var(--green);}
+  .t-red{background:#fdeceb;color:var(--red);}
+  .t-amber{background:#fdf3e3;color:var(--amber);}
+  .t-grey{background:#eceff3;color:var(--muted);}
+  .t-blue{background:#e8f0fb;color:var(--blue);}
+  .callout{border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px;}
+  .c-blue{background:#eef4fd;border:1px solid #c9dcf5;}
+  .c-amber{background:#fdf6e8;border:1px solid #f0dfb8;}
+  .c-red{background:#fdeeed;border:1px solid #f2c9c5;}
+  .c-green{background:#e9f5ee;border:1px solid #c4e4d2;}
+  .muted{color:var(--muted);font-size:13px;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0;}
+  .kpi{background:var(--tagbg);border-radius:10px;padding:10px 12px;}
+  .kpi .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  ul{margin:6px 0 6px 20px;padding:0;}
+  li{margin:4px 0;}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 10px 0;}
+  a{color:var(--blue);}
+  @media(max-width:600px){.wrap{padding:10px 10px 40px;}header.hero{padding:12px 14px;margin-bottom:10px;}
+    header.hero h1{font-size:18px;margin-bottom:4px;}header.hero .sub{font-size:11.5px;line-height:1.45;}
+    .badges{margin-top:8px;gap:5px;}.badge{font-size:11px;padding:2px 8px;}
+    .card{padding:14px 12px;margin-bottom:12px;}th,td{padding:6px 6px;font-size:13px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>螺纹钢期货每日监控报告 · SHFE RB</h1>
+  <div class="sub">第 18 期 ｜ 数据基准日 2026-12-15（周二，日盘已收盘）｜ 方法论：SVE-T V3.1（商品期货方法论_完整体系_20261130）｜ 本金 230,000 元</div>
+  <div class="badges">
+    <span class="badge">监控合约：RB2705（远月，剩 151 天）</span>
+    <span class="badge">收盘 2,949（较前收 +11 / +0.37%；vs 昨结算 2,950 为 -1 / -0.03%）</span>
+    <span class="badge">信号：观望（收盘回到 2,930 ~ 3,072 区间内，未破线）</span>
+    <span class="badge">触发区间 [2,930 ~ 3,072]，做空线随窗口下移 24 点</span>
+    <span class="badge">状态：偏空但动能收敛（close&lt;MA20、mom20 -76→-20）</span>
+    <span class="badge">八闸：1 手资格全通过，G5 分位回落至 50.4%</span>
+  </div>
+</header>
+
+<section class="card" id="how-to-trade">
+  <h2>① HOW TO TRADE · 操作卡（可直接照抄执行）</h2>
+  <div class="callout c-amber">
+    <span class="tag t-amber">信号转观望</span>
+    <b>12-15 日盘收盘 2,949 重新回到做空线 2,930 与翻多线 3,072 之间 → 本期观望，不新开仓。</b>
+    上期（12-14）收盘 2,938 曾破 2,954 触发做空 1 手；本期价格反弹 11 点收 2,949，且做空线随 20 日窗口滚动由 2,954 下移至 2,930（12-14 低点滚入窗口成为新的前 20 日最低）。收盘重新落回区间内、未破任何线，<b>没有新的入场许可</b>：不追空、不提前埋伏、不新开仓。区间突破预案见下表，未破线前一律不动手。
+  </div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>情形</th><th>触发条件（只认日盘收盘价）</th><th>动作</th><th>进场参考</th><th>止损（1R≈51.21 点）</th><th>止盈（2R≈102.4 点）</th><th>手数</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-grey">观望（当前）</span></td>
+        <td><b>收盘落在 2,930 ~ 3,072 之间</b>（今日 2,949 ✓，区间内，未破线）</td>
+        <td><b>不新开仓、不挂单</b>；已持空单者继续按止损/止盈管理</td><td>—</td><td>—</td><td>—</td><td><b>0 新增</b></td></tr>
+      <tr><td><span class="tag t-green">破下沿做空</span></td>
+        <td><b>收盘 &lt; 2,930</b>（新做空线，尚未发生）</td>
+        <td>做空 1 手</td><td class="num">≈2,930</td><td class="num">≈2,981</td><td class="num">≈2,828</td><td><b>1 手</b></td></tr>
+      <tr><td><span class="tag t-red">站上沿做多</span></td>
+        <td><b>收盘 &gt; 3,072</b>（翻多线，尚未发生）</td>
+        <td>做多 1 手</td><td class="num">≈3,072</td><td class="num">≈3,021</td><td class="num">≈3,174</td><td><b>1 手</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout c-blue">
+    <b>执行纪律</b>：只开 <b>1 手</b>，两条触发线都是<b>区间突破预案</b>，未破线前不动手；触发只看日盘收盘，盘中穿越、夜盘、早盘都不算（今日最低 2,933 曾逼近但未破 2,930，以收盘 2,949 为准）。跳空越过止损按开盘价成交、损失可能超 1R；止盈到位先平一半、剩余移动止损。<b>上期若已按信号开出空单</b>，其止损 3,008 / 目标 2,845 按进场时口径<b>提前定死、不随触发线滚动而改</b>，本期未触及则继续持有、不加码。资讯只做定性叠加，<b>不产生信号、不改止损</b>。
+  </div>
+</section>
+
+<section class="card">
+  <h2>② 人话版 · 怎么做</h2>
+  <div class="callout c-amber">
+    <b>【先别动手 / 观望】</b>螺纹钢今天收 2,949，比昨天反弹了 11 块，重新回到 <b>2,930 到 3,072</b> 这个区间的中间。既没跌破 2,930 做空线，也没站上 3,072 翻多线——按规矩，<b>这种时候先别开新仓</b>，别追空，也别追多。<br>
+    <b>怎么办：</b>往下<b>真跌破 2,930</b>（要看下午 3 点的收盘价，不是盘中一晃）再<b>买跌（做空）1 手</b>，止损放 <b>2,981</b>，跌到 <b>2,828</b> 先平一半；往上<b>真站上 3,072</b> 再<b>买涨（做多）1 手</b>，止损放 <b>3,021</b>，涨到 <b>3,174</b> 先平一半。不管哪边都<b>只开 1 手</b>，<b>没破线之前一股都别动</b>。昨天那张空单如果你已经开了，就按原来的止损 3,008、目标 2,845 拿着，没到就别乱动、也别加码——它不会因为做空线往下挪了就改止损。
+  </div>
+</section>
+
+<section class="card">
+  <h2>③ 本期核心变化（对比第 17 期 · 12-14）</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">2,949</div><div class="l">收盘（较前收 +11 / +0.37%；vs 昨结算 -1 / -0.03%）</div></div>
+    <div class="kpi"><div class="v">-39.3%</div><div class="l">成交量萎缩（1,041,827 → 632,484 手）</div></div>
+    <div class="kpi"><div class="v">+35,048</div><div class="l">持仓增量（+1.93%，增幅显著放缓）</div></div>
+    <div class="kpi"><div class="v">-20</div><div class="l">mom20（上期 -76，20 日动量急剧收敛）</div></div>
+  </div>
+  <ul>
+    <li><b>信号由做空转观望，收盘回到区间内</b>：上期收盘 2,938 &lt; 2,954 触发做空；本期开 2,938、高 2,950、低 2,933、收 2,949，<b>收盘重新落在 2,930 ~ 3,072 之间</b>，未跌破做空线、也未站上翻多线，<b>无新信号 → 观望</b>。价格反弹 11 点、跌势收敛，触发后不追空、不反复开仓。</li>
+    <li><b>做空线随窗口滚动下移 24 点：2,954 → 2,930</b>：这不是改参数，而是正常的 20 日窗口滚动——12-14 创下的低点 2,930 进入"前 20 日最低"窗口，取代了原先 11-23 的 2,954。收盘 2,949 因此重新站到做空线<b>上方 19 点</b>，距翻多线 3,072 尚有 123 点。</li>
+    <li><b>缩量反弹、增仓放缓</b>：成交 632,484 手（较上期 -39.3%），持仓 1,850,232 手（+35,048，+1.93%，远低于上期 +140,823）。量能大幅退潮、持仓小幅增加，说明低位多空趋于谨慎、下行动能衰减，而非新一轮主动抛压。媒体"跌 1 点 / -0.03%"用<b>昨结算 2,950</b>；按前收 2,938 算是 +11 点（+0.37%）；结算价 2,941 较昨结算 -9 点（-0.30%）。三个口径均已核实。</li>
+    <li><b>状态仍偏空，但动能与方向性双双收敛</b>：close 2,949 &lt; MA20 3,006.6 ✓、MA20 &lt; MA60 3,052.1 ✓、mom20 -20 &lt; 0 ✓，三条件仍满足、状态偏空；但 mom20 由 -76 急剧收敛至 -20（20 日前高点滚出窗口），ER20 由 0.288 降至 0.087（净位移 20 点 / 路径 230 点）。状态是环境描述，<b>真正决定出手的是收盘是否破线</b>。</li>
+    <li><b>波动率大幅回落，G5 脱离边缘</b>：ATR20 28.45（上期 30.20），R=51.21 点 ≈ 512 元/手（本金 0.22%）。RB0 长历史 250 日分位：ATR <b>50.4%</b>、实现波动率 49.6%（上期 73.2% / 68.8%），均远低于 75% 回避线，G5 由"边缘通过"转为<b>安全通过</b>，闸门未关闭。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>④ 数据核对与交叉验证（基准 B = 2026-12-15 日盘收盘）</h2>
+  <ul>
+    <li><b>交易日识别</b>：2026-12-15 为周二交易日；新浪 RB2705 日线最后一根 K 线日期 = 2026-12-15，5 分钟线尾 bar 时间戳 15:00，两者一致。日盘已收盘，本期按当日收盘硬判定，不使用夜盘/早盘。</li>
+    <li><b>C 级自洽校验通过</b>：日线（开 2,938 / 高 2,950 / 低 2,933 / 收 2,949 / 结算 2,941 / 量 632,484 / 持仓 1,850,232）与 5 分钟线尾 bar（15:00 收 2,949、持仓 1,850,232）逐位一致。<b>快照接口 <code>nf_RB2705</code> 本期返回 Forbidden</b>（不可用时如实标注），本期自洽校验降级为"日线 + 分钟线"两项，不冒用快照数字。</li>
+    <li><b>B 级核对通过（第三方逐位一致）</b>：① 兰格钢铁"RB2705 今天低开后窄幅震荡、尾盘小幅回升，收盘 2,949，较上一交易日下跌 1 元、跌幅 0.03%，开 2,938、高 2,950、低 2,933、持仓 185.02 万手、增加 3.50 万手"；② 腾讯新闻"截至 15 日收盘，螺纹钢主力 05 合约报 2,949 点，较上一交易日跌 1 点"；③ Mysteel"截至 12 月 15 日收盘，螺纹钢 2705 收 2,949 元/吨，跌 0.03%"；④ 兰格"15 日 16 时螺纹现货均价 3,116 元（-8）"。与本地数据逐位一致。</li>
+    <li><b>验证等级说明</b>：东财 push2his 夜间不可用（连续第十日）、快照 Forbidden，本期为 <b>B 级（第三方逐位核对）+ C 级（日线/分钟线自洽）</b>，弱于独立双源 A 级，已如实标注；四个独立来源数字一致，可信度足够支撑硬判定。</li>
+    <li><b>噪音源剔除</b>：兰格"下方 2,930–2,933 支撑、上方 2,950–2,970 转为压制""预计明日弱势盘整"、腾讯标题"双焦反弹也带不动！螺纹热卷只是适度修复"等为机构方向预测或叙事型措辞，只取可核实数据，<b>不进本体系触发线、不改止损</b>；媒体同页 RB2701、RB2703 等为不同合约，数字不混用。</li>
+    <li><b>换月与口径核对</b>：RB0 自 11-30 起与 RB2705 OHLCV 逐位一致（今日亦一致），属换月锚定非串源；但 11-30 之前两者不同源（TR 差异明显），故 <b>ATR20/R 一律用 RB2705 具体合约序列重算</b>（28.45 / 51.21），仅尾部与分位用 RB0 长历史估计。RB2705 序列 145 根（2026-05-18 起），RB0 长历史 4,302 条收益中 |收益|&gt;12% 换月伪影 0 根，真实尾部（+10.42% / -10.11%）保留。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>⑤ SVE-T 指标表（2026-12-15 收盘全量重算，未沿用上期数字）</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>指标</th><th>本期值（12-15）</th><th>上期值（12-14）</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>收盘 / 振幅</td><td class="num">2,949（2,933~2,950）</td><td class="num">2,938（2,930~2,973）</td><td>只认日盘收盘；缩量反弹、收在区间中部、未破线</td></tr>
+      <tr><td>MA20 / MA60</td><td class="num">3,006.6 / 3,052.1</td><td class="num">3,007.6 / 3,054.9</td><td>MA20&lt;MA60 中期向下；今收低于 MA20 约 57.6 点</td></tr>
+      <tr><td>mom20</td><td class="num"><b>-20</b></td><td class="num">-76</td><td>20 日动量（今收 − 20 日前收），急剧收敛</td></tr>
+      <tr><td>状态分区</td><td><span class="tag t-green">偏空</span></td><td>偏空</td><td>close&lt;MA20 ✓、MA20&lt;MA60 ✓、mom20&lt;0 ✓</td></tr>
+      <tr><td>ER20</td><td class="num">0.087</td><td class="num">0.288</td><td>同口径重算；净位移 20 点 / 路径 230 点，方向性大幅衰减</td></tr>
+      <tr><td>ATR20 / 250日分位</td><td class="num">28.45 / 50.4%（ATR）/ 49.6%（波动率）</td><td class="num">30.20 / 73.2% / 68.8%</td><td>ATR20 用 RB2705；分位用 RB0 长历史；大幅回落、安全</td></tr>
+      <tr><td>R = 1.8×ATR20</td><td class="num">51.21 点 ≈ 512 元</td><td class="num">54.36 点 ≈ 544 元</td><td>一个止损单位；1R 占本金 0.22%</td></tr>
+      <tr><td>翻多线 hi_prev</td><td class="num"><b>3,072</b></td><td class="num">3,072</td><td>前 20 日（不含今日）最高价，12-04 高点；连续第 7 期未动</td></tr>
+      <tr><td>做空线 lo_prev</td><td class="num"><b>2,930</b></td><td class="num">2,954</td><td>前 20 日最低价，12-14 低点滚入窗口取代 11-23 低点；下移 24 点</td></tr>
+      <tr><td>信号判定</td><td><span class="tag t-grey">观望</span></td><td>做空触发</td><td>收盘 2,949 在 2,930 ~ 3,072 之间，未破线</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>尾部与风险统计（RB0 长历史 4,302 条收益 · 已剔 |收益|&gt;12% 换月伪影 0 根）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>指标</th><th>值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>ES97.5（CVaR 2.5%）</td><td class="num">-4.70%</td><td>最坏 2.5% 交易日平均跌幅；1 手约 1,386 元（本金 0.60%）</td></tr>
+      <tr><td>最大单日涨 / 跌</td><td class="num">+10.42% / -10.11%</td><td>真实尾部保留，未缩尾</td></tr>
+      <tr><td>峰度 / 偏度</td><td class="num">6.24 / -0.31</td><td>峰度&gt;0 明确厚尾；偏度略负</td></tr>
+      <tr><td>止损失效概率</td><td class="num">8.34%（收盘口径）/ 8.46%（盘中不利口径）</td><td>单日不利波动超当前止损距离 1.74% 的历史频率</td></tr>
+      <tr><td>跳空 &gt;1%（上/下）</td><td class="num">1.51% / 2.00%</td><td>开盘相对前收的跳空频率</td></tr>
+      <tr><td>跳过止损频率（高开/低开）</td><td class="num">0.86% / 0.93%</td><td>不利一侧最坏 0.93% &lt; 1% → G3 通过</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>近 30 日收盘与触发线</h3>
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+<line x1="46" y1="240.9" x2="944" y2="240.9" stroke="#e3e7ee" stroke-width="1"/><text x="40" y="244.9" text-anchor="end" font-size="11" fill="#5b6472">2900</text>
+<line x1="46" y1="188.2" x2="944" y2="188.2" stroke="#e3e7ee" stroke-width="1"/><text x="40" y="192.2" text-anchor="end" font-size="11" fill="#5b6472">2950</text>
+<line x1="46" y1="135.4" x2="944" y2="135.4" stroke="#e3e7ee" stroke-width="1"/><text x="40" y="139.4" text-anchor="end" font-size="11" fill="#5b6472">3000</text>
+<line x1="46" y1="82.7" x2="944" y2="82.7" stroke="#e3e7ee" stroke-width="1"/><text x="40" y="86.7" text-anchor="end" font-size="11" fill="#5b6472">3050</text>
+<line x1="46" y1="30.0" x2="944" y2="30.0" stroke="#e3e7ee" stroke-width="1"/><text x="40" y="34.0" text-anchor="end" font-size="11" fill="#5b6472">3100</text>
+<line x1="46" y1="59.5" x2="944" y2="59.5" stroke="#c0392b" stroke-dasharray="7 5" stroke-width="1.6"/><text x="944" y="53.5" text-anchor="end" font-size="12" fill="#c0392b" font-weight="700">翻多线 3,072</text>
+<line x1="46" y1="209.3" x2="944" y2="209.3" stroke="#1e8e5a" stroke-dasharray="7 5" stroke-width="1.6"/><text x="944" y="203.3" text-anchor="end" font-size="12" fill="#1e8e5a" font-weight="700">做空线 2,930（收盘&lt;线 做空）</text>
+<polygon points="46.0,262 46.0,121.7 77.0,85.9 107.9,89.1 138.9,96.4 169.9,96.4 200.8,86.9 231.8,105.9 262.8,96.4 293.7,120.7 324.7,168.1 355.7,168.1 386.6,172.4 417.6,156.5 448.6,160.8 479.5,152.3 510.5,114.4 541.4,109.1 572.4,98.5 603.4,86.9 634.3,80.6 665.3,79.6 696.3,80.6 727.2,90.1 758.2,108.0 789.2,105.9 820.1,108.0 851.1,140.7 882.1,168.1 913.0,200.8 944.0,189.2 944.0,262" fill="#1f5fbf" opacity="0.08"/>
+<polyline points="46.0,121.7 77.0,85.9 107.9,89.1 138.9,96.4 169.9,96.4 200.8,86.9 231.8,105.9 262.8,96.4 293.7,120.7 324.7,168.1 355.7,168.1 386.6,172.4 417.6,156.5 448.6,160.8 479.5,152.3 510.5,114.4 541.4,109.1 572.4,98.5 603.4,86.9 634.3,80.6 665.3,79.6 696.3,80.6 727.2,90.1 758.2,108.0 789.2,105.9 820.1,108.0 851.1,140.7 882.1,168.1 913.0,200.8 944.0,189.2" fill="none" stroke="#1f5fbf" stroke-width="2.2"/>
+<circle cx="944.0" cy="189.2" r="4.5" fill="#b7791f"/><text x="934.0" y="207.2" text-anchor="end" font-size="12.5" fill="#b7791f" font-weight="700">2,949</text>
+<text x="46.0" y="288" text-anchor="middle" font-size="11" fill="#5b6472">11-04</text>
+<text x="324.7" y="288" text-anchor="middle" font-size="11" fill="#5b6472">11-17</text>
+<text x="634.3" y="288" text-anchor="middle" font-size="11" fill="#5b6472">12-01</text>
+<text x="913.0" y="288" text-anchor="middle" font-size="11" fill="#5b6472">12-14</text>
+<text x="944.0" y="288" text-anchor="middle" font-size="11" fill="#5b6472">12-15</text>
+</svg>
+  <h3>图表校验</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>校验项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>曲线点数与末点</td><td>近 30 个交易日共 30 个收盘点（2026-11-04 ~ 12-15）；末点标注 2,949，与本期 close=2,949、日线最后一根 K 线、15:00 分钟线尾 bar 一致</td></tr>
+      <tr><td>触发线数值</td><td>图中虚线 3,072 / 2,930 与本期重算 hi_prev=3,072 / lo_prev=2,930 一致，分别对应 12-04 高点与 12-14 低点；做空线较上期 2,954 下移 24 点</td></tr>
+      <tr><td>位置关系</td><td>末点 2,949 位于做空线 2,930 <b>上方</b> 19 点、翻多线 3,072 下方 123 点；图上末点落在两条虚线之间（区间内），与"信号=观望"一致</td></tr>
+      <tr><td>渲染验证</td><td>桌面 1280px 与窄屏 390px 均无横向溢出、无页面错误，操作卡首屏可见</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>⑥ SVE-T 八闸判定（1 手资格，双向预案均适用）</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>闸</th><th>规则</th><th>本期核验（1 手）</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>G(-1) 品种池</td><td>一手名义 ≤ 本金 50%</td><td class="num">29,490 元 = 12.82% ≤ 50%</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G0 期限</td><td>剩余到期 ≥ 90 天</td><td class="num">至 2027-05-15 剩 151 天</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G1 资金</td><td>1 手 1R ≤ 1,150 元</td><td class="num">512 元 = 0.22%</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G2 尾部</td><td>极端单日损失 ≤ 2% 本金</td><td class="num">+8% 亏 2,359 元 = 1.03%；ES97.5 0.60%</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G3 跳空</td><td>跳过止损频率 &lt;1%</td><td class="num">高开 0.86% / 低开 0.93%，最坏 0.93%</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G4 流动性</td><td>持仓 ≥10 万手、成交 ≥1 万手</td><td class="num">持仓 1,850,232 手、成交 632,484 手</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G5 波动状态</td><td>ATR20 分位 &lt;75%</td><td class="num">50.4%（ATR）/ 49.6%（波动率），安全</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G6 组合</td><td>名义 ≤150%、1R 合计 ≤1%</td><td class="num">仅 1 单：名义 12.82%、1R 0.22%</td><td><span class="tag t-green">通过</span></td></tr>
+      <tr><td>G7 事件</td><td>长假/宏观事件窗口前减仓或空仓</td><td>12-16 焦炭提价落地、统计局 1-11 月数据（固投 -8.9%、地产投资 -22.1%）扰动，需警惕成本端反弹</td><td><span class="tag t-amber">通过（附提示）</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout c-amber"><b>手数红线</b>：开 3 手则 G1（1R×3 = 0.67% &gt; 0.5%）、G2（+8% 亏 3.08% &gt; 2%）同时破闸 → <b>最多 1 手</b>。G5 分位本期回落至 50.4%，闸门安全；但若后续 ATR 分位再升破 75% 则闸门关闭、不再开新仓。</div>
+</section>
+
+<section class="card">
+  <h2>⑦ 资讯四象限（定性叠加 · 不产生信号、不改止损）</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>象限</th><th>要点（来源见括号）</th><th>方向含义</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-blue">供给</span></td>
+        <td>国家统计局 12-15 发布：11 月粗钢 6,788 万吨（同比 -2.9%）、生铁 6,129 万吨（-2.0%）、钢材 11,165 万吨（-2.8%），日均产量环比回落；1–11 月粗钢/生铁/钢材累计同比分别 -3.1% / -3.0% / -2.5%，钢厂主动控产。检修带动产量回落至低位（国家统计局、腾讯新闻）</td>
+        <td>供给延续减量、钢厂挺价 → 中性偏多托底</td></tr>
+      <tr><td><span class="tag t-blue">需求</span></td>
+        <td>1–11 月固定资产投资同比降幅扩大至 -8.9%，民间/制造业/基建投资增速同步走弱；房地产开发投资 -22.1%，新开工、销售面积与金额维持双位数下滑；11 月挖掘机国内销量 -4.56%（由正转负）、汽车与水泥产量下滑；工业增加值 +5.2%，通用/专用设备制造较高增速形成局部支撑（国家统计局）</td>
+        <td>需求结构性分化、传统用材偏弱 → 明确偏空</td></tr>
+      <tr><td><span class="tag t-blue">库存</span></td>
+        <td>市场日出货降至年内低位，贸易商持续被动累库、库存压力向钢厂转移；冬储谈判陷入僵局，钢厂压量、贸易商观望等待优惠；南宁 10 家样本建材贸易商 12-15 成交 2,360 吨（+560）、海口 2,050 吨（-50），成交整体仍偏弱（腾讯新闻、兰格）</td>
+        <td>被动累库、冬储僵局 → 中性偏空</td></tr>
+      <tr><td><span class="tag t-blue">政策/成本</span></td>
+        <td>焦炭 01 报 2,195.5（+29.5）、焦煤 01 报 1,493（+12.5）双焦反弹提供成本支撑；铁矿 01 报 622.5（-3）；唐山迁安钢坯 2,790（持平）；京唐港 PB 粉 654（持平）；兰格现货均价 3,116（-8）vs 期货 2,949，贴水约 167 点（腾讯新闻、兰格、Mysteel）</td>
+        <td>双焦反弹托成本 vs 淡季需求疲软 → 中性</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout c-blue"><b>四象限小结</b>：供需双弱格局明确，需求端（固投 -8.9%、地产投资 -22.1%、挖掘机销量由正转负）拖累更强，贸易商被动累库、冬储僵局；供给减量与双焦反弹（焦炭 +29.5、焦煤 +12.5）构成对冲，约 167 点深贴水提供缓冲。技术面"仍偏空但动能收敛（mom20 -76→-20、ER20 0.288→0.087、缩量反弹）"与基本面"跌势收敛、低位多空谨慎"一致，<b>支持观望、不追空也不追多</b>。资讯只定性叠加，<b>不改进场价、不改止损</b>；需盯 12-16 焦炭提价落地与成本端反弹能否形成反向扰动。</div>
+</section>
+
+<section class="card">
+  <h2>⑧ 往期回顾与信号生命周期</h2>
+  <ul>
+    <li><b>空单生命周期（已完结）</b>：11-24 建仓 1 手 → 11-26 发现实际 3 手破闸、建议减仓 → 11-26 收 3,025 触发离场（亏 150 元）→ 11-27 起空仓不追。闸是硬约束、只认客观触发。</li>
+    <li><b>第 14 期（12-09）</b>：缩量观望——后验：次日放量下跌但收盘未破 2,954，"接近不是触发"成立。</li>
+    <li><b>第 16 期（12-11）</b>：距空线仅 15 点、贴近日低收盘，不提前埋伏——后验：12-14 收盘真破 2,954，观望判断完整闭环、触发后第一时间给出做空方案。</li>
+    <li><b>第 17 期（12-14）</b>：收盘 2,938 破 2,954 触发做空 1 手——后验：本期（12-15）反弹 11 点收 2,949，未触及止损 3,008 / 目标 2,845；做空线随窗口滚动下移至 2,930，收盘回到区间内。<b>触发后严守纪律、没有追空、没有反复开仓</b>，信号回到观望。</li>
+    <li><b>第 18 期（本期）</b>：收盘 2,949 回到 2,930 ~ 3,072 区间内，<b>观望、不新开仓</b>；重点看下一交易日收盘是否真的跌破 2,930（做空）或站上 3,072（做多），以及上期空单止损 3,008 / 目标 2,845 的执行。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>⑨ 数据与合规说明</h2>
+  <ul>
+    <li>交易日确认：2026-12-15 为交易日 + 新浪日线最后 K 线 + 15:00 分钟线尾 bar，三重确认日盘已收盘；盘中穿越不算，夜盘/早盘仅前瞻参考。</li>
+    <li>验证等级：<b>B 级（第三方逐位核对：兰格钢铁、腾讯新闻、Mysteel）+ C 级（新浪日线/分钟线自洽）</b>；东财 push2his 连续第十日不可用、快照接口 Forbidden，未获 A 级独立双源，已如实标注。</li>
+    <li>方法论文件：《商品期货方法论_完整体系_20261130.md》V3.1 已从项目共享目录读取；按 2.6 节三级清单/八条红旗/四象限执行资讯甄别。</li>
+    <li>合约甄别：媒体同页 RB2701、RB2703 与监控合约 RB2705（2,949）不同，数字不可混用；媒体"螺纹主力 05 合约"即 RB2705。</li>
+    <li>最新一期：第 18 期（本期）。上期报告见 <a href="螺纹钢期货监控报告_20261214_第17期.html">螺纹钢期货监控报告_20261214_第17期.html</a>。</li>
+  </ul>
+  <footer>
+    <p><b>本报告为基于公开数据的方法论分析，不构成投资建议。</b></p>
+    <p>数据源：新浪期货接口、Mysteel、兰格钢铁、腾讯新闻、国家统计局；指标定义、八闸阈值与执行纪律详见《商品期货方法论_完整体系_20261130.md》。期货杠杆交易存在本金亏损、爆仓乃至穿仓风险，须自主研判、独立决策、盈亏自负。</p>
+    <p>第 18 期 ｜ 生成于 2026-12-15 19:30 后（Asia/Shanghai）｜ 下一期：下一交易日日盘收盘后</p>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>
