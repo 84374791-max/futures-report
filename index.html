@@ -583,6 +583,10 @@
     }
     .print-only { display: none; }
   </style>
+<!-- freshness-guard v1 · 打开即校验数据节点，杜绝静默展示旧数据 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 </head>
 <body>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -1131,5 +1135,138 @@
 
     observed.forEach(section => observer.observe(section));
   </script>
+<script>
+(function ()
+{
+  var KEY = 'fr_guard_' + location.pathname;
+  var OFFSET = 8 * 3600 * 1000;
+  var nowMs = Date.now();
+
+  function pageText()
+  {
+    return (document.body && (document.body.innerText || document.body.textContent)) || '';
+  }
+  function parseStamp(text, label)
+  {
+    var re = new RegExp(label + '[\\uff1a:]\\s*(\\d{4})-(\\d{2})-(\\d{2})\\s*(\\d{2}):(\\d{2})');
+    var m = text.match(re);
+    if (!m) return null;
+    // 页面时间戳为北京时间，转成 UTC 毫秒便于比较
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5]);
+  }
+  function parseDate(text)
+  {
+    var m = text.match(/数据截至[\uff1a:]\s*(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (+m[1] * 10000 + +m[2] * 100 + +m[3]) : 0;
+  }
+  // 最近一个「应已完成」的发布节点：工作日 08:50 / 20:50（北京），各留 25 分钟宽限
+  // 北京 09:15 = UTC 01:15；北京 21:15 = UTC 13:15
+  function expectedNode(t)
+  {
+    var bj = new Date(t + OFFSET);
+    var Y = bj.getUTCFullYear(), M = bj.getUTCMonth(), D = bj.getUTCDate();
+    var best = 0, lastNightDate = 0;
+    for (var k = 0; k <= 10; k++)
+    {
+      var d = new Date(Date.UTC(Y, M, D - k));
+      var y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate(), wd = d.getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      var morning = Date.UTC(y, m, dd, 1, 15);
+      var evening = Date.UTC(y, m, dd, 13, 15);
+      if (morning <= t && morning > best) best = morning;
+      if (evening <= t && evening > best) best = evening;
+      if (evening <= t && !lastNightDate) lastNightDate = y * 10000 + (m + 1) * 100 + dd;
+    }
+    return { node: best, dataDate: lastNightDate };
+  }
+  function fmt(ms)
+  {
+    var d = new Date(ms + OFFSET);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate())
+      + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+  }
+  function reloadFresh()
+  {
+    var url = location.pathname + '?t=' + Date.now();
+    location.replace(url);
+  }
+  function showBanner(localStamp, asof, exp)
+  {
+    if (document.getElementById('frGuardBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'frGuardBanner';
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;'
+      + 'background:#b42318;color:#fff;padding:10px 14px;font-size:14px;line-height:1.6;'
+      + 'box-shadow:0 2px 12px rgba(0,0,0,.25);text-align:center;font-family:inherit';
+    var msg = '数据未更新到最新节点：当前页面发布于 ' + (localStamp ? fmt(localStamp) : '未知')
+      + (asof ? '，数据截至 ' + asof : '') + '。按更新节点，应已完成 '
+      + (exp && exp.node ? fmt(exp.node - 25 * 60 * 1000) : '最近一次') + ' 前后的刷新。'
+      + '已自动尝试绕过缓存重载，仍是旧版，说明自动刷新任务未执行或执行失败。'
+      + '（若今日为休市日可忽略）';
+    bar.appendChild(document.createTextNode(msg));
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '重试';
+    btn.style.cssText = 'margin-left:10px;background:#fff;color:#b42318;border:0;'
+      + 'border-radius:4px;padding:2px 10px;cursor:pointer;font-size:13px';
+    btn.onclick = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} reloadFresh(); };
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
+  }
+  function checkLocal()
+  {
+    var txt = pageText();
+    var localStamp = parseStamp(txt, '网站刷新');
+    var exp = expectedNode(nowMs);
+    var asofNum = parseDate(txt);
+    var nodeMissed = !!(localStamp && exp.node && localStamp < exp.node);
+    var dataOld = !!(asofNum && exp.dataDate && asofNum < exp.dataDate);
+    if (!nodeMissed && !dataOld) return;
+    try
+    {
+      if (!sessionStorage.getItem(KEY))
+      {
+        sessionStorage.setItem(KEY, '1');
+        reloadFresh();
+        return;
+      }
+    }
+    catch (e) { /* 隐私模式下 sessionStorage 不可用，直接告警 */ }
+    var asofStr = /数据截至[\uff1a:]\s*(\d{4}-\d{2}-\d{2})/.exec(txt);
+    showBanner(localStamp, asofStr ? asofStr[1] : '', exp);
+  }
+  // 打开时先穿透缓存取同源最新版本；若仓库已更新而 CDN 给了旧副本，自动换成新版
+  function probeOrigin()
+  {
+    if (!window.fetch) { checkLocal(); return; }
+    var localStamp = parseStamp(pageText(), '网站刷新');
+    fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html)
+      {
+        if (!html) { checkLocal(); return; }
+        var remoteStamp = parseStamp(html.replace(/<[^>]*>/g, ' '), '网站刷新');
+        if (remoteStamp && (!localStamp || remoteStamp > localStamp))
+        {
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          reloadFresh();
+          return;
+        }
+        checkLocal();
+      })
+      .catch(function () { checkLocal(); });
+  }
+  if (document.readyState === 'loading')
+  {
+    document.addEventListener('DOMContentLoaded', probeOrigin);
+  }
+  else
+  {
+    probeOrigin();
+  }
+})();
+</script>
 </body>
 </html>
