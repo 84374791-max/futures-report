@@ -63,7 +63,7 @@
     .card{padding:14px 12px;margin-bottom:12px;}
     th,td{padding:6px 6px;font-size:13px;}
   }
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -90,7 +90,7 @@
     距重开空线 2,954 仅 <b>41 点</b>（上期 72 点），距翻多线 3,072 为 <b>77 点</b>。今日高开低走、增仓放量下跌 31 点，<b>跌破 3,000 整数关口</b>，成交量放大 49.24%、持仓增 58,615 手（+3.81%），状态由"中性"转为"偏空"、mom20 走弱至 -33——空方动能明显增强，但<b>收盘未破 2,954，触发线纪律不变：不提前埋伏</b>。四象限中需求走弱（表需 -8.48%、建材成交 -10.01%）与美联储偏鹰形成共振，但低库存与铁路项目获批构成对冲，资讯<b>只作定性叠加，不产生信号、不改止损</b>。
   </div>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr><th>情形</th><th>触发条件（只认日盘收盘价）</th><th>动作</th><th>进场参考</th><th>止损（1R≈52 点）</th><th>止盈（2R≈104 点）</th><th>手数</th></tr>
     </thead>
@@ -111,7 +111,7 @@
         <td>做多</td><td class="num">≈3,072</td><td class="num">≈3,020</td><td class="num">≈3,176</td><td><b>1 手</b></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>执行纪律</b>：无论哪个方向都只开 1 手（3 手必破 G1/G2，见第⑤节）；只在日盘收盘真正破线后行动，止损口径为"收盘破位"，盘中穿越不算；跳空越过止损按开盘价成交、损失可能超 1R；止盈到位先平一半、剩余移动止损。资讯只做定性叠加，<b>不产生信号、不改止损</b>。今日盘中最低 2,993 已逼近 2,990 一线，但<b>盘中不是收盘</b>——距重开空线仍有 41 点，绝不因"接近"而提前开空。
@@ -157,7 +157,7 @@
 <section class="card">
   <h2>④ SVE-T 指标表（2026-12-10 日盘收盘全量重算，未沿用上期数字）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>本期值</th><th>上期（12-09）</th><th>含义（首次出现解释）</th></tr></thead>
     <tbody>
       <tr><td>收盘 / 振幅</td><td class="num">2,995（2,993~3,026）</td><td class="num">3,026（3,014~3,032）</td><td>只认日盘收盘做硬判定；今日高开低走、增仓放量下跌</td></tr>
@@ -171,11 +171,11 @@
       <tr><td>重开空线 lo_prev</td><td class="num"><b>2,954</b></td><td class="num">2,954</td><td>前 20 日最低价（2026-11-23 低点）；连续第 9 期未动</td></tr>
       <tr><td>信号判定</td><td><span class="tag t-amber">无 → 观望</span></td><td>无 → 观望</td><td>2,995 距下线 41 点、距上线 77 点；未破任何触发线</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>尾部与风险统计（RB0 长历史 4,299 条收益 · 剔 |收益|&gt;12% 伪影后，剔除 0 根）</h3>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>值</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td>ES97.5（期望损失）</td><td class="num">-4.58%</td><td>最坏 2.5% 交易日的平均跌幅；对应 1 手约 1,371 元（本金 0.60%）</td></tr>
@@ -186,7 +186,7 @@
       <tr><td>跳空 &gt;1%（向上/向下）</td><td class="num">1.51% / 2.00%</td><td>开盘相对前收跳空超 1% 的历史频率</td></tr>
       <tr><td>高开/低开直接跳过止损频率</td><td class="num">0.86% / 0.93%</td><td>按持仓方向取不利一侧（最坏 0.93%）&lt; 1% → G3 通过</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>近 30 日收盘与触发线</h3>
 <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -214,7 +214,7 @@
 <section class="card">
   <h2>⑤ SVE-T 八闸判定（一票否决 · 当前空仓，判定的是"下一单资格"）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>闸</th><th>规则</th><th>本期核验（1 手）</th><th>判定</th></tr></thead>
     <tbody>
       <tr><td>G(-1) 品种池</td><td>一手名义 ≤ 本金 50%</td><td class="num">29,950 元 = 13.02% ≤ 50%</td><td><span class="tag t-green">通过</span></td></tr>
@@ -227,7 +227,7 @@
       <tr><td>G6 组合</td><td>名义 ≤150%、1R 合计 ≤1%</td><td class="num">仅1单候选：名义 13.02%、1R 0.22%</td><td><span class="tag t-green">通过</span></td></tr>
       <tr><td>G7 事件</td><td>长假/宏观事件窗口前减仓或空仓</td><td>当前空仓无影响；美联储加息落地且点阵图偏鹰、中央经济工作会议临近，若持仓需警惕事件波动；11 月 CPI(+0.6%)/PPI(+5.3%) 已落地</td><td><span class="tag t-green">通过（附提示）</span></td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-red">
     <b>手数红线不变</b>：开 3 手则 G1（1R×3 = 0.67% &gt; 0.5%）、G2（+8% 亏 3.12% &gt; 2%）同时破闸 → <b>无论信号如何，最多 1 手</b>。
@@ -238,7 +238,7 @@
 <section class="card">
   <h2>⑥ 资讯四象限（定性叠加 · 不产生信号、不改止损）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>象限</th><th>要点（来源见括号）</th><th>方向含义</th></tr></thead>
     <tbody>
       <tr><td><span class="tag t-blue">供给</span></td>
@@ -254,7 +254,7 @@
         <td>美联储加息 25bp 至 4.00%-4.25%（符合预期，但点阵图偏鹰、预计明年年底前再加 50bp），高利率压制海外需求；唐山迁安普方坯 2,820 元/吨（-10）、铁矿 2705 收 642（-0.47%）、焦煤 2701 收 1,486（-0.80%）、焦炭 2701 收 2,181（+0.35%），成本支撑整体走弱；兰格现货均价 3,152（-8）vs 期货 2,995，深贴水约 157 点；中央经济工作会议临近（新华社、Mysteel、兰格、腾讯新闻）</td>
         <td>加息偏鹰 + 成本走弱 → 偏空；深贴水限制下跌空间</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>四象限小结</b>：与上期相比<b>空方证据明显增强</b>——需求端表需由增转降（-8.48%）与建材成交双降（-10.01%/-15.98%）构成主要压制，政策端美联储加息落地且点阵图偏鹰、原料同步走弱形成共振；对冲项是产量连续两周回落、社库连续第九周去化与铁路项目获批，但厂库由降转增、深贴水 157 点提示下方空间受限。技术面"状态转偏空、mom20 -33、放量增仓跌破 3,000"与基本面空方边际改善<b>方向一致</b>，但方法论纪律不变：状态与资讯都<b>不作为入场依据</b>，只认收盘破 2,954 才开空。若后续收盘破线并伴随表需持续走弱，空头信号证据质量较高；反之若价格回到 3,072 上方且库存加速去化，则翻多信号优先。高盛期货增持近 2.6 万手空单仅为持仓结构参考，<b>不进信号线</b>。

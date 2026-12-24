@@ -58,7 +58,7 @@
     header.hero h1{font-size:18px;}
     th,td{padding:6px 6px;font-size:13px;}
   }
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -85,7 +85,7 @@
     距翻多线 3,064 有 <b>21 点</b>，距重开空线 2,954 有 <b>89 点</b>。今日盘中最高 3,072（含夜盘收 3,066、早盘开 3,068）曾越过翻多线 3,064，但日盘收盘 3,043 回落线内——按"只认日盘收盘价"纪律<b>不触发</b>：盘中破线不算数，未追多，避免了本环境（ER20 仅 0.027 的极端低效震荡）下最典型的假突破。
   </div>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr><th>情形</th><th>触发条件（只认日盘收盘价）</th><th>动作</th><th>进场参考</th><th>止损（1R≈51 点）</th><th>止盈（2R≈102 点）</th><th>手数</th></tr>
     </thead>
@@ -106,7 +106,7 @@
         <td>做空</td><td class="num">≈2,954</td><td class="num">≈3,005</td><td class="num">≈2,852</td><td><b>1 手</b></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>执行纪律</b>：无论哪个方向都只开 1 手（3 手必破 G1/G2，见第⑤节）；只在日盘收盘真正破线后行动，止损口径为"收盘破位"，盘中穿越不算；跳空越过止损按开盘价成交、损失可能超 1R；止盈到位先平一半、剩余移动止损。资讯只做定性叠加，<b>不产生信号、不改止损</b>。
@@ -151,7 +151,7 @@
 <section class="card">
   <h2>④ SVE-T 指标表（2026-12-04 日盘收盘全量重算，未沿用上期数字）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>本期值</th><th>上期（12-02）</th><th>含义（首次出现解释）</th></tr></thead>
     <tbody>
       <tr><td>收盘 / 振幅</td><td class="num">3,043（3,041~3,072）</td><td class="num">3,053（3,042~3,061）</td><td>只认日盘收盘做硬判定；今日振幅明显放大</td></tr>
@@ -165,11 +165,11 @@
       <tr><td>重开空线 lo_prev</td><td class="num"><b>2,954</b></td><td class="num">2,954</td><td>前 20 日最低价；收盘&lt;线 做空</td></tr>
       <tr><td>信号判定</td><td><span class="tag t-amber">无 → 观望</span></td><td>无 → 观望</td><td>3,043 距上线 21 点、距下线 89 点；盘中破线收盘收回，不触发</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>尾部与风险统计（RB0 长历史 4,295 条收益 · 剔 |收益|&gt;12% 伪影后）</h3>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>值</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td>ES97.5（期望损失）</td><td class="num">4.58%</td><td>最坏 2.5% 交易日的平均跌幅；对应 1 手约 1,393 元（本金 0.61%）</td></tr>
@@ -179,7 +179,7 @@
       <tr><td>止损失效概率</td><td class="num">8.29%（收盘-收盘口径）/ 15.30%（盘中低点击穿口径）</td><td>单日不利波动超当前止损距离（1.67%）的历史频率</td></tr>
       <tr><td>跳空 &gt;1%（向上/向下）</td><td class="num">1.51% / 2.00%</td><td>开盘相对前收跳空超 1% 的历史频率；高开直接跳过止损频率 0.88%&lt;1% → G3 通过</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>近 30 日收盘与触发线</h3>
   <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -210,7 +210,7 @@
 <section class="card">
   <h2>⑤ SVE-T 八闸判定（一票否决 · 当前空仓，判定的是"下一单资格"）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>闸</th><th>规则</th><th>本期核验（1 手）</th><th>判定</th></tr></thead>
     <tbody>
       <tr><td>G(-1) 品种池</td><td>一手名义 ≤ 本金 50%</td><td class="num">30,430 元 = 13.2% ≤ 50%</td><td><span class="tag t-green">通过</span></td></tr>
@@ -223,7 +223,7 @@
       <tr><td>G6 组合</td><td>名义 ≤150%、1R 合计 ≤1%</td><td class="num">仅此 1 单候选，名义 13.2%、1R 0.22%</td><td><span class="tag t-green">通过</span></td></tr>
       <tr><td>G7 事件</td><td>长假/宏观事件窗口前减仓或空仓</td><td>当前空仓无影响；12 月中央经济工作会议、美联储议息、中东部雨雪天气、采暖季限产等事件密集，若持仓需提高警惕</td><td><span class="tag t-green">通过（附提示）</span></td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-red">
     <b>手数红线不变</b>：开 3 手则 G1（1R×3 = 1,527 元 = 0.66% &gt; 0.5%）、G2（+8% 亏 3.18% &gt; 2%）同时破闸 → <b>无论信号如何，最多 1 手</b>。
@@ -234,7 +234,7 @@
 <section class="card">
   <h2>⑥ 资讯四象限（定性叠加 · 不产生信号、不改止损）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>象限</th><th>要点（来源见括号）</th><th>方向含义</th></tr></thead>
     <tbody>
       <tr><td><span class="tag t-blue">供给</span></td>
@@ -250,7 +250,7 @@
         <td>央行 12-04 开展 8,000 亿元买断式逆回购（3 个月期），流动性宽松托底；唐山迁安普方坯 2,850 持平，唐山样本钢厂钢坯亏损大幅减少；焦炭提涨提降预期博弈、推力均不足；全国螺纹现货均价 3,274 元/吨 vs 期货 3,043，期货深贴水现货约 231 点；美联储 12 月议息临近（央行公告、Mysteel、同花顺、财联社）</td>
         <td>流动性宽松 + 成本/贴水支撑 → 中性，事件窗口波动或放大</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>四象限小结</b>：本期资讯结构边际改善——库存端厂库由增转降、社库连续第八周去化、表需连续第二周回升，供给端铁水加速回落但属亏损驱动被动减产；需求端雨雪天气压制下周、淡季深化。多空交织仍无单向共振，与技术面"中性 + ER20 极端低效震荡"互相印证。值得注意：<b>今日盘中冲破 3,064 正是宏观流动性利好（8,000 亿买断式逆回购）+ 库存改善数据共振下的试探</b>，但收盘回落说明现货淡季压制下多头无法站稳——基本面强度不足以确认突破，与"低效震荡中假突破高发"的统计判断一致。若后续出现"真实去库延续 + 收盘站稳 3,064"的组合，突破质量会更高。资讯<b>不给触发线加码</b>：纪律仍是"收盘破线才动、1R 止损兜底"，不因怀疑而改规则。

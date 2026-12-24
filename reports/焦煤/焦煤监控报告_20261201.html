@@ -30,7 +30,7 @@ table.data td.l{text-align:left}
 .chk li{margin:5px 0 5px 18px;font-size:14px}
 .note{font-size:12.5px;color:var(--muted)}
 .disc{font-size:12.5px;color:var(--muted);padding:14px 4px;text-align:center}
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 <script>
 /*
 * Licensed to the Apache Software Foundation (ASF) under one
@@ -88,7 +88,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <div class="opcard">
 <h2>★ 明确操作指令（置顶）</h2>
 <h3>【空仓者】</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>方向</th><td>做空（技术性），<b>只挂单、不追空</b></td></tr>
 <tr><th>入手区间</th><td><b>1380–1400</b>（限价挂单，与止损成对出现，禁止裸挂；今日高 1388 已第三次触及该区，未成交者继续挂，不因大涨改挂更高位）</td></tr>
 <tr><th>止损</th><td><b>1420</b>（收盘触发，无条件平，不摊平、不移止损）</td></tr>
@@ -97,7 +97,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><th>时间退场</th><td>中央经济工作会议后核查冬储证伪与否；<b>2027-01-31 前全部离场，不持仓过年</b></td></tr>
 <tr><th>仓位</th><td><b>≤5%</b>（置信度中低：统计不显著，仅估值安全垫 + 盘面结构；今日增仓上行 +12.3% 削弱信号，不加码）</td></tr>
 <tr><th>禁止项</th><td>现价 1379 顺势追空（增仓上行、动能最强时禁止逆势；盈亏比 1.93 仅勉强达标）；收盘破 1400 仍死扛空单；多单未平完不开空；移动止损；后移止盈</td></tr>
-</table>
+</table></div>
 <h3>【已持仓空单（1380–1400 区成交者）】</h3>
 <p>今日冲高 1388 触及挂单区成交（约 1380–1388），收盘 1379 浮亏 1–9 点。止损 1420 不动；第一止盈 1300（今日最低 1331 未触及）；若明日收盘前仍亏损且未破 1400，继续持有等回落；<b>任何一笔空单必须与 1420 止损成对</b>。</p>
 <div class="warn"><b>时间维度三窗口</b>：短期 1–2 周——1380–1400 挂空、破 1300 看 1250、收盘上 1400 撤单；波段 1–3 月——三顶 1389.5/1389.5/1388.0 + 冬储未实质启动，震荡下行概率仍大于上行，1 月底前退场；Regime 季度以上——12M 动量 +43.6% 仍在牛市一侧，2027 供应恢复（中蒙铁路 3000 万吨/年）构成切换风险，用 ≤5% 仓位定价。</div>
@@ -123,13 +123,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td class="l">最高 / 最低</td><td>1543 / 1500.5</td><td>1423.5 / 1372.5</td><td><b>1388.0 / 1331.0</b></td><td>1381.5 / 1337.0</td></tr>
 <tr><td class="l">结算价</td><td>1517.5</td><td>1397.5</td><td><b>1359.0</b></td><td>1359.5</td></tr>
 <tr><td class="l">成交 / 持仓（手）</td><td>495457 / 424834</td><td>6788 / 38103</td><td><b>147885 / 197917</b></td><td>1728 / 7970</td></tr>
-</table>
+</table></div>
 <p class="note">主力 JM0（映射 2701）收 1532.5，12M 动量 +43.6%（牛市一侧）、3M 动量 -5.9%。媒体口径"焦煤 +1.49%"为对昨结算；持仓盈亏判断一律以对昨收 +3.53% 为准。今日振幅 4.25% &lt; 2×ATR%（6.9%），非极端行情。JM2709 成交 1728 手 &lt; 5000 手流动性门槛，继续排除参与。</p>
 <h3>技术位（JM2705）</h3>
 <table class="data">
 <tr><th>MA5/10</th><th>MA20</th><th>MA60</th><th>MA120</th><th>ATR(14)</th><th>60日分位</th><th>60日高/低</th></tr>
 <tr><td>1347.8 / 1301.2</td><td>1306.6</td><td><b>1386.0</b></td><td><b>1432.9</b></td><td>46.1</td><td>82.9%</td><td>1657.5 / 1224.0</td></tr>
-</table>
+</table></div>
 <p class="note">近 120 日成交密集区：1308–1332（10–25 分位）、1444.5（中位）、1513–1572（75–90 分位）。今日收盘 1379 已站上 MA60（1386.0 下沿附近），做空区 1380–1400 = 三顶 1389.5 + MA60 1386 + MA120 1432.9 的下沿叠加区。注：JM2705 自身日线仅 133 根（2026-05-20 上市），MA 口径与主力连续样本存在差异，已双标。</p>
 <div id="c1" class="chart"></div>
 </div>
@@ -144,7 +144,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td>4</td><td class="l">涨跌幅双口径</td><td class="l">✅ 对昨结 +2.83% / 对昨收 +3.53%，双标且方向一致（近 400 日符号相反天数 22 天已纳入口径库）</td></tr>
 <tr><td>5</td><td class="l">样本量门槛</td><td class="l">⚠️ 12-1 竞拍为 11:40 局部口径（挂牌 13.8 万吨 &gt; 10 万吨门槛通过，但仍降权为中权重），与 11-30 全天 25.2 万吨（流拍 13.5%）、11-27 全天（8.8%）连续口径并列展示</td></tr>
 <tr><td>6</td><td class="l">时间戳归属</td><td class="l">✅ 数据截至 12-01 15:00 日盘收盘；今晚夜盘归属 12-02 交易日，本报告不含夜盘</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="section">
@@ -157,7 +157,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td>需求</td><td>25%</td><td class="dn">-1.4</td><td class="dn">-1.0</td><td class="l">铁水 227.21 连续 7 周降、盈利率 9.52%（11.26%→）、高炉开工 78.1%；但竞拍 12-1 上午流拍率 6.5%（11-27 8.8%→11-30 13.5%→今日 6.5%）、竞拍价普涨（金谷+50）、现货综合指数 1902.3 首次转涨、日照港焦炭现货 +10</td><td class="l">竞拍与现货情绪改善，边际上修但仍弱</td></tr>
 <tr><td>进出口</td><td>15%</td><td>0.0</td><td class="dn">-0.6</td><td class="l">甘其毛都通关 11/24 1059、11/25 868、11/27 912、11/28 1126（8 月中以来首破 1100）、11/29 破千、11/30 878——连续 5 日 &gt;800 车；监管库 186 万吨连续三周升（煤炭资源网+Mysteel+一德三源）</td><td class="l">连续 3 期+多源确认，<b>方向因子首次成立</b>（翻空条件之一触发）</td></tr>
 <tr><td>估值/事件</td><td>15%</td><td class="up">+0.2</td><td>0.0</td><td class="l">01–05 价差 153.5（11.13%，95.5 分位）收窄；远月贴水 563 元收窄；近月主力基差转负 -27.5；中央经济工作会议 12 月中旬（政策期权）；山东/河北/山西橙色预警限产；机构 05 合约偏空 3 家、中性 2 家</td><td class="l">安全垫收窄，近月升水削弱多头估值逻辑</td></tr>
-</table>
+</table></div>
 <p><b>综合分 = 0.25×0.8 + 0.20×0.3 + 0.25×(−1.0) + 0.15×(−0.6) + 0.15×0.0 = <span class="dn">−0.08</span></b>（-0.12 → -0.04 → <b>-0.08</b>，连续 3 期为负 → 偏空方向按决策树 Q2 成立；今日盘面大涨与因子方向背离，不因单日反弹转多）</p>
 <div id="c3" class="chart"></div>
 </div>
@@ -170,7 +170,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td>① 时间</td><td class="l">中央经济工作会议后，或冬储被证伪</td><td class="dn">✗ 未满足（会议 12 月中旬未召开；现货局部转涨+竞拍改善说明冬储预期部分兑现，"证伪"反而未成立）</td></tr>
 <tr><td>② 价格</td><td class="l">反弹到阻力区（三顶+MA60+MA120）</td><td class="up">✓✓✓ 11-26 夜 1389.5、11-27 日 1389.5、今日 1388.0 三度触及 1380–1400 区</td></tr>
 <tr><td>③ 信号</td><td class="l">冲高回落 + 基本面确认</td><td class="up">△ 部分：冲高回落 ✓（1388→1379）；但持仓 +12.3% 增仓上行与 11-27 减仓信号相反，铁水/盈利率仍偏空、现货企稳偏多——信号混合</td></tr>
-</table>
+</table></div>
 <p><b>时间 ✗ + 信号部分 → 维持技术性空：只挂单 1380–1400 不追、仓位 ≤5%，时间条件补齐前不加仓。</b></p>
 <h3>加仓触发器（冬储，≥2 项；用于判定冬储成色）</h3>
 <ul class="chk">
@@ -187,7 +187,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td>翻多（空单离场）</td><td class="l">收盘站上 1432.9（MA120 本期值）；或焦企+钢厂库存连续两周转增 + 铁水 ≥230 + 流拍率 &lt;15%</td><td>未触发（收 1379，距 1433 尚有 3.9%）</td></tr>
 <tr><td>结构失效（本期新增强调）</td><td class="l">收盘站上 1400（三顶上沿上方）→ 撤销空单计划</td><td>未触发（收 1379 &lt; 1400）</td></tr>
 <tr><td>做空依据逐项</td><td class="l">精煤日产 &gt;72 ✗（64.3）｜通关连续 5 日 &gt;800–1000 <b>✓ 触发</b>（868–1126 车）｜铁水持续 &lt;228 ✓（227.21）｜安泽现货跌破 2100 ✗（2180 稳，不成立）｜12M 动量转负 ✗（+43.6%）</td><td class="up">偏空 3/5 成立，维持做空方向但现货企稳削弱强度 → ≤5% 仓位</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="section">
@@ -199,7 +199,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td class="l">唐山蒙5# 精煤</td><td>1900 元/吨</td><td>11-30（Mysteel）</td><td>521 元</td></tr>
 <tr><td class="l">甘其毛都蒙5# 原煤</td><td>1490 元/吨（持平）</td><td>11-30（Mysteel）</td><td>111 元；近月主力基差 <b>-27.5（转负）</b></td></tr>
 <tr><td class="l">柳林低硫主焦</td><td>2050 元/吨（+50 探涨）</td><td>12-01（一德）</td><td>671 元</td></tr>
-</table>
+</table></div>
 <p class="note">基差从 11 月中旬 ~783 元贴水收窄至 563 元（三地口径）——仍是修复而非反转。01–05 价差 <b>+153.5 元（11.13%，全样本 95.5 分位）</b>：唯一显著统计信号（Spearman ρ=0.786, p=0.036），只作估值安全垫、不作方向依据。01 合约仓单成本约 1700–1750（同花顺口径），近月盘面已进入博弈交割阶段。</p>
 <div id="c4" class="chart"></div>
 <div id="c5" class="chart"></div>
@@ -224,7 +224,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 <tr><td class="l">国元期货</td><td>12-01</td><td>偏多但提示风险</td><td class="l">供给收缩（523 矿开工 70%）+补库预期推动反弹；期货升水现货后关注基差修复风险</td></tr>
 <tr><td class="l">南华期货</td><td>12-01</td><td>中性（驱动梳理）</td><td class="l">反弹=供给扰动+贴水修复+补库预期；山西停产 44→48 座；流拍率 50%→10%</td></tr>
 <tr><td class="l">一德期货</td><td>12-01</td><td>偏空（现货视角）</td><td class="l">现货仅局部小涨、整体跟进难度大，涨幅明显落后盘面；铁水连降、盈利率 9.52%</td></tr>
-</table>
+</table></div>
 <p class="note">不取多数票：看多依据（供给收缩+贴水修复）正在被价格消耗（近月基差已转负、贴水 563 收窄），与 11-27 处理一致——采纳偏空一侧但压仓 ≤5%。机构对 05 合约偏空 3 家、中性/偏多提示风险 2 家。</p>
 </div>
 

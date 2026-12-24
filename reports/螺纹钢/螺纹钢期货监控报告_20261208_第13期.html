@@ -62,7 +62,7 @@
     .card{padding:14px 12px;margin-bottom:12px;}
     th,td{padding:6px 6px;font-size:13px;}
   }
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -89,7 +89,7 @@
     距翻多线 3,072 有 <b>44 点</b>，距重开空线 2,954 有 <b>74 点</b>。今日成交较上日大幅萎缩 29.47%、持仓微增 0.36%、收盘仅微涨 2 点——<b>上期"放量增仓下跌"的空方压价未能延续，多头亦无承接</b>，典型淡季观望。触发线连续第 2 期未动（翻多线仍为 12-04 高点 3,072，重开空线仍为 11-23 低点 2,954），<b>观望纪律继续有效，不提前埋伏</b>。
   </div>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr><th>情形</th><th>触发条件（只认日盘收盘价）</th><th>动作</th><th>进场参考</th><th>止损（1R≈51 点）</th><th>止盈（2R≈102 点）</th><th>手数</th></tr>
     </thead>
@@ -110,7 +110,7 @@
         <td>做空</td><td class="num">≈2,954</td><td class="num">≈3,005</td><td class="num">≈2,852</td><td><b>1 手</b></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>执行纪律</b>：无论哪个方向都只开 1 手（3 手必破 G1/G2，见第⑤节）；只在日盘收盘真正破线后行动，止损口径为"收盘破位"，盘中穿越不算；跳空越过止损按开盘价成交、损失可能超 1R；止盈到位先平一半、剩余移动止损。资讯只做定性叠加，<b>不产生信号、不改止损</b>。
@@ -154,7 +154,7 @@
 <section class="card">
   <h2>④ SVE-T 指标表（2026-12-08 日盘收盘全量重算，未沿用上期数字）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>本期值</th><th>上期（12-07）</th><th>含义（首次出现解释）</th></tr></thead>
     <tbody>
       <tr><td>收盘 / 振幅</td><td class="num">3,028（3,015~3,034）</td><td class="num">3,026（3,021~3,047）</td><td>只认日盘收盘做硬判定；今日窄幅震荡收平</td></tr>
@@ -168,11 +168,11 @@
       <tr><td>重开空线 lo_prev</td><td class="num"><b>2,954</b></td><td class="num">2,954</td><td>前 20 日最低价（2026-11-23 低点）；收盘&lt;线 做空，连续第 7 期未动</td></tr>
       <tr><td>信号判定</td><td><span class="tag t-amber">无 → 观望</span></td><td>无 → 观望</td><td>3,028 距上线 44 点、距下线 74 点；未破任何触发线</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>尾部与风险统计（RB0 长历史 4,297 条收益 · 剔 |收益|&gt;12% 伪影后，剔除 0 根）</h3>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>指标</th><th>值</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td>ES97.5（期望损失）</td><td class="num">-4.58%</td><td>最坏 2.5% 交易日的平均跌幅；对应 1 手约 1,387 元（本金 ES97.5 0.60%）</td></tr>
@@ -183,7 +183,7 @@
       <tr><td>跳空 &gt;1%（向上/向下）</td><td class="num">1.51% / 2.00%</td><td>开盘相对前收跳空超 1% 的历史频率</td></tr>
       <tr><td>高开/低开直接跳过止损频率</td><td class="num">0.86% / 0.98%</td><td>按持仓方向取不利一侧（最坏 0.98%）&lt; 1% → G3 通过</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <h3>近 30 日收盘与触发线</h3>
 <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -206,7 +206,7 @@
 <section class="card">
   <h2>⑤ SVE-T 八闸判定（一票否决 · 当前空仓，判定的是"下一单资格"）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>闸</th><th>规则</th><th>本期核验（1 手）</th><th>判定</th></tr></thead>
     <tbody>
       <tr><td>G(-1) 品种池</td><td>一手名义 ≤ 本金 50%</td><td class="num">30,280 元 = 13.2% ≤ 50%</td><td><span class="tag t-green">通过</span></td></tr>
@@ -219,7 +219,7 @@
       <tr><td>G6 组合</td><td>名义 ≤150%、1R 合计 ≤1%</td><td class="num">仅1单候选：名义 13.2%、1R 0.22%</td><td><span class="tag t-green">通过</span></td></tr>
       <tr><td>G7 事件</td><td>长假/宏观事件窗口前减仓或空仓</td><td>当前空仓无影响；12-09 美联储议息、中央经济工作会议临近，持仓需警惕；海关 11 月进出口数据已公布、12-09 美联储议息临近</td><td><span class="tag t-green">通过（附提示）</span></td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-red">
     <b>手数红线不变</b>：开 3 手则 G1（1R×3 = 0.67% &gt; 0.5%）、G2（+8% 亏 3.16% &gt; 2%）同时破闸 → <b>无论信号如何，最多 1 手</b>。
@@ -230,7 +230,7 @@
 <section class="card">
   <h2>⑥ 资讯四象限（定性叠加 · 不产生信号、不改止损）</h2>
   <div class="tw">
-  <table>
+  <div class="table-wrap"><table>
     <thead><tr><th>象限</th><th>要点（来源见括号）</th><th>方向含义</th></tr></thead>
     <tbody>
       <tr><td><span class="tag t-blue">供给</span></td>
@@ -246,7 +246,7 @@
         <td>海关 11 月出口同比 +30.2%（美元口径）贴预期、进口 +41.8% 高于预期；发改委研究扩大内需战略实施方案；美联储 12 月议息（12-09）临近；2027 房地产政策以降库存为主；现货均价 3,160~3,260 元/吨 vs 期货 3,028，深贴水约 130~230 点（钢之家、Mysteel、曲合网汇总）</td>
         <td>政策预期托底 + 事件窗口波动放大 → 中性</td></tr>
     </tbody>
-  </table>
+  </table></div>
   </div>
   <div class="callout c-blue">
     <b>四象限小结</b>：与上期结构基本延续、边际略稳——需求端雨雪降温 + 淡季仍是主要压制，供给端亏损减产与出口分流托底，库存端低库存去化是唯一明确偏多对冲，政策端扩大内需与深贴水构成远期预期。多空交织<b>无单向共振</b>，与技术面"中性 + 20 日动量仍负 + 缩量微涨、多空谨慎"互相印证。注意甄别：扩大内需、政策压减传闻属宏观叙事，<b>不构成"政策稳市→必涨"的单因果链</b>——今日盘面在海关数据、政策预期下仍仅微涨 2 点，恰是"公开信息已被价格吸收"的方法论例证。资讯<b>不给触发线加码</b>：纪律仍是"收盘破线才动、1R 止损兜底"。若后续"翻多线 3,072"被收盘突破并伴随库存加速去化，多头信号证据质量较高；反之收"重开空线 2,954"则与淡季需求收缩共振。

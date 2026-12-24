@@ -15,7 +15,7 @@ strong{color:#f8fafc}.chart-card{background:#111c30;border:1px solid #1e293b;bor
 .chart-title{font-size:14px;color:#7dd3fc;margin-bottom:8px}
 code{background:#0f1a2c;padding:1px 5px;border-radius:4px;color:#fbbf24}
 h2:first-of-type{margin-top:14px}
-</style></head><body><div class="wrap">
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style></head><body><div class="wrap">
 <h1>焦煤期货远月监控报告 · 2026-12-11（周五）</h1>
 <blockquote>
 <p>数据基准 B = <strong>2026-12-11 日盘收盘</strong>（chinese_calendar 判定：正常交易日，非周末、非节假日；19:30 执行，日盘已闭市）。21:00 后夜盘归属 12-14 交易日，不混入本报告。
@@ -49,7 +49,7 @@ h2:first-of-type{margin-top:14px}
 <p>裸挂空单不带止损｜多单没平完就开空｜现价追空（盈亏比否决）｜止盈触发后后移目标｜因「铁水回升一天」就翻多（需连续 3 期确认）｜用无挂牌量的「零流拍」触发翻多（C006 不采信）</p>
 <hr />
 <h2>我的持仓跟踪（实盘 · 只读）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>合约</th>
@@ -72,7 +72,7 @@ h2:first-of-type{margin-top:14px}
 <td><strong>+5,940 元</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>计算：(1384 − 1334.5) × 60 × 2 = <strong>+5,940 元</strong>。<strong>按 2026-12-11 收盘价计算，实时盈亏以网站「我的持仓」区为准。</strong></p>
 <ul>
 <li>成本/手数/方向/乘数来自 <code>portfolio.json</code> 当前权威记录（2026-12-11 11:22 用户口述更新：JM2705 空 2 手 @1384）。本报告只读不改，不回填 last_price。</li>
@@ -89,7 +89,7 @@ h2:first-of-type{margin-top:14px}
 </ol>
 <hr />
 <h2>当日盘面 KPI（双源校验：逐字段差异 0 元）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>合约</th>
@@ -149,7 +149,7 @@ h2:first-of-type{margin-top:14px}
 <td>成交 3,689 手＜5,000，排除</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>涨跌幅双口径：媒体「焦煤主力收跌/涨」多按对昨结，持仓盈亏一律用「对昨收」。今日 JM2705 两口径同向下跌（-1.29% / -0.19%），JM2701 两口径方向相反（对结 -0.40% vs 对收 +0.30%）——<strong>已双标，持仓判断以对昨收为准</strong>。振幅 JM2705 = 24 点（1.8%），仅 0.54×ATR（44.36），远低于 2×ATR 极端阈值。</p>
 <ul>
 <li><strong>跨期价差</strong>：01–05 = <strong>156.0</strong>（上期 149.0，近 60 日高分位，仅作安全垫不作方向）；03–05 = 63.0。</li>
@@ -157,7 +157,7 @@ h2:first-of-type{margin-top:14px}
 </ul>
 <hr />
 <h2>6 道硬校验（第 11 章）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -197,11 +197,11 @@ h2:first-of-type{margin-top:14px}
 <td>✓ 15:00 后为 12-11 日盘；21:00 后夜盘归 12-14，不混入</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>口径冲突双标</strong>：①JM2701 减仓 -7.44%（收盘日线）vs -5.27%（曲合盘中）→ 以收盘为准；②涨跌方向对结 -0.40% vs 对收 +0.30% → 双标、持仓用对收；③蒙煤通关 1077 车（焦联 12-10 连续口径）vs 上期 1353 车（不同样本/统计日）→ 采用连续口径 1077 车，不强行合并。</p>
 <hr />
 <h2>技术位（JM2705，B 日重算）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>指标</th>
@@ -246,12 +246,12 @@ h2:first-of-type{margin-top:14px}
 <td>1328 已破昨低 1333，下一道看 1320</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <div class="chart-card"><div class="chart-title">五维因子雷达：v16 vs v17（B 日重算）</div><div id="ch_factors" style="width:100%;height:360px"></div></div>
 
 <h2>五维因子打分（v16 → v17）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>维度</th>
@@ -312,10 +312,10 @@ h2:first-of-type{margin-top:14px}
 <td>Q2：＜0 且连续 ≥2 期 → 空侧成立；但置信度不再提升 → 持有不加仓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
 <h2>触发器核对：做空三条件今日 2/3（价格条件未达）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>条件</th>
@@ -340,7 +340,7 @@ h2:first-of-type{margin-top:14px}
 <td>✓ 满足——低点 1328 破昨低、主力减仓 7.44%、3M 动量 -16.38%、成材增仓破位；铁水首升为反向证据但仅 1 期</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>结论：2/3 → 持有既有空单，未持仓者只在 1360–1380 挂单等待，现价不追。</strong> 昨日 3/3 是因高 1372 触及挂单区，今日价格条件回落到未满足——这不是方向反转，是「价格没来」。</p>
 <hr />
 <div class="chart-card"><div class="chart-title">JM2705 近 10 交易日收盘与均线（B 日重算）</div><div id="ch_price" style="width:100%;height:360px"></div></div>
@@ -348,7 +348,7 @@ h2:first-of-type{margin-top:14px}
 <div class="chart-card"><div class="chart-title">盈亏比门槛：现价 vs 挂单（＜1.0 一票否决）</div><div id="ch_rr" style="width:100%;height:300px"></div></div>
 
 <h2>现货与基差</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>项目</th>
@@ -398,13 +398,13 @@ h2:first-of-type{margin-top:14px}
 <td>本报告固定基准计算</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>基差扩大 2.5 元，贴水仍深——这是「下方 1300 有支撑、不宜现价追空」的估值依据，不是做多依据。</p>
 </blockquote>
 <hr />
 <h2>机构观点对照（12-11）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>机构</th>
@@ -449,7 +449,7 @@ h2:first-of-type{margin-top:14px}
 <td>中性偏空（操作与本报告一致）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>多数机构「震荡偏空但下方有托」，与本报告「持有空单、反弹挂空、现价不追」一致。不取多数票，看依据是否已被价格消耗——「低库存 + 深贴水」正在被震荡消耗，故维持空侧但不加仓。</p>
 </blockquote>
@@ -469,7 +469,7 @@ h2:first-of-type{margin-top:14px}
 <p><strong>下周关键观察</strong>：① 铁水能否连续 2–3 期回升（若连续回升 + 焦企库存转增 → 触发翻多复核）；② 价格是否反弹进入 1360–1380（进入则挂单成交、止损成对）；③ 1300 是否收盘触及（触及即平 1 手，不后移）；④ 移仓完成后主力合约切换与技术位重算。</p>
 <hr />
 <h2>图表校验（图表数据与正文同源核对）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>图表</th>
@@ -499,7 +499,7 @@ h2:first-of-type{margin-top:14px}
 <td>✓ 与技术位表一致；收盘在 MA20 上方、MA60 下方</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>所有图表由本报告 B 日重算数据直接渲染，未沿用上期数值；若图表与正文不一致，以正文表格为准并记失败日志。</p>
 <hr />
 <h2>方法论诚实披露 + 数据来源</h2>

@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 .act.buy{background:#ecfdf5;border:1px solid #6ee7b7}.act.hold{background:#eff6ff;border:1px solid #93c5fd}.act.exit{background:#fef2f2;border:1px solid #fca5a5}.act.watch{background:#f8fafc;border:1px solid #d1d5db}
 .imgwrap{text-align:center;margin:14px 0}.imgwrap img{max-width:100%;border:1px solid var(--line);border-radius:10px}
 .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--gray);font-size:13px}
-</style></head><body>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style></head><body>
 
 <h1>鸡蛋期货每日监控报告（第 17 期）</h1>
 <div class="meta">
@@ -56,12 +56,12 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 <li>已关闭项：JD2611 已到期退场（3850 失真价）；JD2703 逆纪律仓 2 手已于 12-01 了结（+480 元）。</li>
 </ul>
 <h3>② 未触发 · 挂单等待（只挂限价，不追价）</h3>
-<table><tr><th>合约</th><th>12-03 收盘</th><th>方向徽章</th><th>限价档位</th><th>附注（含止损）</th></tr>
+<div class="table-wrap"><table><tr><th>合约</th><th>12-03 收盘</th><th>方向徽章</th><th>限价档位</th><th>附注（含止损）</th></tr>
 <tr><td>JD2706</td><td>2,833</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2750 / 2775 / 2800 三档，每档 ≤5%</td><td>黄金区 T−204；止损 2700（收盘口径）；成交回升 6,636 但连续 3 日未达标 → 仅 ≤5% 试仓</td></tr>
 <tr><td>JD2704</td><td>2,905</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2880 / 2900 两档，≤10%</td><td>黄金区 T−145，增仓 +737、成交 8,227 双达标；止损 2780；减仓线 2960；<b>现价 2905 高于两档，只等回落</b></td></tr>
 <tr><td>JD2705</td><td>2,975</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2900 / 2920 两档，≤10%</td><td>涨价减仓＝虚涨；止损 2880；减仓线 2980；5 月胜率 38.5% 不加码；<b>现价距减仓线仅 5 点，不追多</b></td></tr>
 <tr><td>JD2707</td><td>2,997</td><td><span class="dir-badge na">⚠ 只观察</span></td><td>不挂单</td><td>成交 2,495 手连续第 3 日 &lt;5,000 闸门；距 240 边界仅 4 天，即将退入储备区</td></tr>
-<tr><td>做空侧</td><td>—</td><td><span class="dir-badge na">▼ 不挂空单</span></td><td>—</td><td>破位三条镜像 <b>1/3</b>（仅现货同向走弱成立；未收在 2695 下方、无连续增仓下跌），硬门槛未到，不追空</td></tr></table>
+<tr><td>做空侧</td><td>—</td><td><span class="dir-badge na">▼ 不挂空单</span></td><td>—</td><td>破位三条镜像 <b>1/3</b>（仅现货同向走弱成立；未收在 2695 下方、无连续增仓下跌），硬门槛未到，不追空</td></tr></table></div>
 <p><b>统一规则</b>：方向只认徽章；收盘破止损才离场；跳空低开先观察 30 分钟；限价分批禁满仓；单合约上限 20%；5–8 日时间止损；只用限价单；盘中价过期不作数。</p>
 </section>
 
@@ -79,10 +79,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 </section>
 
 <section><h2>实盘持仓跟踪（每期必更）</h2><div class="card">
-<table><tr><th>合约</th><th>开仓价</th><th>手数</th><th>最新价（12-03 收）</th><th>浮动盈亏</th><th>分区/角色</th><th>今日建议</th></tr>
+<div class="table-wrap"><table><tr><th>合约</th><th>开仓价</th><th>手数</th><th>最新价（12-03 收）</th><th>浮动盈亏</th><th>分区/角色</th><th>今日建议</th></tr>
 <tr><td>JD2706</td><td>2820</td><td><b>3</b>（原始 5 手 − 12-02 时间止损 2 手）</td><td>2,833</td><td class="green"><b>+390 元</b></td><td><span class="tag zone-gd">黄金区 T−204</span> 合规主战场</td><td><b>继续持有、不加不减</b>；收盘破 2700 全部止损；涨到 2920 再减一半</td></tr>
 <tr><td>JD2703</td><td>2821</td><td>0（原 2 手）</td><td>2845（12-01 开盘成交）</td><td class="green">已实现 +480 元</td><td><span class="tag zone-ex">退出区 T−113</span> 逆纪律仓（已了结）</td><td><b>✔ 已按进退出区规则出清</b>，不再持有</td></tr>
-<tr><td><b>合计（当前持仓）</b></td><td>—</td><td>3</td><td>—</td><td class="green"><b>+390 元</b></td><td colspan="2">另已实现合计 <b>+400 元</b>（2703 +480；2706 减半 2 手按 12-02 开盘 2816 估算 −80）；浮动＋已实现合计 <b>+790 元</b></td></tr></table>
+<tr><td><b>合计（当前持仓）</b></td><td>—</td><td>3</td><td>—</td><td class="green"><b>+390 元</b></td><td colspan="2">另已实现合计 <b>+400 元</b>（2703 +480；2706 减半 2 手按 12-02 开盘 2816 估算 −80）；浮动＋已实现合计 <b>+790 元</b></td></tr></table></div>
 <p class="note">浮盈 =（现价 − 开仓价）× 10 元/点 × 手数；1 手 = 5 吨 = 10 个报价单位，1 点 = 10 元/手。12-03 收 2833 较 12-02 的 2813 上涨 20 点，3 手浮盈由 −210 元转为 <b>+390 元</b>（回补 600 元）。JD2706 3 手保证金 ≈ 2833×3×10×12% ≈ 1.02 万元；减半成交价按 12-02 开盘 2816 估算，属盘中执行价，不进收盘口径灯号。<br><b>口径说明</b>：模板给定的原始两笔为 JD2706 2820×5 手、JD2703 2821×2 手；实盘已按方法论执行「2706 时间止损减半 2 手（12-02）」与「2703 进退出区了结 2 手（12-01）」，故本期按<b>实际在手 3 手</b>跟踪，并保留原始仓位与已实现盈亏供核对，不虚增持仓。</p>
 </div></section>
 
@@ -99,15 +99,15 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 <div class="act exit"><span class="dir-badge na">▼ 不挂空单</span> 今日动作：<b>做空侧无单</b>；只有三条镜像 3/3 齐备才允许讨论追空，本期明确不挂空单。</div></div></div></section>
 
 <section><h2>市场状态判定：震荡市（3/4）→ 区间模式</h2><div class="card">
-<table><tr><th>状态</th><th>条件</th><th>证据</th><th>判定</th></tr>
+<div class="table-wrap"><table><tr><th>状态</th><th>条件</th><th>证据</th><th>判定</th></tr>
 <tr><td>趋势</td><td>①区间&gt;8% ②期现一致 ③基差单边</td><td>2706 近 20 日高 2,897 / 低 2,805，振幅 <b>3.28%</b>；期货连涨 3 日、现货连跌 3 日；基差 +1017 → +947 → 0/3</td><td class="gray">✖（0/3）</td></tr>
 <tr><td>震荡</td><td>①区间&lt;6% ②期现背离 ③机构对撞 ④基差双向摆动</td><td>①3.28% ✔ ②连续 3 日期现背离 ✔ ③建信偏弱 / 卓创偏修复 / 南华压高度 ✔；④本期单边收敛 ✖</td><td class="green">✔（3/4）</td></tr>
-<tr><td>转折</td><td>区间突破 2% 且持仓同向放大</td><td>2833 仍在 2750–2950 箱体内（距上沿 117 点），无放量突破</td><td class="gray">✖</td></tr></table>
+<tr><td>转折</td><td>区间突破 2% 且持仓同向放大</td><td>2833 仍在 2750–2950 箱体内（距上沿 117 点），无放量突破</td><td class="gray">✖</td></tr></table></div>
 <p><b>下沿破位三条镜像：1/3（不构成追空）</b>：①连续 2 日收在破位线 2695 下方 ✖（2833 高出 138 点）；②连续 2 日增仓下跌 ✖（12-02、12-03 均为增仓上涨）；③现货同向走弱 ✔（12-03 河南/山东产区普跌、主产区出场均价 3.68 落 0.05）。仅第③条成立不构成追空许可，当前是上沿方向的虚涨，对称纪律：不追多、也不追空。</p>
 </div></section>
 
 <section><h2>9 变量双层灯号（今日由资金/情绪层驱动）</h2><div class="card">
-<table><tr><th>层</th><th>变量</th><th>读数</th><th>灯号</th></tr>
+<div class="table-wrap"><table><tr><th>层</th><th>变量</th><th>读数</th><th>灯号</th></tr>
 <tr><td>状态层</td><td>1 库存天数</td><td>Mysteel 12-03 生产 1.00 天持平 / 流通 1.63 天；卓创 12-01 0.99 / 1.16、12-02 口径 1.00 / 1.34 — <b>双口径并列，不取平均</b></td><td>🟡 临界（流通端边际累积）</td></tr>
 <tr><td>状态层</td><td>2 主产区现货</td><td>卓创 12-02 主产区 3.78 / 主销区 3.98；12-03 各省均价测算 <b>3.73</b>；12-02 出场均价 <b>3.68</b>；生意社 3.95 — <b>三口径打架，全部并列</b></td><td>🟡 3.5–3.8 偏弱</td></tr>
 <tr><td>状态层</td><td>3 基差</td><td>3780−2833=<b>+947</b>（昨同口径 +1017 → 收敛 70 点）；测算口径 <b>+897</b>；期货涨+现货跌＝<b>预期抢跑（虚）</b></td><td>🟢 深贴水 / 🔴 方向警示</td></tr>
@@ -116,7 +116,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 <tr><td>周期层</td><td>6 鸡苗价</td><td>3.75 元/羽持平（主流 3.55–4.05），种蛋利用率约 50%，排单延后、成交缩量</td><td>🔴 &gt;3.7</td></tr>
 <tr><td>周期层</td><td>7 小码蛋占比</td><td><b>无当期公开数据，标注数据缺口</b>，按平稳处理</td><td>🟡 平稳（缺口）</td></tr>
 <tr><td>周期层</td><td>8 饲料成本</td><td>豆粕现货 3,190–3,400（+10~30 元/吨）、玉米山东深加工 2,190–2,258（止跌反弹 +6~20）；成本约 2.97 元/斤</td><td>🟢 回升（成本支撑）</td></tr>
-<tr><td>周期层</td><td><b>9 开产-淘汰天平</b></td><td>7–8 月补栏鸡苗陆续开产（10 月出苗 4,319 万羽、同比 +10.3%）＋ 542 天延淘待淘积压 → <b>累产能</b>；11 月末存栏 12.55–12.65 亿只，7 个月来首次环比转正</td><td>🔴 累产能</td></tr></table>
+<tr><td>周期层</td><td><b>9 开产-淘汰天平</b></td><td>7–8 月补栏鸡苗陆续开产（10 月出苗 4,319 万羽、同比 +10.3%）＋ 542 天延淘待淘积压 → <b>累产能</b>；11 月末存栏 12.55–12.65 亿只，7 个月来首次环比转正</td><td>🔴 累产能</td></tr></table></div>
 <p><b>双层背离 → 震荡确认，不加仓、只做区间。</b> 状态层 3 项偏弱/临界、周期层 3 红 3 黄压住方向；12-03 全合约上涨缺现货与周期层配合，属<b>资金/情绪层脉冲</b>（双旦备货预期抢跑），不是趋势启动。第 9 变量与前 8 变量并排，今日驱动层＝资金/情绪层。</p>
 </div></section>
 
@@ -130,7 +130,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th{backgr
 </ul></div></section>
 
 <section><h2>滚动前沿分区（B=2026-12-03 重算 T−）</h2><div class="card">
-<table><tr><th>合约</th><th>最后交易日</th><th>T−</th><th>分区</th><th>12-03 收盘</th><th>涨跌</th><th>成交</th><th>持仓</th><th>持仓Δ</th></tr><tr><td>JD2611</td><td>2026-11-25</td><td>已到期</td><td><span class='tag zone-rs'>已退场</span></td><td>3,850</td><td>—</td><td>12</td><td>0</td><td>0</td></tr><tr><td>JD2612</td><td>2026-12-28</td><td>25</td><td><span class='tag zone-tl'>禁区</span></td><td>3,556</td><td>+47</td><td>49</td><td>84</td><td>-19</td></tr><tr><td>JD2701</td><td>2027-01-26</td><td>54</td><td><span class='tag zone-tl'>禁区</span></td><td>3,151</td><td>+12</td><td>232,939</td><td>155,536</td><td>-3912</td></tr><tr><td>JD2702</td><td>2027-02-12</td><td>71</td><td><span class='tag zone-ex'>退出区</span></td><td>2,855</td><td>+6</td><td>52,629</td><td>136,934</td><td>-775</td></tr><tr><td>JD2703</td><td>2027-03-26</td><td>113</td><td><span class='tag zone-ex'>退出区</span></td><td>2,842</td><td>+9</td><td>19,770</td><td>96,497</td><td>-1222</td></tr><tr><td>JD2704</td><td>2027-04-27</td><td>145</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,905</td><td>+13</td><td>8,227</td><td>54,729</td><td>+737</td></tr><tr><td>JD2705</td><td>2027-05-26</td><td>174</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,975</td><td>+31</td><td>14,283</td><td>42,401</td><td>-1208</td></tr><tr><td>JD2706</td><td>2027-06-25</td><td>204</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,833</td><td>+20</td><td>6,636</td><td>37,793</td><td>+339</td></tr><tr><td>JD2707</td><td>2027-07-27</td><td>236</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,997</td><td>+9</td><td>2,495</td><td>22,013</td><td>+144</td></tr><tr><td>JD2708</td><td>2027-08-26</td><td>266</td><td><span class='tag zone-rs'>储备区</span></td><td>3,582</td><td>+13</td><td>802</td><td>18,119</td><td>-79</td></tr><tr><td>JD2709</td><td>2027-09-24</td><td>295</td><td><span class='tag zone-rs'>储备区</span></td><td>3,403</td><td>+11</td><td>1,453</td><td>16,920</td><td>+405</td></tr><tr><td>JD2710</td><td>2027-10-26</td><td>327</td><td><span class='tag zone-rs'>储备区</span></td><td>3,232</td><td>+6</td><td>86</td><td>1,108</td><td>+1</td></tr><tr><td>JD2711</td><td>2027-11-25（推算）</td><td>357</td><td><span class='tag zone-rs'>储备区</span></td><td>3,295</td><td>+9</td><td>69</td><td>399</td><td>+35</td></tr></table>
+<div class="table-wrap"><table><tr><th>合约</th><th>最后交易日</th><th>T−</th><th>分区</th><th>12-03 收盘</th><th>涨跌</th><th>成交</th><th>持仓</th><th>持仓Δ</th></tr><tr><td>JD2611</td><td>2026-11-25</td><td>已到期</td><td><span class='tag zone-rs'>已退场</span></td><td>3,850</td><td>—</td><td>12</td><td>0</td><td>0</td></tr><tr><td>JD2612</td><td>2026-12-28</td><td>25</td><td><span class='tag zone-tl'>禁区</span></td><td>3,556</td><td>+47</td><td>49</td><td>84</td><td>-19</td></tr><tr><td>JD2701</td><td>2027-01-26</td><td>54</td><td><span class='tag zone-tl'>禁区</span></td><td>3,151</td><td>+12</td><td>232,939</td><td>155,536</td><td>-3912</td></tr><tr><td>JD2702</td><td>2027-02-12</td><td>71</td><td><span class='tag zone-ex'>退出区</span></td><td>2,855</td><td>+6</td><td>52,629</td><td>136,934</td><td>-775</td></tr><tr><td>JD2703</td><td>2027-03-26</td><td>113</td><td><span class='tag zone-ex'>退出区</span></td><td>2,842</td><td>+9</td><td>19,770</td><td>96,497</td><td>-1222</td></tr><tr><td>JD2704</td><td>2027-04-27</td><td>145</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,905</td><td>+13</td><td>8,227</td><td>54,729</td><td>+737</td></tr><tr><td>JD2705</td><td>2027-05-26</td><td>174</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,975</td><td>+31</td><td>14,283</td><td>42,401</td><td>-1208</td></tr><tr><td>JD2706</td><td>2027-06-25</td><td>204</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,833</td><td>+20</td><td>6,636</td><td>37,793</td><td>+339</td></tr><tr><td>JD2707</td><td>2027-07-27</td><td>236</td><td><span class='tag zone-gd'>黄金区</span></td><td>2,997</td><td>+9</td><td>2,495</td><td>22,013</td><td>+144</td></tr><tr><td>JD2708</td><td>2027-08-26</td><td>266</td><td><span class='tag zone-rs'>储备区</span></td><td>3,582</td><td>+13</td><td>802</td><td>18,119</td><td>-79</td></tr><tr><td>JD2709</td><td>2027-09-24</td><td>295</td><td><span class='tag zone-rs'>储备区</span></td><td>3,403</td><td>+11</td><td>1,453</td><td>16,920</td><td>+405</td></tr><tr><td>JD2710</td><td>2027-10-26</td><td>327</td><td><span class='tag zone-rs'>储备区</span></td><td>3,232</td><td>+6</td><td>86</td><td>1,108</td><td>+1</td></tr><tr><td>JD2711</td><td>2027-11-25（推算）</td><td>357</td><td><span class='tag zone-rs'>储备区</span></td><td>3,295</td><td>+9</td><td>69</td><td>399</td><td>+35</td></tr></table></div>
 <p class="note">T− 全部按 B=12-03 逐日重算，未沿用 12-02 旧值；JD2712 尚无日线数据（按同规则推算 T−≈389 储备区）。<b>重点合约随 T− 自然后移，绝不绑定固定代码</b>；JD2702 撞春节逼仓结构红字警示。</p>
 </div></section>
 

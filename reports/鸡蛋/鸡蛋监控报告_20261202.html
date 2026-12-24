@@ -47,7 +47,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .plain h3{color:#92400e}
 .lightgreen{color:var(--green)}.lightyellow{color:#ca8a04}.lightred{color:var(--red)}
 .foot-note{font-size:12px;color:var(--gray)}
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 
@@ -77,14 +77,14 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <li>已关闭项：JD2611 已到期退场（3850 失真价）；JD2703 已了结，不再处理。</li>
 </ul>
 <h3>② 未触发 · 挂单等待（只挂限价，不追价）</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>12-01 收盘</th><th>方向徽章</th><th>限价档位</th><th>附注（含止损）</th></tr>
 <tr><td>JD2706</td><td>2,805</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2750 / 2775 / 2800 三档，每档 ≤5%</td><td>黄金区 T−206；止损 2700（收盘口径）；<b class="red">成交 4,905 手首日跌破 5000 闸门</b> → 新仓仅 ≤5% 试仓，连续 3 日不达标则黄金区资格降级</td></tr>
 <tr><td>JD2704</td><td>2,867</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2880 / 2900 两档，≤10%</td><td>黄金区 T−147、流动性连续达标；止损 2780；减仓线 2960</td></tr>
 <tr><td>JD2705</td><td>2,925</td><td><span class="dir-badge up">▲ 做多 · 看涨</span></td><td>2900 / 2920 两档，≤10%</td><td>止损 2880；减仓线 2980；5 月胜率 38.5% 不加码</td></tr>
 <tr><td>JD2707</td><td>2,983</td><td><span class="dir-badge na">⚠ 只观察</span></td><td>不挂单</td><td>成交 2,631 手 &lt; 5000 闸门，等连续 3 日达标</td></tr>
 <tr><td>做空侧</td><td>—</td><td><span class="dir-badge na">▼ 不挂空单</span></td><td>—</td><td>破位三条镜像 <b>2/3 预警</b>但硬门槛未到（①未收在 2695 下方），不追空；12 月胜率 16.7% 弱月亦不构成追空理由</td></tr>
-</table>
+</table></div>
 <p><b>统一规则</b>：方向只认徽章；收盘破止损才离场；跳空低开先观察 30 分钟；限价分批禁满仓；单合约上限 20%；5–8 日时间止损；只用限价单；盘中价过期不作数。</p>
 </div>
 
@@ -103,12 +103,12 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 
 <h2>💼 实盘持仓跟踪（每期必更）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>开仓价</th><th>手数</th><th>最新价（12-01 收）</th><th>浮动盈亏</th><th>分区/角色</th><th>今日建议</th></tr>
 <tr><td>JD2706</td><td>2820</td><td>5</td><td>2,805</td><td class="red"><b>−750 元</b></td><td><span class="tag zone-gd">黄金区 T−206</span> 合规主战场</td><td><b class="red">时间止损终裁触发 → 开盘减半（卖平 2 手，留 3 手）</b>；剩余 3 手继续持有不加；收盘破 2700 全部止损；涨到 2920 再减一半</td></tr>
 <tr><td>JD2703</td><td>2821</td><td>2</td><td>2845（12-01 开盘成交）</td><td class="green">已实现 +480 元</td><td><span class="tag zone-ex">退出区 T−115</span> 逆纪律仓（已了结）</td><td><b>✅ 已按上期指令出清</b>；不再持有，后续仅在已关闭项列示</td></tr>
 <tr><td><b>合计（当前持仓）</b></td><td>—</td><td>5</td><td>—</td><td class="red"><b>−750 元</b></td><td colspan="2">另已实现 +480 元；较 11-30 收盘 +740 元转为浮亏 −750 元，<b>回吐 1,490 元</b>，验证「虚涨不追多」＋「退出区硬清仓」双纪律</td></tr>
-</table>
+</table></div>
 <p class="note">浮盈 =（现价 − 开仓价）× 10 元/点 × 手数；1 手 = 5 吨 = 10 个报价单位，1 点 = 10 元/手。JD2706 保证金 ≈ 2805×5×10×12% ≈ 1.68 万元。12-02 减半执行后剩余 3 手浮亏约 −450 元，合计口径按实际成交回单更新。</p>
 </div>
 
@@ -184,7 +184,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 
 <h2>🧭 第 0 步 · 市场状态判定（逐条打勾，本期重算）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>状态</th><th>条件</th><th>本期证据（12-01）</th><th>判定</th></tr>
 <tr><td rowspan="3">趋势市</td><td>① 近 20 日区间 &gt;8%</td><td>JD2706 20 日收盘高低 2813–2897，振幅 <b>3.0%</b>；JD2701 仅 6.8% 且在禁区</td><td class="gray">✖</td></tr>
 <tr><td>② 期现 5 日方向一致</td><td>现货 3.81 持平（Mysteel）、期货 2706 收 2805 下跌 19 点，方向不一致</td><td class="gray">✖</td></tr>
@@ -194,14 +194,14 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr><td>③ 机构观点正面对撞</td><td>上海中期「承压偏弱震荡、深跌空间不大」 vs 新浪财经「年底或有一波修复、中下旬看涨 0.5 元」</td><td class="green">✔</td></tr>
 <tr><td>④ 基差双向摆动</td><td>本期基差连续 2 日单边扩大，此项弱化（⚠ 不勾选）</td><td class="lightyellow">⚠ 弱化</td></tr>
 <tr><td>转折市</td><td>区间突破 2% 且持仓同向放大</td><td>2805 仍在 2750–2950 箱体内（距下沿 55 点），未突破</td><td class="gray">✖</td></tr>
-</table>
+</table></div>
 <p><b>判定：震荡市（3/4 满足）→ 执行区间模式</b>。趋势仅 1/3、转折未触发；按「二对二默认震荡」的保守优先原则同样落震荡。<b>状态切换信号</b>：转趋势须连续 2 日站稳区间外 2% + 持仓同向增加 + 现货/基差同向确认三条齐备，目前 0/3。</p>
 <p><b>下沿破位三条镜像进度：2/3 预警（仍不追空）</b>：① 2706 收 2805 距破位线 2695 尚有 <b>110 点</b> <span class="gray">✖</span>；② 增仓下跌连续 2 日（11-30 +2,032 → 12-01 +1,811，2703/2704/2705 同步）<span class="green">✔</span>；③ 现货确认：Mysteel 主产区 3.81 <b>持平</b>（未跌），卓创出场口径 3.73 续跌 0.09、粉蛋破 3.6、库存回升 → <span class="lightyellow">⚠ 临界偏确认（双口径双标注，不擅自取平均）</span>。三条齐备才允许追空，本期硬门槛①未到。</p>
 </div>
 
 <h2>📊 9 变量双层灯号（第 9 变量「开产-淘汰天平」与前 8 变量并排；今日由<b>周期层</b>主导方向、状态层托底节奏）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>层</th><th>#</th><th>变量</th><th>本期读数（12-01 / 11-30）</th><th>灯号</th></tr>
 <tr><td rowspan="3"><b>状态层</b><br>（日度·节奏）</td><td>1</td><td>库存天数</td><td>Mysteel 12-01 生产 <b>1.0</b> / 流通 <b>1.5</b> 天（均持平、环比缓升）；卓创口径 11-30 多数产区回升至约 2 天</td><td class="lightyellow"><span style="color:#d97706">●</span> 低位回升（临界）</td></tr>
 <tr><td>2</td><td>主产区现货均价</td><td><b>3.81 元/斤持平</b>（Mysteel、中信 12-01）；双标注：卓创出场口径 3.73（11-30，−0.09）、上海中期口径 4.09（较上周 −0.11）→ 口径打架，不取平均</td><td class="lightyellow"><span style="color:#d97706">●</span> 临界偏弱</td></tr>
@@ -212,24 +212,24 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr><td>7</td><td>小码蛋占比</td><td>无当期公开数据（<b>数据缺口如实标注</b>），按平稳处理</td><td class="lightyellow"><span style="color:#d97706">●</span> 平稳</td></tr>
 <tr><td>8</td><td>饲料成本</td><td>玉米 2158 元/吨续跌、豆粕 3122 元/吨，成本支撑下移</td><td class="lightred"><span class="red">●</span> 下行</td></tr>
 <tr><td>9</td><td><b>开产-淘汰天平</b>（必须并列）</td><td>新开产＝7 月补栏鸡苗陆续上量（10 月出苗 4319 万羽、同比 +10.3%，对应明年 2–3 月开产）；待淘＝18 个月前基数，延淘 542 天使待淘积压；净额指向<b>累产能</b>（存栏 12.54 亿，机构推 12.55–12.65 亿）</td><td class="lightred"><span class="red">●</span> 累产能</td></tr>
-</table>
+</table></div>
 <p><b>双层判读：状态层（1绿2黄）托底 vs 周期层（3红2黄1绿）偏空 → 两层背离 → 震荡市确认，不加仓、只做区间。</b>今日下跌由<b>周期层</b>驱动（新开产上量＋延淘＋12 月累库预期），状态层（库存仍低＋深贴水 1005 点）决定 2750 下沿仍有承接，故不追空、只按区间下沿接。</p>
 </div>
 
 <h2>📐 基差三档与方向标注</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>现货折算</th><th>收盘</th><th>基差</th><th>档位</th><th>方向组合</th></tr>
 <tr><td>JD2706</td><td>3810（3.81×1000）</td><td>2,805</td><td><b>+1005</b></td><td class="green">&gt;600 深贴水：跌下来敢买成立</td><td>期货跌 + 现货稳＝<b>被动扩大</b>（非现货下跌驱动），不视为趋势下行确认</td></tr>
 <tr><td>JD2701</td><td>3810</td><td>3,133</td><td><b>+677</b></td><td class="green">&gt;600 深贴水（昨 +611 加深）</td><td>北京口径 3860−3133=<b>+727</b>（中信）；跌价+减仓 6,769 手＝多头止损/移仓，<b class="red">禁区不追多</b></td></tr>
 <tr><td>JD2704 / JD2705</td><td>3810</td><td>2,867 / 2,925</td><td>+943 / +885</td><td class="green">深贴水</td><td>期货跌 + 现货稳＝被动扩大，等回调到下沿再接</td></tr>
-</table>
+</table></div>
 <p class="note">换算口径：盘面元/500 千克；现货元/斤 × 1000 = 元/500 千克；1 点 = 10 元/手。基差方向提示：<b>期货涨+现货跌＝预期抢跑不追多</b>（上期 2701 已兑现）；本期为期货跌+现货稳，属被动扩大，深贴水支撑仍在但不可当加仓理由。</p>
 </div>
 
 <h2>🗓 滚动前沿分区（按 B=2026-12-01 重算 T−，不沿用上期数字）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>最后交易日</th><th>T−</th><th>分区</th><th>12-01 收盘</th><th>持仓Δ</th><th>动作</th></tr>
 <tr><td>JD2611</td><td>2026-11-25</td><td>已到期</td><td><span class="tag zone-tl">已退场</span></td><td>3850（失真价）</td><td>0</td><td>关闭，不再处理</td></tr>
 <tr><td>JD2612</td><td>2026-12-28</td><td>27</td><td><span class="tag zone-tl">禁区</span></td><td>3,535（−101，仅 341 手成交，失真）</td><td>-237</td><td>禁止持有，存量清零（持仓已降至 170 手）</td></tr>
@@ -241,7 +241,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr><td>JD2706</td><td>2027-06-25</td><td>206</td><td><span class="tag zone-gd">黄金区 ✔</span></td><td>2,805</td><td>+1,811</td><td>主战场；<b class="red">成交 4,905 首日破闸门</b> → 新仓 ≤5% 试仓；今日先减半</td></tr>
 <tr><td>JD2707</td><td>2027-07-27</td><td>238</td><td><span class="tag zone-gd">黄金区</span></td><td>2,983</td><td>-195</td><td>流动性不达标（2,631 手），只观察；T−238 逼近 240 边界</td></tr>
 <tr><td>JD2708/2709/2710/2711</td><td>2027-08~11</td><td>268~360</td><td><span class="tag zone-rs">储备区</span></td><td>3558/3382/3220/3274</td><td>+158/+969/+82/+59</td><td>仅观察，不动用资金（远月较近月升水）</td></tr>
-</table>
+</table></div>
 <p class="note">T− = 最后交易日 − 数据交易日（B=2026-12-01）；JD2712 新浪日线暂无行情，按同规则推算最后交易日 2027-12-27、T−≈391 储备区。黄金区流动性闸门：持仓≥2 万手 且 日成交≥5000 手连续 3 日；2706 本期首日跌破，需连续 3 日确认是否降级。重点合约随 T− 自然后移，<b>不绑定固定代码</b>。</p>
 </div>
 
@@ -256,26 +256,26 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 
 <h2>⚡ 价格 × 持仓四象限（12-01 vs 11-30）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>价格</th><th>持仓</th><th>象限</th><th>解读</th></tr>
 <tr><td>JD2701</td><td>−66（−2.06%）</td><td>-6,769</td><td><b>跌价+减仓＝多头止损/移仓</b></td><td>主力移仓出清，禁区不参与；减仓下跌非新空</td></tr>
 <tr><td>JD2706</td><td>−19</td><td>+1,811</td><td><b>跌价+增仓＝新空试探（连续第 2 日）</b></td><td class="red">镜像②成立；须连续 2 日 + 现货同向确认，本期现货口径打架 → 临界，仍不追空</td></tr>
 <tr><td>JD2703/2704/2705</td><td>−32/−31/−27</td><td>+5,783/+2,998/+1,834</td><td>跌价+增仓（连续第 2 日）</td><td>全线同步，关注级；2703 已退出持仓</td></tr>
 <tr><td>JD2702</td><td>−29</td><td>+6,958</td><td>跌价+大幅增仓</td><td>退出区移仓对冲盘，撞春节逼仓结构，只减不加</td></tr>
-</table>
+</table></div>
 <p><b>对称性检查</b>：上期「涨价+减仓＝空头回补（虚涨）不追多」在 12-01 全线下跌中兑现；本期反向出现「连续 2 日增仓下跌」，按同一套镜像纪律，三条未齐备（①未破位、③现货临界）仍不追空。</p>
 </div>
 
 <h2>🔁 往期验证（延续性）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>日期</th><th>当时判断</th><th>本期实际</th><th>验证</th></tr>
 <tr><td>11-30 / 12-01 报告</td><td>减仓虚涨不追多</td><td>12-01 全线下跌：2706 −19、2701 −66、2704 −31</td><td class="green">✔ 兑现</td></tr>
 <tr><td>11-30 / 12-01 报告</td><td>JD2703 退出区硬清仓（限价 2850）</td><td>12-01 开盘 2845 成交 2 手，实现 +480 元，出清完成</td><td class="green">✔ 兑现</td></tr>
 <tr><td>11-30 / 12-01 报告</td><td>12-02 时间止损终裁：收盘 &lt;2862 → 5 手减半</td><td>12-01 收 2805 &lt; 2862，<b>本期已触发，今日开盘执行</b></td><td class="green">✔ 触发执行</td></tr>
 <tr><td>11-30 / 12-01 报告</td><td>镜像②③升级条件：续跌＋现货破 3.75</td><td>续跌兑现、卓创口径 3.73 已破 3.75（Mysteel 3.81 持平双标注）→ 升级 2/3 预警</td><td class="lightyellow">⚠ 部分兑现</td></tr>
 <tr><td>累计</td><td>区间 2750–2950 不重画</td><td>2805 仍在箱体内，<b>第 10 次</b>经受单日波动考验</td><td class="green">✔ 连续成立</td></tr>
-</table>
+</table></div>
 </div>
 
 <h2>🚨 风险分级：<span style="color:#d97706">●</span> 关注级（预警升级）</h2>
@@ -293,7 +293,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 
 <h2>📎 数据附录（口径与信源，含双标注与 vintage 剔除）</h2>
 <div class="card">
-<table>
+<div class="table-wrap"><table>
 <tr><th>指标</th><th>读数</th><th>口径/信源/日期</th></tr>
 <tr><td>期货全合约收盘/持仓/成交</td><td>见分区表（12-01 收盘）</td><td>新浪期货日线接口（JD2612~JD2711）；<b>东方财富 futsseapi 逐合约复核</b>：JD2706 开 2816/高 2830/低 2804/持仓 36,489、昨结 2823、涨跌 −0.64%，与新浪收盘 2805 一致；单日涨跌均 &lt;8%，无需第三信源</td></tr>
 <tr><td>主产区 / 主销区均价</td><td><b>3.81 持平 / 3.79（−0.02）</b></td><td>Mysteel 早报 2026-12-02（回溯 12-01）、中信期货 12-01 复盘同口径；<b>双标注冲突</b>：上海中期（金十 12-01）主产区 4.09（较上周 −0.11）/ 主销区 4.14，口径不同不取平均；卓创出场均价 3.73（11-30，−0.09）</td></tr>
@@ -305,7 +305,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr><td>存栏</td><td>11 月末 12.54 亿（中信）；机构推 12.55–12.65 亿；10 月末 12.45 / 12.59 亿双口径</td><td><b>vintage 剔除</b>：存栏 13.68 亿只、淘汰日龄 499 天、蛋价 2.86 元/斤、单斤盈利 −0.22 元均系 <b>2025 年旧数据</b>，已核对年份后剔除，不进入本期任何灯号</td></tr>
 <tr><td>饲料 / 成本 / 利润</td><td>玉米 2158 元/吨、豆粕 3122 元/吨；现货完全成本 3.42–3.50 元/斤；单斤盈利约 0.5–0.8 元</td><td>机构研报 11-30~12-01（上期玉米 2223 / 豆粕 3183，本期续跌）</td></tr>
 <tr><td>节假日 / 交易日</td><td>D=2026-12-02（周三）交易日、B=2026-12-01（周二）交易日</td><td><b>is_trading_day.py 脚本判定</b>（holidays.json 2026 覆盖 + chinese-calendar 交叉校验），needs_confirm=false，不凭印象</td></tr>
-</table>
+</table></div>
 <p class="note">信源：新浪财经期货日线、东方财富 futsseapi、Mysteel 农产品、中信期货、上海中期（金十转引）、卓创资讯（转引）、鸡病专业网、新浪财经、网易行情参考。现货冲突一律双标注、不擅自调和。</p>
 </div>
 <h2>📈 图表（4 张，内嵌至本期基准日 2026-12-01）</h2>

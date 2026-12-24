@@ -53,7 +53,7 @@ li{margin:4px 0;}
 .kv div{background:#f7f9fb;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:13px;}
 .kv b{color:var(--blue);font-size:15px;display:block;}
 @media print{body{background:#fff;}.card,.op-card{box-shadow:none;border:1px solid #ccc;}}
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 
@@ -111,20 +111,20 @@ li{margin:4px 0;}
 
 <div class="card">
 <h2>二、盘面事实（第 1 层：事实层）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>合约</th><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th><th>结算</th><th>昨结算</th><th>涨跌(结算口径)</th><th>涨跌(对昨收)</th><th>成交量</th><th>持仓量</th><th>持仓变化</th></tr>
 <tr><td><b>P2701</b></td><td class="num">8450</td><td class="num">8510</td><td class="num">8363</td><td class="num"><b>8425</b></td><td class="num">8425</td><td class="num">8571</td><td class="num down">-146 (-1.70%)</td><td class="num down">-100 (-1.18%)</td><td class="num">375,826</td><td class="num">246,391</td><td class="num down">-13,555</td></tr>
 <tr><td><b>P2705</b></td><td class="num">8920</td><td class="num">8968</td><td class="num">8828</td><td class="num"><b>8874</b></td><td class="num">8888</td><td class="num">9032</td><td class="num down">-144 (-1.59%)</td><td class="num down">-115 (-1.28%)</td><td class="num">400,550</td><td class="num">507,998</td><td class="num up">+15,006</td></tr>
 <tr><td><b>P2709</b></td><td class="num">9000</td><td class="num">9062</td><td class="num">8918</td><td class="num"><b>8960</b></td><td class="num">8980</td><td class="num">9063</td><td class="num down">-83 (-0.92%)</td><td class="num down">-95 (-1.05%)</td><td class="num">41,699</td><td class="num">104,237</td><td class="num up">+4,105</td></tr>
-</table>
+</table></div>
 <p class="small">数据源：生意社农副频道大商所全合约表（agr.100ppi.com，更新日期 2026-12-04）与新浪期货接口逐字段核对一致；对昨收口径按 12-03 收盘（P2701 8525 / P2705 8989 / P2709 9055）计算。涨跌2 为结算价口径（今结-昨结）。</p>
 <h3>P2705 近 5 日走势（收盘价口径）</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>日期</th><th>11-28(六)</th><th>11-30</th><th>12-01</th><th>12-02</th><th>12-03</th><th>12-04</th></tr>
 <tr><td>收盘</td><td>—</td><td class="num">8900</td><td class="num">8818</td><td class="num up">9089</td><td class="num">8989</td><td class="num down">8874</td></tr>
 <tr><td>月差 5-1</td><td>—</td><td class="num">435</td><td class="num">422</td><td class="num up">482</td><td class="num">464</td><td class="num down">449</td></tr>
 <tr><td>S 价差 5-9</td><td>—</td><td class="num">-19</td><td class="num down">-29</td><td class="num down">-5</td><td class="num down">-66</td><td class="num down">-86</td></tr>
-</table>
+</table></div>
 <p class="small">月差/S 价差均为收盘价口径，与 11-30 / 12-01 / 12-02 三期报告台账逐日衔接一致（12-01 月差 422、S −29；12-02 月差 482、S −5）。</p>
 <div class="kv">
 <div><b>+47,278</b>P2705 三日累计持仓变化（12-02 +10,979 / 12-03 +21,293 / 12-04 +15,006）</div>
@@ -197,20 +197,20 @@ li{margin:4px 0;}
 
 <div class="card">
 <h2>五、机构观点对撞（≥2 家，B 级信源）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>机构</th><th>日期</th><th>核心观点</th><th>倾向</th></tr>
 <tr><td>西南期货</td><td>12-04</td><td>前期回调已充分兑现累库利空；产地季节性+前期干旱减产，马棕库存压力减轻；原油下行空间有限；后期连盘棕榈油有望企稳反弹</td><td><span class="badge b-warn">偏多</span></td></tr>
 <tr><td>银河期货</td><td>12-04</td><td>中期震荡偏强、台阶式上行，单边连续拉升条件不具备；验证指标：12月MPOB报告、国内连续两周去库、印尼B50落地；若马12月产量降幅收窄至10%以内且出口双位数回落，库存筑顶逻辑将被破坏</td><td><span class="badge b-warn">中性偏多</span></td></tr>
 <tr><td>邓丹（同花顺引）</td><td>12-04</td><td>MPOA 11月产量 −10.53%、ITS/AmSpec 出口 −9.18%/−12.87%，11月马棕库存大概率维持高位；棕榈油短期宽幅震荡，01压力位参考9000</td><td><span class="badge b-warn">中性</span></td></tr>
 <tr><td>南华期货</td><td>12-01</td><td>产地高库存压制近月、季节性减产托底远月；P主力区间 8250–8700；1–5 反套；国内库存同比 +89% 去库缓慢</td><td><span class="badge b-warn">近空远多</span></td></tr>
 <tr><td>华闻期货</td><td>12-02</td><td>产地进入减产周期，下方支撑增强，关注去库拐点确认</td><td><span class="badge b-warn">偏多（远月）</span></td></tr>
-</table>
+</table></div>
 <p><b>对撞结论</b>：共同方向 = "近月弱现实（高库存+出口降）压制、远月弱预期托底，区间震荡"；分歧 = 反弹是否启动（西南/银河偏多 vs 邓丹/南华谨慎）。<b>今日盘面（原油大跌+增仓下跌）选择的是"现实"一侧——预期优先级让位于现实，裁决规则"现实优先、内盘优先、结构优先"全部指向偏弱。</b></p>
 </div>
 
 <div class="card">
 <h2>六、五维评分（周五评分表，−5 ~ +5）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>维度</th><th>权重</th><th>本期分</th><th>依据</th></tr>
 <tr><td>季节性</td><td>25%</td><td class="num up">+1.0</td><td>减产季兑现（MPOA −10.53%、SPPOMA 12月最新预估 −16.47% 口径待核）；但库存去化拐点未确认，"减产不等于去库"</td></tr>
 <tr><td>产地供给</td><td>20%</td><td class="num down">−2.0</td><td>马印库存均高位（GAPKI 362万吨、国内123万吨同比+89%）；进口利润 −138 元/吨；11/12月到港 36/38 万吨偏高</td></tr>
@@ -218,7 +218,7 @@ li{margin:4px 0;}
 <tr><td>政策面</td><td>25%</td><td class="num up">+1.5</td><td>B50 锁流+2027 配额 2055 万千升；出口税+0.5% 服务费抬升出口成本；但 B60/补贴缺口不确定</td></tr>
 <tr><td>宏观/能源</td><td>15%</td><td class="num down">−1.5</td><td>原油大跌 2%+，生柴经济性削弱；美联储 12 月加息概率 91.9%</td></tr>
 <tr><td><b>综合分</b></td><td><b>100%</b></td><td class="num down"><b>−0.23</b></td><td>中性区间（−1 ~ +1），方向偏弱但不构成交易信号；闸门优先于综合分</td></tr>
-</table>
+</table></div>
 <p class="small">分项读法：总分与上周结构相近，但"变好与变坏换了位置"——产量端减产兑现加深（+），原油端由地缘支撑转为大跌（−）。必须同时读分项变化，不能只看总分。</p>
 </div>
 
@@ -234,14 +234,14 @@ li{margin:4px 0;}
 
 <div class="card">
 <h2>八、五道闸门逐项判定（全部通过才动手；任一未过就不开仓）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>闸门</th><th>指标</th><th>通过标准</th><th>今日读数</th><th>判定</th></tr>
 <tr><td>1 价格</td><td>P2705 收盘</td><td>处于当期做多观察区 8950–9050（旧首档 8800–8900 已于 12-02 作废）</td><td class="num">8874：观察区下方 76 点；且为放量增仓阴线回落，非回踩企稳</td><td><span class="badge b-fail">未过</span></td></tr>
 <tr><td>2 结构</td><td>月差 5-1</td><td>&gt; 489 且维持</td><td class="num">449（连续第4日 &lt; 489，较昨收窄15点）</td><td><span class="badge b-fail">未过 · F3</span></td></tr>
 <tr><td>3 资金</td><td>三日累计持仓</td><td>净变化转正</td><td class="num">P2705 三日累计 +47,278 转正（注：含 1→5 移仓，P2701 三日 −70,019；合计口径 +5,556）</td><td><span class="badge b-pass">通过</span></td></tr>
 <tr><td>4 价差</td><td>S 价差 5-9</td><td>在建仓区 +160~+210 且方向稳定</td><td class="num">−86，连续第 5 日 ≤ +30 且加速坍缩</td><td><span class="badge b-fail">未过 · F4</span></td></tr>
 <tr><td>5 证伪</td><td>负面清单</td><td>新增 = 0</td><td>F4 持续生效 + F12 新增确认（12-02 反包被两连阴证伪）</td><td><span class="badge b-fail">未过</span></td></tr>
-</table>
+</table></div>
 <p><b>闸门计数：1 通过 / 4 未过。</b>计数必须拆内涵：通过的一道（资金，且内涵为移仓承接）是"位置与承接"，未过的四道（价格、结构、价差、证伪）覆盖"逻辑成色"——后者权重更高。较 12-02 期（价格未过但反包成立）进一步退步。<b>闸门优先于综合分（−0.23），结论：不动手。</b></p>
 <h3>三条件（形态关）与双条件（结构关）</h3>
 <ul>
@@ -255,7 +255,7 @@ li{margin:4px 0;}
 
 <div class="card">
 <h2>九、证伪清单状态（先想亏，再想赚）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>编号</th><th>条件</th><th>状态</th><th>说明与处置</th></tr>
 <tr><td>F3</td><td>月差跌破 489</td><td><span class="badge b-fail">触发中</span></td><td>449 &lt; 489，近 5 个交易日全部低于生命线；多头减半原则生效，结构闸门未过</td></tr>
 <tr><td>F4</td><td>S ≤ +30 连续 3 日</td><td><span class="badge b-fail">触发（持续）</span></td><td>−86，连续第 5 日 ≤+30 且连续两日加速坍缩；价差逻辑处于退出状态，除非价差修复至 +100 以上并重估参数</td></tr>
@@ -266,20 +266,20 @@ li{margin:4px 0;}
 <tr><td>F1</td><td>MPOB 利空出尽</td><td><span class="badge b-warn">观察</span></td><td>马 11 月库存或维持高位（邓丹）vs 库存筑顶（银河）对撞；12-10 报告为裁决点，未取得不预判</td></tr>
 <tr><td>F6</td><td>贴水安全垫消失+买船放量</td><td><span class="badge b-pass">未触发</span></td><td>进口利润 −138 元/吨为负，买船放缓，估值压制而非安全垫逻辑</td></tr>
 <tr><td>F2 / F9 / F10 / F11</td><td>口径/降税/止损/承接</td><td><span class="badge b-pass">未触发</span></td><td>常规监控中</td></tr>
-</table>
+</table></div>
 <p class="small">三状态严格区分：F4 为"证伪"（逻辑退出）、价格跌入买点但形态未稳为"观察"、S 若反弹至 +100 以上需"撤销原判定并重新评估"。三者不可混用。</p>
 </div>
 
 <div class="card">
 <h2>十、研判输出（四层次完整填表）</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>项目</th><th>内容</th></tr>
 <tr><td>今日事实</td><td>P2705 收 8874 / 结 8888，对昨收 −115（−1.28%）；月差 449；S −86；成交 400,550 手（放量）、P2705 增仓 +15,006；BMD 4280.48（−0.45%）；WTI 82.54 / Brent 90.84（约 −2.3%）</td></tr>
 <tr><td>涨跌归因</td><td>直接触发 = 隔夜原油大跌 + 生柴经济性削弱；叠加国内高库存现实、12-02 反弹后获利回吐、移仓 1→5 的近月压力；马棕同向走弱（L4 共识）</td></tr>
 <tr><td>结构判定</td><td>恶化：月差 464→449 再度远离 489；S −66→−86 继续坍缩；驼峰后移 2709/2710——市场削减 H1 减产溢价</td></tr>
 <tr><td>定性结论</td><td>12-02 的反弹是事件性脉冲，已被两连阴证伪（F12）；当前是<b>"震荡下行中的弱平衡"</b>，不是反转、也不是有效企稳——形态转弱、结构更弱（约七成把握）</td></tr>
 <tr><td>未决问题</td><td>① MPOB 11月报告（12-10）：库存筑顶还是续累？拿到后改判产地供给维度；② SPPOMA 12月最新口径（−16.47%）对比窗口待核实；③ 12-10 前印尼 B60/B50 配额细则；拿到前维持"不动手"</td></tr>
-</table>
+</table></div>
 </div>
 
 <div class="card">

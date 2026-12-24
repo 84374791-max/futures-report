@@ -54,7 +54,7 @@ tr:nth-child(even) td{background:#fafcfd}
 .foot{text-align:center;color:var(--sub);font-size:12.5px;padding:8px 0 20px}
 .mini{font-size:12.5px;color:var(--sub)}
 b.k{color:var(--blue)}
-</style>
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}@media (max-width:600px){body{padding:14px 12px;line-height:1.68}h1{font-size:21px}h2{font-size:17px;margin-top:22px}table{font-size:12px}th,td{padding:6px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -121,13 +121,13 @@ b.k{color:var(--blue)}
   <!-- 事实层 -->
   <div class="card">
     <h2>二、事实层：官方收盘与全合约</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">合约 / 项目</th><th>收盘</th><th>涨跌</th><th>涨跌幅</th><th>结算</th><th>成交(手)</th><th>持仓(手)</th><th>持仓变化</th></tr>
       <tr><td class="l"><b>P2705</b>（判定标的）</td><td class="up">8,900</td><td class="up">+279</td><td class="up">+3.24%</td><td>8,767</td><td>728,472</td><td>617,428</td><td class="up">+2,659</td></tr>
       <tr><td class="l">P2701（近月）</td><td class="up">8,377</td><td class="up">+231</td><td class="up">+2.84%</td><td>未取得</td><td>未取得</td><td>未取得</td><td>未取得</td></tr>
       <tr><td class="l">P2709（远月）</td><td class="up">约 9,017</td><td class="up">约 +276</td><td class="up">约 +3.11%</td><td>未取得</td><td>未取得</td><td>未取得</td><td>未取得</td></tr>
       <tr><td class="l">P2702 / P2703 / P2704</td><td colspan="7" class="l">8,492 / 8,627 / 8,770（曲合网，涨幅 2.93% / 3.16% / 3.33%），远月普涨、曲线整体上移</td></tr>
-    </table>
+    </table></div>
     <p class="mini">P2705 当日：开 8,611 / 高 8,921 / 低 8,589；成交 728,472 手（较上日 +216,376，放量约 +42%）；持仓 617,428 手（+2,659）。涨跌 +279 为<b>对昨结 8,621</b>口径；对昨收 8,606 则为 +294（+3.42%）——两种口径并列，判定统一用收盘价与对昨结涨跌幅。</p>
     <div class="note"><b>交叉验证（L1＋L2 双通过）：</b>P2705 收 8,900、涨 3.24% 由证券时报、曲合网、Mysteel、冠通期货、经济观察网、每日收评六源一致确认；L2 反推：昨结 8,621 + 279 = 8,900 自洽。月差反推：8,900 − 8,377（P2701 收盘）= 523，与曲线形态一致。</div>
     <div class="warnbox">口径分歧标注：P2701 涨幅曲合网 +2.84%、Mysteel +2.82%（收盘 vs 结算微差）；广州现货冠通标"环比 −1.74%"、每日收评标"+140 元"，与昨日 8,040→今日 8,180 的 +140 吻合，采信 +140；豆棕价差 −489 与冠通"较上日 334 大幅走扩"存在口径异常，仅记录不用于判定。</div>
@@ -146,13 +146,13 @@ b.k{color:var(--blue)}
         <p class="mini">昨 −135 → 今 −117，小幅收窄 18 点，但仍在<b class="k">证伪区（≤ +30 连续 3 日即 F4 证伪）</b>。S 坍缩说明市场仍在削减 H1 减产溢价，相对价值逻辑（买冲击端/卖恢复端）不成立。建仓区 +160~+210、撤销线 +100 均远未触及，价差闸门未过。</p>
       </div>
     </div>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">现货 / 成本项</th><th>数值</th><th>变化</th><th class="l">读法</th></tr>
       <tr><td class="l">广州 24 度现货</td><td>8,180</td><td class="up">+140</td><td class="l">现货跟涨但力度弱于期货</td></tr>
       <tr><td class="l">基差（现货−P2705）</td><td class="down">−720</td><td class="down">较昨 −566 走扩</td><td class="l">期货领涨、基差走弱 → 反弹质量存疑</td></tr>
       <tr><td class="l">进口成本</td><td>8,446.86</td><td class="up">+1.92%</td><td class="l">现货 8,180 低于进口成本，倒挂约 267</td></tr>
       <tr><td class="l">豆棕 / 菜棕价差</td><td>−489 / 658</td><td class="flat">口径异常 / 收窄</td><td class="l">替代关系数据分歧，不作判定</td></tr>
-    </table>
+    </table></div>
     <p class="mini">方法论铁律"库存方向优先于价差方向"：基差走弱 + 现货低于进口成本 + 高库存，共同说明本轮是<b class="k">预期驱动的估值修复，而非现货紧缺</b>。现货跟涨力度与基差能否走强，是检验反弹质量的核心。</p>
   </div>
 
@@ -160,13 +160,13 @@ b.k{color:var(--blue)}
   <div class="card">
     <h2>四、消息面与基本面（多空并列）</h2>
     <h3>MPOB 11 月报告（12-10 午间落地）——本期核心</h3>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">指标</th><th>11 月值</th><th>环比</th><th>与预期</th></tr>
       <tr><td class="l">产量</td><td>187.96 万吨</td><td class="down">−12.73%</td><td class="l">略低于预期 190 万吨，结束连续增产</td></tr>
       <tr><td class="l">出口</td><td>143.11 万吨</td><td class="down">−16.41%</td><td class="l">低于预期，降幅超船运机构预估</td></tr>
       <tr><td class="l">进口</td><td>1.69 万吨</td><td class="down">−35.60%</td><td class="l">降至近年低位</td></tr>
       <tr><td class="l">月末库存</td><td>370.12 万吨</td><td class="up">+2.17%</td><td class="l">连续第 8 月创历史新高，但低于预估 376 万吨；单月增量为年内最小</td></tr>
-    </table>
+    </table></div>
     <div class="goodbox"><b>偏多解读：</b>产量结束 5 个月连增、降幅超预期；库存虽创新高但不及预估且增量收窄至年内最小 → 市场交易"库存见顶 + 季节性减产开启"，利空出尽式反弹。</div>
     <div class="warnbox"><b>偏空现实：</b>370 万吨产地库存、126 万吨国内库存均未消失；出口环比 −16.41% 走弱；现货跟涨乏力、基差走弱。广发期货明确提示"本轮上涨属预期驱动、非现货紧缺，预期被证伪后溢价存在回吐风险"。</div>
     <div class="grid2">
@@ -188,7 +188,7 @@ b.k{color:var(--blue)}
   <!-- 五维评分 -->
   <div class="card">
     <h2>五、五维评分（方向与环境，不产生指令）</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">维度</th><th>权重</th><th>评分</th><th>加权</th><th class="l">依据</th></tr>
       <tr><td class="l">季节性</td><td>25%</td><td class="up">+2.0</td><td class="up">+0.50</td><td class="l">进入 11–2 月减产季，SPPOMA 验证；春节备货窗口临近，但库存拐点未至打折</td></tr>
       <tr><td class="l">产地供给</td><td>20%</td><td class="down">−0.5</td><td class="down">−0.10</td><td class="l">MPOB 减产兑现（利多）vs 370 万吨纪录库存、国内 126 万吨（利空），抵消略偏空</td></tr>
@@ -196,21 +196,21 @@ b.k{color:var(--blue)}
       <tr><td class="l">政策面</td><td>25%</td><td class="up">+2.0</td><td class="up">+0.50</td><td class="l">印尼 B50、2027 出口收缩、厄尔尼诺远期减产叙事托底远月；原油走弱削弱生柴打折</td></tr>
       <tr><td class="l">宏观 / 能源</td><td>15%</td><td class="down">−1.5</td><td class="down">−0.225</td><td class="l">原油走弱、美元偏强、加息落地偏鹰，能源属性支撑减弱</td></tr>
       <tr><td class="l"><b>综合分</b></td><td>100%</td><td colspan="2" class="up"><b>+0.53（中性，偏多边缘）</b></td><td class="l">较昨日 −1.05 大幅改善 +1.58；仍在 −1~+1 中性区，未达偏多 +1</td></tr>
-    </table>
+    </table></div>
     <p class="mini">按方法论：综合分只描述方向与环境，<b class="k">闸门优先于综合分</b>。参考历史：11-26（+0.08）、11-27（+0.18）方向偏暖但闸门未开，结论都是不动手——今日 +0.53 同理，评分转暖不等于可以买。</p>
   </div>
 
   <!-- 五道闸门 -->
   <div class="card">
     <h2>六、五道执行闸门 + 三条件 + 双条件</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">闸门</th><th>指标</th><th>判定</th><th class="l">说明</th></tr>
       <tr><td class="l">1 价格</td><td>远月主力收盘</td><td><span class="tag t-warn">警告</span></td><td class="l">收 8,900 落在首档实操买区(8800–8900)上沿，但属放量抢跑长阳、非回踩，追高盈亏比不足 0.4</td></tr>
       <tr><td class="l">2 结构</td><td>月差</td><td><span class="tag t-pass">通过</span></td><td class="l">523 &gt; 489 逻辑线，单日走阔 54 点；仅一日站上，需次日确认维持</td></tr>
       <tr><td class="l">3 资金</td><td>持仓三日累计</td><td><span class="tag t-pass">通过</span></td><td class="l">12-08→12-10 持仓累计 +35,090 手转正；今日净空收敛 15,180 手、多头增持约为空头减持两倍</td></tr>
       <tr><td class="l">4 价差</td><td>S 价差</td><td><span class="tag t-fail">未过</span></td><td class="l">−117 仍在证伪区，建仓区(+160~+210)与撤销线(+100)均远未触及，相对价值不成立</td></tr>
       <tr><td class="l">5 证伪</td><td>负面清单</td><td><span class="tag t-pass">通过</span></td><td class="l">新增 = 0；F3 解除、F8/F11 警告降级；F4 存量证伪持续（已在闸门 4 体现）</td></tr>
-    </table>
+    </table></div>
     <div class="grid2">
       <div>
         <h3>三条件（形态关）：齐 2 / 3</h3>
@@ -232,21 +232,21 @@ b.k{color:var(--blue)}
   <!-- 研判 -->
   <div class="card">
     <h2>七、研判：四层次与定性</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">层次</th><th class="l">内容</th></tr>
       <tr><td class="l">事实层</td><td class="l">P2705 收 8,900（+3.24%），月差 523、S −117，成交放量 42%、持仓 +2,659</td></tr>
       <tr><td class="l">归因层</td><td class="l">MPOB 产量减/库存不及预估 → 利空出尽；SPPOMA 减产验证 + 印尼出口收缩预期 + 空头减仓买盘入场</td></tr>
       <tr><td class="l">结构层</td><td class="l">月差走阔、站上 489（改善）；但 S 深度证伪、基差走弱、现货跟涨乏力（结构仍偏弱）</td></tr>
       <tr><td class="l">定性层</td><td class="l"><b>利空兑现后的修复反弹，形态转强但非反转</b>——六成把握；趋势性上涨仍需更多利多兑现</td></tr>
       <tr><td class="l">未决问题</td><td class="l">次日月差能否守住 489（确认突破）；现货成交与基差能否企稳；S 价差是否修复</td></tr>
-    </table>
+    </table></div>
     <p class="mini">多空裁决按方法论 11.2：预期（减产、政策、库存见顶）偏多，现实（370 万吨库存、出口走弱、基差走弱）偏空——<b class="k">现实优先，预期只作远月故事支撑</b>；外盘情绪偏空，内盘大涨，<b class="k">内盘优先</b>；价格转红但 S 价差与基差未改善，<b class="k">结构优先</b>。研判可以乐观，动作必须服从闸门。</p>
   </div>
 
   <!-- 机构对撞 -->
   <div class="card">
     <h2>八、机构观点对撞（六家）</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">机构</th><th class="l">核心观点</th><th>倾向</th></tr>
       <tr><td class="l">广发期货 王泽辉</td><td class="l">预期驱动、非现货紧缺；高库存压力未消除，预期证伪后溢价有回吐风险</td><td><span class="tag t-warn">谨慎</span></td></tr>
       <tr><td class="l">创元期货 张琳静</td><td class="l">减产兑现、库存见顶交易、估值偏低；底部基本确认，趋势性上涨仍需更多利多</td><td><span class="tag t-pass">偏多</span></td></tr>
@@ -254,14 +254,14 @@ b.k{color:var(--blue)}
       <tr><td class="l">首创期货</td><td class="l">报告中性略偏空，盘面利空出尽式反弹，12 月开始去库预期升温</td><td><span class="tag t-warn">中性偏多</span></td></tr>
       <tr><td class="l">中国国际期货 孙建明</td><td class="l">底部探明、重心有望抬升，但高库存下震荡抬升、不宜盲目追高</td><td><span class="tag t-warn">谨慎偏多</span></td></tr>
       <tr><td class="l">曲合网机构提示</td><td class="l">站稳 8,900 上方并放量则多头结构延续；回吐至 8,767（今日结算）下方且净空重新扩大，则双端共振不成立</td><td><span class="tag t-warn">条件确认</span></td></tr>
-    </table>
+    </table></div>
     <p class="mini">对撞结论：六家一致认可"减产兑现 + 利空出尽修复"，但<b class="k">无一家给出现在追多的理由</b>，主流是"底部确认、重心抬升、但高库存压制、不宜追高"——与本报告"形态转强、闸门未全过、不动手"一致。</p>
   </div>
 
   <!-- 证伪清单 -->
   <div class="card">
     <h2>九、证伪清单 F1–F12 状态</h2>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">编号</th><th class="l">条件</th><th>状态</th><th class="l">本期变化</th></tr>
       <tr><td class="l">F1</td><td class="l">MPOB 利空出尽</td><td><span class="tag t-pass">触发→利多</span></td><td class="l">报告落地、利空出尽式反弹，转利多背景</td></tr>
       <tr><td class="l">F2</td><td class="l">减产口径分歧</td><td><span class="tag t-warn">观察</span></td><td class="l">SPPOMA −14.58% 与 MPOB −12.73% 方向一致，分歧小</td></tr>
@@ -275,7 +275,7 @@ b.k{color:var(--blue)}
       <tr><td class="l">F10</td><td class="l">击穿止损体系</td><td><span class="tag t-pass">未触发</span></td><td class="l">大涨，无持仓</td></tr>
       <tr><td class="l">F11</td><td class="l">资金承接不连续</td><td><span class="tag t-pass">警告解除</span></td><td class="l">净空收敛、多头增持，承接改善</td></tr>
       <tr><td class="l">F12</td><td class="l">企稳形态次日证伪</td><td><span class="tag t-warn">待确认</span></td><td class="l">今日反包成立，次日走势是验证关键</td></tr>
-    </table>
+    </table></div>
     <p class="mini">三状态分清：F3 是"解除"（逻辑修复）、F4 是"证伪"（相对价值逻辑退出）、F12 是"观察"（风险未触发）。证伪闸门新增 = 0，但存量 F4 仍在证伪区，已计入闸门 4 的"未过"。</p>
   </div>
 
@@ -292,14 +292,14 @@ b.k{color:var(--blue)}
         <p class="mini">追高 8,900 进场 / 止损 8,589 / T1 9,000 → 收益 100、风险 311，盈亏比 <b class="k">0.32</b>，远低于门槛 2。回踩 8,700 进场 / 止损 8,589 / T1 9,000 → 盈亏比 2.7，才划算。</p>
       </div>
     </div>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th class="l">项目</th><th>数值</th><th class="l">性质</th></tr>
       <tr><td class="l">未来入场区</td><td>回踩 8,700–8,767 企稳</td><td class="l">条件框架，须次日守住月差 ≥489 且不追高</td></tr>
       <tr><td class="l">未来止损</td><td>8,589（今日低点下方）</td><td class="l">结构位；回踩进场风险 111–178 点</td></tr>
       <tr><td class="l">未来止盈</td><td>T1 9,000 / T2 9,150</td><td class="l">T1 前高压力、T2 逻辑兑现位</td></tr>
       <tr><td class="l">否决线</td><td>8,767（今日结算）/ 8,589（形态作废）</td><td class="l">回吐至结算下方且净空重新扩大 → 双端共振不成立</td></tr>
       <tr><td class="l">首笔仓位</td><td>10%</td><td class="l">仅在各闸门转好、盈亏比达标后讨论</td></tr>
-    </table>
+    </table></div>
     <p class="mini">声明：以上为示例性条件框架，随每期官方收盘演进；实际操作以当期报告篇首操作卡为准。本报告不含任何当前挂单建议。</p>
   </div>
 
