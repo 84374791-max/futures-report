@@ -580,7 +580,7 @@
     }
     .print-only { display: none; }
   </style>
-<!-- freshness-guard v3 · 打开即校验数据节点，杜绝静默展示旧数据/盘中快照 -->
+<!-- freshness-guard v4 · 唯一权威节点＝最近一个已过 15:00 日盘收盘的交易日的收盘确认版 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -628,7 +628,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-24 20:57 · 自动同步</span>
+      <span class="side-tag">2026-12-25 09:55 · 自动同步</span>
     </div>
   </aside>
 
@@ -639,11 +639,11 @@
 
   <main class="content">
     <div class="wrap">
-      <div class="print-only">期货品种研究报告 · 2026-12-24 · HTML / PDF 同源生成版本</div>
+      <div class="print-only">期货品种研究报告 · 2026-12-25 · HTML / PDF 同源生成版本</div>
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-24 15:00（日盘收盘）　|　抓取：20:55:52　|　网站刷新：2026-12-24 20:57</div>
+        <div class="date-line">数据截至：2026-12-24 15:00（日盘收盘）　|　抓取：20:55:52　|　网站刷新：2026-12-25 09:55</div>
       </div>
 
       <header class="hero" id="overview">
@@ -859,8 +859,8 @@
         <div class="pf-summary">
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+406,060 元</b></div>
-          <div class="loss"><span>合计浮动盈亏</span><b>-680 元</b></div>
-          <div><span>价格时点</span><b>2026-12-24 20:57 盘中实时</b></div>
+          <div class="profit"><span>合计浮动盈亏</span><b>+1,600 元</b></div>
+          <div><span>价格时点</span><b>2026-12-25 09:55 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
@@ -869,9 +869,9 @@
           </div>
           <div class="pf-nums">
             <div><span>成本价</span><strong>1384</strong></div>
-            <div><span>最新价</span><strong>1391.0</strong></div>
+            <div><span>最新价</span><strong>1377.5</strong></div>
             <div><span>手数</span><strong>2 手</strong></div>
-            <div class="loss"><span>浮动盈亏</span><strong>-840 元</strong></div>
+            <div class="profit"><span>浮动盈亏</span><strong>+780 元</strong></div>
           </div>
           <div class="pf-plain"><span class="plain-badge">大白话</span><p>空单 2 手继续拿，成本 1384。跌到 1300 先平一半落袋，1250 再平一部分，1200 全平；收盘站上 1420 就认赔离场；2027 年 1 月底前必须退场。别在这个价位追空。</p></div>
           <div class="pf-risk">风险线：收盘站上 1420 止损；1300/1250/1200 分批止盈；2027-01-31 前退场</div>
@@ -883,9 +883,9 @@
           </div>
           <div class="pf-nums">
             <div><span>成本价</span><strong>4398</strong></div>
-            <div><span>最新价</span><strong>4116.0</strong></div>
+            <div><span>最新价</span><strong>4141.0</strong></div>
             <div><span>手数</span><strong>1 手</strong></div>
-            <div class="profit"><span>浮动盈亏</span><strong>+2,820 元</strong></div>
+            <div class="profit"><span>浮动盈亏</span><strong>+2,570 元</strong></div>
           </div>
           <div class="pf-plain"><span class="plain-badge">大白话</span><p>近月退出区空单，只剩 1 手，成本 4398，只减不加。现在有浮盈，逢低逐步平仓落袋；反弹回成本附近就减仓保住利润。2 月 15 日最后交易日前必须清掉，别留进交割月。</p></div>
           <div class="pf-risk">风险线：退出区只减不加；反弹回成本附近减仓；交割月前清仓</div>
@@ -897,9 +897,9 @@
           </div>
           <div class="pf-nums">
             <div><span>成本价</span><strong>2800</strong></div>
-            <div><span>最新价</span><strong>2762.0</strong></div>
+            <div><span>最新价</span><strong>2775.0</strong></div>
             <div><span>手数</span><strong>7 手</strong></div>
-            <div class="loss"><span>浮动盈亏</span><strong>-2,660 元</strong></div>
+            <div class="loss"><span>浮动盈亏</span><strong>-1,750 元</strong></div>
           </div>
           <div class="pf-plain"><span class="plain-badge">大白话</span><p>多单 7 手、成本 2800。最新 12-14 报告要求先持有防守：不加仓、不抄底、也不追空；买入档全撤。收盘跌破 2700 全平；反弹到 2850–2870 再用限价减 2 手。这个合约不活跃，平仓一定用限价单。</p></div>
           <div class="pf-risk">风险线：先不加不减；收盘跌破 2700 全平；2850–2870 再减 2 手；买入档全撤；不追空；不活跃合约用限价单</div>
@@ -1156,40 +1156,32 @@
     var m = text.match(/数据截至[\uff1a:]\s*(\d{4})-(\d{2})-(\d{2})/);
     return m ? (+m[1] * 10000 + +m[2] * 100 + +m[3]) : 0;
   }
-  // 发布节点窗口（北京时间）：早间 08:20~09:15、日盘收盘确认 15:05~15:20
-  // 转 UTC：08:20=00:20, 09:15=01:15, 15:05=07:05, 15:20=07:20
-  // 夜盘不产生新的日盘收盘数据，当天 15:00 收盘版即为晚间/夜盘时段的权威基准；
-  // 因此 15:20 之后若页面仍无「日盘收盘」标记或日期不是当天，即判过期。
+  // 唯一权威节点：日盘 15:00 收盘确认版（15:05~15:20 发布窗口）。
+  // 夜盘与次日早间不产生新的日盘收盘数据，上一交易日 15:00 收盘版即为当前权威基准；
+  // 因此不再要求「早间 08:20 必须刷新」，只在页面落后于最近收盘交易日时判过期。
+  // 转 UTC：15:20=07:20, 15:05=07:05
   function expectedNode(t)
   {
     var bj = new Date(t + OFFSET);
     var Y = bj.getUTCFullYear(), M = bj.getUTCMonth(), D = bj.getUTCDate();
-    var bestCut = 0, bestStart = 0, lastCloseDate = 0, bestCloseCut = 0;
     for (var k = 0; k <= 10; k++)
     {
       var d = new Date(Date.UTC(Y, M, D - k));
       var y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate(), wd = d.getUTCDay();
       if (wd === 0 || wd === 6) continue;
-      var pairs = [
-        [Date.UTC(y, m, dd, 1, 15), Date.UTC(y, m, dd, 0, 20), 0],
-        [Date.UTC(y, m, dd, 7, 20), Date.UTC(y, m, dd, 7, 5), y * 10000 + (m + 1) * 100 + dd]
-      ];
-      for (var i = 0; i < pairs.length; i++)
+      var cut = Date.UTC(y, m, dd, 7, 20);   // 北京 15:20
+      if (cut <= t)
       {
-        var cut = pairs[i][0], start = pairs[i][1], closeDate = pairs[i][2];
-        if (cut <= t && cut > bestCut)
-        {
-          bestCut = cut;
-          bestStart = start;
-        }
-        if (closeDate && cut <= t && !lastCloseDate)
-        {
-          lastCloseDate = closeDate;
-          bestCloseCut = cut;
-        }
+        // k 从 0 递增，第一个 cut<=t 的工作日即最近一个已完成日盘收盘的交易日
+        return {
+          cut: cut,
+          start: Date.UTC(y, m, dd, 7, 5),
+          dataDate: y * 10000 + (m + 1) * 100 + dd,
+          closeCut: cut
+        };
       }
     }
-    return { cut: bestCut, start: bestStart, dataDate: lastCloseDate, closeCut: bestCloseCut };
+    return { cut: 0, start: 0, dataDate: 0, closeCut: 0 };
   }
   function fmt(ms)
   {
@@ -1197,6 +1189,11 @@
     function p(n) { return (n < 10 ? '0' : '') + n; }
     return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate())
       + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+  }
+  function fmtDate(n)
+  {
+    var s = String(n);
+    return s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8);
   }
   function reloadFresh()
   {
@@ -1212,10 +1209,10 @@
       + 'background:#b42318;color:#fff;padding:10px 14px;font-size:14px;line-height:1.6;'
       + 'box-shadow:0 2px 12px rgba(0,0,0,.25);text-align:center;font-family:inherit';
     var msg = '数据未更新到最新节点：当前页面发布于 ' + (localStamp ? fmt(localStamp) : '未知')
-      + (asof ? '，数据截至 ' + asof : '') + '。按更新节点，'
-      + (exp && exp.start ? fmt(exp.start) : '最近一次') + ' 的刷新应已完成'
-      + (exp && exp.closeCut ? '（15:00 日盘收盘确认版为当日权威基准）' : '') + '。'
-      + '已自动尝试绕过缓存重载，仍是旧版，说明自动刷新任务未执行或执行失败。'
+      + (asof ? '，数据截至 ' + asof : '') + '。按日盘收盘权威基准，'
+      + (exp && exp.dataDate ? fmtDate(exp.dataDate) + ' 15:00' : '最近交易日 15:00')
+      + ' 的收盘确认版应已发布（夜盘/早间以上一交易日 15:00 收盘为权威基准）。'
+      + '已自动尝试绕过缓存重载，仍是旧版，说明收盘确认版自动发布任务未执行或失败。'
       + '（若今日为休市日可忽略）';
     bar.appendChild(document.createTextNode(msg));
     var btn = document.createElement('button');
@@ -1237,10 +1234,11 @@
     var localStamp = parseStamp(txt, '网站刷新');
     var exp = expectedNode(nowMs);
     var asofNum = parseDate(txt);
-    var nodeMissed = !!(localStamp && exp.start && localStamp < exp.start);
+    // 数据日期落后于最近收盘交易日 → 收盘确认版漏发
     var dataOld = !!(asofNum && exp.dataDate && asofNum < exp.dataDate);
+    // 数据日期已到最近收盘交易日但页面仍非「日盘收盘」确认版（如盘中快照）→ 过期
     var closeMissed = !!(exp.closeCut && asofNum && asofNum <= exp.dataDate && !/日盘收盘/.test(txt));
-    if (!nodeMissed && !dataOld && !closeMissed) return;
+    if (!dataOld && !closeMissed) return;
     try
     {
       if (!sessionStorage.getItem(KEY))
