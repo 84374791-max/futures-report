@@ -36,7 +36,7 @@ PIPELINE_FILES = [
     "manifest.json", "reports/manifest.json", "build_site.py", "template.html",
     "freshness_guard_snippet.html", "verify_freshness.py", "reconcile_manifest.py",
     "github_publish.py", "v6_rules.py", "wait_for_close_data.py", "auto_archive.py",
-    "portfolio.json", "market_calendar.json",
+    "portfolio.json", "market_calendar.json", "verification/sync_netdrive.py",
 ]
 GITIGNORE = """# 严禁提交任何凭据
 github_pat.txt
