@@ -8,14 +8,14 @@
   * upsert 主键 (name, natural_date, session)，夜盘与日盘永不互相覆盖。
   * 发布节奏（北京时间）：日盘主力 15:00 收盘后 19:15 发布、20:00 兜底；
     夜盘主力次日 06:30 发布（周二至周六）、08:00 兜底（周一至周六）。
-  * 前端/后端判定窗口（保守，绝不在任务未跑时误报红条）：
-    - 日盘切换 20:15：交易日当天 20:15 之后才要求当日 15:00 日盘收盘；
-      当天 20:15 之前合法最新节点为上一交易日夜盘收盘（无夜盘夜则为上一交易日日盘收盘）。
-    - 夜盘切换 次日 08:15：交易日当晚 20:15 至次日 08:15 之间合法最新节点为
-      该交易日 15:00 日盘收盘；次日 08:15 之后才要求四品种为该交易日 23:00 夜盘收盘
-      （该日在 no_night_dates 则豁免，保持 15:00 日盘收盘）。
-    - 08:15 之前（夜盘主力 06:30 与 08:00 兜底尚未到点）守门最低线仅要求上一交易日
-      15:00 日盘收盘，避免凌晨误报红条。
+  * 双阈值（后端任务目标 vs 前端浏览器红条宽限）：
+    - 后端 v6_rules.py（供 19:15/20:00、06:30/08:00 发布与守门任务判定目标节点）：
+      日盘切换 19:00、夜盘切换 次日 06:15；保证 19:15 主力与 20:00 守门目标均为
+      当日 15:00 日盘，06:30 主力与 08:00 守门目标均为昨晚 23:00 夜盘。
+    - 前端 freshness-guard（供浏览器弹红条宽限）：保留 20:15 与 08:15，
+      给 20:00 / 08:00 兜底守门留 15 分钟缓冲，避免守门正在补跑时提前弹红条。
+    - nightReady 统一：today - last >= 2 个自然日（跨周末/假期）时恒为 True；
+      仅当 today - last == 1 天（紧邻次日清早）才比较 minutes >= NIGHT_CUT。
   * 节假日：回溯最近交易日时跳过周六、周日及 market_calendar.json 的 holidays。
 """
 import json
@@ -34,8 +34,8 @@ SESSION_MAP = {
     "day": DAY_SESSION,
     "day_1500": DAY_SESSION,
 }
-DAY_CUTOFF_MINUTES = 20 * 60 + 15   # 20:15 起要求当日 15:00 日盘收盘
-NIGHT_CUTOFF_MINUTES = 8 * 60 + 15  # 次日 08:15 起要求昨晚 23:00 夜盘收盘
+DAY_CUTOFF_MINUTES = 19 * 60        # 后端任务目标：19:00 起目标为当日 15:00 日盘收盘（前端宽限 20:15）
+NIGHT_CUTOFF_MINUTES = 6 * 60 + 15  # 后端任务目标：次日 06:15 起目标为昨晚 23:00 夜盘收盘（前端宽限 08:15）
 CALENDAR_PATH = Path(__file__).resolve().parent / "market_calendar.json"
 
 
@@ -186,13 +186,14 @@ def next_trading_date(natural_date, holidays=None):
 
 
 def expected_state(now=None, no_night_dates=None, holidays=None):
-    """按保守窗口推导各品种应有的权威 close_ts 与守门最低线。
+    """按后端任务目标阈值（19:00 / 次日 06:15）推导各品种应有的权威 close_ts。
 
+    前端浏览器红条宽限阈值（20:15 / 08:15）另见 freshness_guard_snippet.html。
     返回：
-      * per_variety / authoritative：按 20:15、次日 08:15 切换后的严格权威节点；
+      * per_variety / authoritative：按 19:00、次日 06:15 切换后的严格权威节点；
         校验时允许页面数据 >= 该节点（已提前发布更新版不算过期）。
-      * min_per_variety / min_authoritative：前端红条守门最低线；
-        次日 08:15 前夜盘尚未到点，仅要求上一交易日 15:00 日盘收盘。
+      * min_per_variety / min_authoritative：次日 06:15 前夜盘尚未到点时的
+        最低线（上一交易日 15:00 日盘收盘）。
     """
     now = now or datetime.now(CN_TZ)
     if now.tzinfo is None:
@@ -202,7 +203,7 @@ def expected_state(now=None, no_night_dates=None, holidays=None):
     hol = set(holidays or [])
     today = now.date()
     minutes = now.hour * 60 + now.minute
-    # 最近交易日 D：D < today，或 (D == today 且已过 20:15 日盘切换窗口)
+    # 最近交易日 D：D < today，或 (D == today 且已过 19:00 后端日盘切换窗口)
     last = None
     for k in range(0, 20):
         cand = today - timedelta(days=k)
@@ -223,8 +224,15 @@ def expected_state(now=None, no_night_dates=None, holidays=None):
     day_ts = f"{last.isoformat()}T15:00:00+08:00"
     night_ts = f"{last.isoformat()}T23:00:00+08:00"
     night_allowed = last.isoformat() not in no_night
-    # 夜盘权威生效：已过 last 当晚且已到次日 08:15 切换窗口
-    night_ready = (last < today) and (minutes >= NIGHT_CUTOFF_MINUTES)
+    # 夜盘权威生效：跨周末/假期（today-last >= 2 天）恒为 True；
+    # 仅紧邻次日清早（today-last == 1 天）才比较 minutes >= 06:15。
+    gap_days = (today - last).days
+    if gap_days <= 0:
+        night_ready = False
+    elif gap_days >= 2:
+        night_ready = True
+    else:
+        night_ready = minutes >= NIGHT_CUTOFF_MINUTES
     night_active = night_ready and night_allowed
     if night_active:
         per = {v: night_ts for v in NIGHT_VARIETIES}
@@ -233,8 +241,8 @@ def expected_state(now=None, no_night_dates=None, holidays=None):
     else:
         per = {v: day_ts for v in ALL_VARIETIES}
         authoritative = day_ts
-    # 守门最低线：08:15 之前夜盘主力（06:30）与兜底（08:00）尚未全部到点，
-    # 不要求夜盘，只要求 last 的 15:00 日盘收盘；08:15 之后与 per 一致。
+    # 守门最低线：后端 06:15 前夜盘主力（06:30）尚未到点，
+    # 只要求 last 的 15:00 日盘收盘；06:15 之后与 per 一致。
     min_per = dict(per) if night_active else {v: day_ts for v in ALL_VARIETIES}
     return {
         "per_variety": per,
@@ -244,8 +252,10 @@ def expected_state(now=None, no_night_dates=None, holidays=None):
         "authoritative_date": last.isoformat(),
         "night_active": night_active,
         "night_suppressed": night_ready and not night_allowed,
-        "day_cutoff": "20:15",
-        "night_cutoff": "次日08:15",
+        "day_cutoff": "19:00",
+        "night_cutoff": "次日06:15",
+        "frontend_day_cutoff": "20:15",
+        "frontend_night_cutoff": "次日08:15",
         "now": now.isoformat(),
     }
 

@@ -132,7 +132,8 @@ def main() -> int:
         print("".join(f"{str(v):<{x}}" for v, x in zip(r, w)))
     extra = "（该夜无夜盘豁免，保持日盘15:00）" if expected["night_suppressed"] else ""
     print(f"\n第四遍（顶部数据截至）：{dateline_ts or '未找到'} / meta {meta_ts} / 最小应有权威 {expected['authoritative']}{extra}"
-          f" [窗口：日盘20:15 / 夜盘次日08:15] → {'OK' if p6 == 'OK' and p7 == 'OK' else 'FAIL'}")
+          f" [后端目标：日盘19:00 / 夜盘次日06:15；前端红条宽限：20:15 / 次日08:15]"
+          f" → {'OK' if p6 == 'OK' and p7 == 'OK' else 'FAIL'}")
 
     print()
     if ok:

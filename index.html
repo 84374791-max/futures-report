@@ -628,7 +628,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-29 19:34 · 自动同步</span>
+      <span class="side-tag">2026-12-29 19:51 · 自动同步</span>
     </div>
   </aside>
 
@@ -643,7 +643,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-29 15:00（日盘收盘）　|　抓取：18:12:00　|　网站刷新：2026-12-29 19:34</div>
+        <div class="date-line">数据截至：2026-12-29 15:00（日盘收盘）　|　抓取：18:12:00　|　网站刷新：2026-12-29 19:51</div>
       </div>
 
       <header class="hero" id="overview">
@@ -860,7 +860,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+406,060 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+220 元</b></div>
-          <div><span>价格时点</span><b>2026-12-29 19:34 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-29 19:51 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
@@ -1132,7 +1132,7 @@
 
     observed.forEach(section => observer.observe(section));
   </script>
-<!-- freshness-guard v6.1 · 保守窗口20:15/次日08:15 · 只用 close_ts 对齐 · 含节假日与无夜盘豁免 -->
+<!-- freshness-guard v6.1 · 前端红条宽限20:15/次日08:15（后端任务目标19:00/06:15）· 只用 close_ts 对齐 · 含节假日与无夜盘豁免 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1183,7 +1183,8 @@
     if (wd === 0 || wd === 6) return false;
     return hol.indexOf(fmtDateUTC(d)) < 0;
   }
-  // v6.1 保守权威节点：20:15 切当日日盘，次日 08:15 切昨晚夜盘；跳过周末与 holidays
+  // v6.1 前端红条宽限：20:15 切当日日盘，次日 08:15 切昨晚夜盘；跳过周末与 holidays
+  // 后端任务目标阈值（19:00 / 次日06:15）在 v6_rules.py，给守门留 15 分钟缓冲
   function expectedState(t)
   {
     var bj = new Date(t + OFFSET);
@@ -1191,7 +1192,6 @@
     var minutes = bj.getUTCHours() * 60 + bj.getUTCMinutes();
     var hol = metaList('fr-holidays');
     var noNight = metaList('fr-no-night-dates');
-    var todayStr = fmtDateUTC(new Date(Date.UTC(Y, M, D)));
     var last = null, k;
     for (k = 0; k <= 19; k++)
     {
@@ -1211,11 +1211,12 @@
     }
     if (!last) last = new Date(Date.UTC(Y, M, D));
     var lastStr = fmtDateUTC(last);
-    var isToday = (lastStr === todayStr);
     var dayTs = tsOf(lastStr, 15);
     var nightTs = tsOf(lastStr, 23);
     var nightAllowed = noNight.indexOf(lastStr) < 0;
-    var nightReady = !isToday && (minutes >= NIGHT_CUT);
+    // 跨周末/假期（today-last >= 2 天）恒为 True；仅紧邻次日清早（相差 1 天）比较 minutes >= 08:15
+    var gapDays = Math.round((Date.UTC(Y, M, D) - last.getTime()) / 86400000);
+    var nightReady = (gapDays <= 0) ? false : (gapDays >= 2 ? true : (minutes >= NIGHT_CUT));
     var nightActive = nightReady && nightAllowed;
     var per = {};
     for (var i = 0; i < ALL.length; i++)
