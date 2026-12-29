@@ -62,9 +62,11 @@ def main() -> int:
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     html = (root / "index.html").read_text(encoding="utf-8")
     cal = root / "market_calendar.json"
-    no_night = json.loads(cal.read_text(encoding="utf-8")).get("no_night_dates") or [] if cal.is_file() else []
+    cal_data = json.loads(cal.read_text(encoding="utf-8")) if cal.is_file() else {}
+    no_night = cal_data.get("no_night_dates") or []
+    holidays = cal_data.get("holidays") or []
     now = V6.parse_close_ts(args.now) if args.now else datetime.now(V6.CN_TZ)
-    expected = V6.expected_state(now, no_night)
+    expected = V6.expected_state(now, no_night, holidays)
 
     source_dates = {}
     if args.source_dates:
@@ -107,7 +109,8 @@ def main() -> int:
         if name in source_dates:
             p3 = "OK" if source_dates[name] == mf_ts[:10] else "FAIL"
         p4 = cells
-        p5 = "OK" if mf_ts == want else "FAIL"
+        # 保守窗口下允许已提前发布更新版（数据 ≥ 权威节点即通过），过期则 FAIL
+        p5 = "OK" if mf_ts >= want else "FAIL"
         if "FAIL" in (p1, p2, p3, p4, p5):
             ok = False
         rows.append((name, src_ts, mf_ts, shown, p1, p2, p3, p4, p5))
@@ -116,8 +119,8 @@ def main() -> int:
     dateline_ts = V6.parse_dateline_close_ts(html)
     mm = re.search(r'<meta name="fr-close-ts" content="([^"]*)"', html)
     meta_ts = mm.group(1) if mm else "未找到"
-    p6 = "OK" if dateline_ts == expected["authoritative"] else "FAIL"
-    p7 = "OK" if meta_ts == expected["authoritative"] else "FAIL"
+    p6 = "OK" if dateline_ts >= expected["authoritative"] else "FAIL"
+    p7 = "OK" if meta_ts >= expected["authoritative"] else "FAIL"
     if "FAIL" in (p6, p7):
         ok = False
 
@@ -127,9 +130,9 @@ def main() -> int:
     print("-" * 112)
     for r in rows:
         print("".join(f"{str(v):<{x}}" for v, x in zip(r, w)))
-    extra = "（节假日前夜无夜盘豁免，保持日盘15:00）" if expected["night_suppressed"] else ""
-    print(f"\n第四遍（顶部数据截至）：{dateline_ts or '未找到'} / meta {meta_ts} / 应有权威 {expected['authoritative']}{extra}"
-          f" → {'OK' if p6 == 'OK' and p7 == 'OK' else 'FAIL'}")
+    extra = "（该夜无夜盘豁免，保持日盘15:00）" if expected["night_suppressed"] else ""
+    print(f"\n第四遍（顶部数据截至）：{dateline_ts or '未找到'} / meta {meta_ts} / 最小应有权威 {expected['authoritative']}{extra}"
+          f" [窗口：日盘20:15 / 夜盘次日08:15] → {'OK' if p6 == 'OK' and p7 == 'OK' else 'FAIL'}")
 
     print()
     if ok:

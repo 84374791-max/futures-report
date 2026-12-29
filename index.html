@@ -628,7 +628,7 @@
         <strong>本期覆盖</strong> 6 个品种<br />
         <strong>更新频率</strong> 自动定时任务
       </div>
-      <span class="side-tag">2026-12-29 18:20 · 自动同步</span>
+      <span class="side-tag">2026-12-29 19:34 · 自动同步</span>
     </div>
   </aside>
 
@@ -643,7 +643,7 @@
 
       <div class="utility-row">
         <div class="eyebrow">FUTURES RESEARCH / DAILY BRIEF</div>
-        <div class="date-line">数据截至：2026-12-29 15:00（日盘收盘）　|　抓取：18:12:00　|　网站刷新：2026-12-29 18:20</div>
+        <div class="date-line">数据截至：2026-12-29 15:00（日盘收盘）　|　抓取：18:12:00　|　网站刷新：2026-12-29 19:34</div>
       </div>
 
       <header class="hero" id="overview">
@@ -860,7 +860,7 @@
           <div><span>持仓笔数</span><b>3 笔</b></div>
           <div><span>持仓名义</span><b>+406,060 元</b></div>
           <div class="profit"><span>合计浮动盈亏</span><b>+220 元</b></div>
-          <div><span>价格时点</span><b>2026-12-29 18:20 盘中实时</b></div>
+          <div><span>价格时点</span><b>2026-12-29 19:34 盘中实时</b></div>
         </div>
         <article class="pf-card bear">
           <div class="pf-head">
@@ -1132,12 +1132,13 @@
 
     observed.forEach(section => observer.observe(section));
   </script>
-<!-- freshness-guard v6 · 只用 close_ts 对齐；夜盘23:00与日盘15:00主键拆分；含节假日前夜无夜盘豁免 -->
+<!-- freshness-guard v6.1 · 保守窗口20:15/次日08:15 · 只用 close_ts 对齐 · 含节假日与无夜盘豁免 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="fr-close-ts" content="2026-12-29T15:00:00+08:00">
-<meta name="fr-no-night-dates" content="">
+<meta name="fr-no-night-dates" content="2026-12-31">
+<meta name="fr-holidays" content="2027-01-01">
 <script>
 (function ()
 {
@@ -1147,6 +1148,8 @@
   var NIGHT_VARIETIES = ['焦煤', '棕榈油', '沥青', '螺纹钢'];
   var DAY_ONLY = ['生猪', '鸡蛋'];
   var ALL = NIGHT_VARIETIES.concat(DAY_ONLY);
+  var DAY_CUT = 20 * 60 + 15;    // 20:15 起要求当日 15:00 日盘收盘
+  var NIGHT_CUT = 8 * 60 + 15;   // 次日 08:15 起要求昨晚 23:00 夜盘收盘
 
   function pageText()
   {
@@ -1168,43 +1171,61 @@
   {
     return dateStr + 'T' + p2(hh) + ':00:00+08:00';
   }
-  function noNightDates()
+  function metaList(name)
   {
-    var m = document.querySelector('meta[name="fr-no-night-dates"]');
+    var m = document.querySelector('meta[name="' + name + '"]');
     var raw = m ? (m.getAttribute('content') || '') : '';
-    return raw ? raw.split(',') : [];
+    return raw ? raw.split(',').filter(function (x) { return !!x; }) : [];
   }
-  // v6 权威节点：只按 close_ts 对齐（北京时间 15:25 / 23:12 两道窗口）
+  function isTrading(d, hol)
+  {
+    var wd = d.getUTCDay();
+    if (wd === 0 || wd === 6) return false;
+    return hol.indexOf(fmtDateUTC(d)) < 0;
+  }
+  // v6.1 保守权威节点：20:15 切当日日盘，次日 08:15 切昨晚夜盘；跳过周末与 holidays
   function expectedState(t)
   {
     var bj = new Date(t + OFFSET);
     var Y = bj.getUTCFullYear(), M = bj.getUTCMonth(), D = bj.getUTCDate();
     var minutes = bj.getUTCHours() * 60 + bj.getUTCMinutes();
-    var last = null;
-    for (var k = 0; k <= 11; k++)
+    var hol = metaList('fr-holidays');
+    var noNight = metaList('fr-no-night-dates');
+    var todayStr = fmtDateUTC(new Date(Date.UTC(Y, M, D)));
+    var last = null, k;
+    for (k = 0; k <= 19; k++)
     {
       var d = new Date(Date.UTC(Y, M, D - k));
-      var wd = d.getUTCDay();
-      if (wd === 0 || wd === 6) continue;
-      if (k === 0 && minutes < 15 * 60 + 25) continue;
+      if (!isTrading(d, hol)) continue;
+      if (k === 0 && minutes < DAY_CUT) continue;
       last = d;
       break;
     }
+    if (!last)
+    {
+      for (k = 1; k <= 19; k++)
+      {
+        var d2 = new Date(Date.UTC(Y, M, D - k));
+        if (isTrading(d2, hol)) { last = d2; break; }
+      }
+    }
     if (!last) last = new Date(Date.UTC(Y, M, D));
     var lastStr = fmtDateUTC(last);
+    var isToday = (lastStr === todayStr);
     var dayTs = tsOf(lastStr, 15);
-    var nightReady = (k === 0 && minutes >= 23 * 60 + 12) || (k > 0);
-    var nightAllowed = noNightDates().indexOf(lastStr) < 0;
+    var nightTs = tsOf(lastStr, 23);
+    var nightAllowed = noNight.indexOf(lastStr) < 0;
+    var nightReady = !isToday && (minutes >= NIGHT_CUT);
     var nightActive = nightReady && nightAllowed;
     var per = {};
     for (var i = 0; i < ALL.length; i++)
     {
       per[ALL[i]] = (nightActive && NIGHT_VARIETIES.indexOf(ALL[i]) >= 0)
-        ? tsOf(lastStr, 23) : dayTs;
+        ? nightTs : dayTs;
     }
     return {
       per: per,
-      authoritative: nightActive ? tsOf(lastStr, 23) : dayTs,
+      authoritative: nightActive ? nightTs : dayTs,
       date: lastStr,
       nightActive: nightActive,
       nightSuppressed: nightReady && !nightAllowed
@@ -1242,9 +1263,9 @@
       + 'background:#b42318;color:#fff;padding:10px 14px;font-size:14px;line-height:1.6;'
       + 'box-shadow:0 2px 12px rgba(0,0,0,.25);text-align:center;font-family:inherit';
     var msg = '数据未更新到最新收盘节点：当前页面发布于 ' + (localStamp ? fmt(localStamp) : '未知')
-      + (asof ? '，数据截至 ' + asof : '') + '。按 v6 close_ts 口径，'
+      + (asof ? '，数据截至 ' + asof : '') + '。按 v6.1 保守窗口（20:15 / 次日08:15）与 close_ts 口径，'
       + exp.authoritative + ' 的收盘确认版应已发布'
-      + (exp.nightSuppressed ? '（今晚无夜盘，豁免夜盘要求，保持日盘15:00）' : '')
+      + (exp.nightSuppressed ? '（该夜无夜盘，豁免夜盘要求，保持日盘15:00）' : '')
       + '。已自动尝试绕过缓存重载，仍是旧版，说明收盘版自动发布任务未执行或失败。'
       + '（若今日为休市日可忽略）';
     bar.appendChild(document.createTextNode(msg));

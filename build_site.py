@@ -712,12 +712,16 @@ def build(manifest_path: Path, outdir: Path, template_path: Path, skip_pdf: bool
     last_update_text = f"{now.month}月{now.day}日 {now:%H:%M}"
     authoritative_close_ts = ""
     no_night_dates = []
+    holidays = []
     cal_path = Path(__file__).resolve().parent / "market_calendar.json"
     if cal_path.is_file():
         try:
-            no_night_dates = json.loads(cal_path.read_text(encoding="utf-8")).get("no_night_dates") or []
+            cal_data = json.loads(cal_path.read_text(encoding="utf-8"))
+            no_night_dates = cal_data.get("no_night_dates") or []
+            holidays = cal_data.get("holidays") or []
         except Exception:
             no_night_dates = []
+            holidays = []
     if latest:
         # v6：严格按 close_ts 取最新权威收盘节点，不再混用「自然日 vs 归属交易日」。
         newest = max(latest.values(), key=lambda e: (V6.derive_fields(e).get("close_ts") or "",
@@ -756,6 +760,7 @@ def build(manifest_path: Path, outdir: Path, template_path: Path, skip_pdf: bool
         "{{DATE_LINE}}": esc(date_line),
         "{{AUTHORITATIVE_CLOSE_TS}}": esc(authoritative_close_ts),
         "{{NO_NIGHT_DATES}}": esc(",".join(sorted(set(no_night_dates)))),
+        "{{HOLIDAYS}}": esc(",".join(sorted(set(holidays)))),
         "{{PRINT_DATE}}": esc(print_date),
         "{{TITLE_MAIN}}": esc(main_title),
         "{{TITLE_ACCENT}}": esc(accent_title),
