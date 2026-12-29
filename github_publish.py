@@ -221,6 +221,8 @@ def main():
     if (LOCAL / "methodology").is_dir():
         shutil.copytree(LOCAL / "methodology", CLONE / "methodology")
     (CLONE / ".gitignore").write_text(GITIGNORE, encoding="utf-8")
+    # GitHub Pages 默认启用 Jekyll 会忽略 _ 开头的目录；加 .nojekyll 让 _pipeline/ 可直接访问
+    (CLONE / ".nojekyll").write_text("", encoding="utf-8")
     (CLONE / "README.md").write_text(
         "# 期货研究报告网站（GitHub Pages 固定入口）\n\n"
         f"固定地址：https://{OWNER}.github.io/{REPO}/\n\n"
