@@ -1,0 +1,5 @@
+{
+  "no_night_dates": [],
+  "updated_at": "2026-12-29T18:20:00+08:00",
+  "note": "no_night_dates 记录经新浪21:00+分钟线核实无夜盘成交的自然日（节假日前夜豁免）；由 wait_for_close_data.py 自动维护。"
+}

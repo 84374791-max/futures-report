@@ -1,0 +1,8 @@
+# 严禁提交任何凭据
+github_pat.txt
+github_pat.env
+*.pat
+*.cnf
+__pycache__/
+*.pyc
+.DS_Store

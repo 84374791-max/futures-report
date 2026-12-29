@@ -2,5 +2,6 @@
 
 固定地址：https://84374791-max.github.io/futures-report/
 
-由 WorkBuddy 刷新任务自动维护：首页 index.html、同源 PDF、六品种完整报告。
+v6 自包含源：首页 index.html、同源 PDF、六品种报告、双份 manifest、_pipeline/ 脱敏脚本与 methodology/。
+manifest 主键 (name, natural_date, session)，按 close_ts 对齐最新收盘节点。
 数据仅供参考，不构成投资建议。

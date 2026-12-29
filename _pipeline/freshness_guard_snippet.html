@@ -1,0 +1,190 @@
+<!-- freshness-guard v6 · 只用 close_ts 对齐；夜盘23:00与日盘15:00主键拆分；含节假日前夜无夜盘豁免 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="fr-close-ts" content="{{AUTHORITATIVE_CLOSE_TS}}">
+<meta name="fr-no-night-dates" content="{{NO_NIGHT_DATES}}">
+<script>
+(function ()
+{
+  var KEY = 'fr_guard_' + location.pathname;
+  var OFFSET = 8 * 3600 * 1000;
+  var nowMs = Date.now();
+  var NIGHT_VARIETIES = ['焦煤', '棕榈油', '沥青', '螺纹钢'];
+  var DAY_ONLY = ['生猪', '鸡蛋'];
+  var ALL = NIGHT_VARIETIES.concat(DAY_ONLY);
+
+  function pageText()
+  {
+    return (document.body && (document.body.innerText || document.body.textContent)) || '';
+  }
+  function parseStamp(text, label)
+  {
+    var re = new RegExp(label + '[\\uff1a:]\\s*(\\d{4})-(\\d{2})-(\\d{2})\\s*(\\d{2}):(\\d{2})');
+    var m = text.match(re);
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5]);
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDateUTC(d)
+  {
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
+  function tsOf(dateStr, hh)
+  {
+    return dateStr + 'T' + p2(hh) + ':00:00+08:00';
+  }
+  function noNightDates()
+  {
+    var m = document.querySelector('meta[name="fr-no-night-dates"]');
+    var raw = m ? (m.getAttribute('content') || '') : '';
+    return raw ? raw.split(',') : [];
+  }
+  // v6 权威节点：只按 close_ts 对齐（北京时间 15:25 / 23:12 两道窗口）
+  function expectedState(t)
+  {
+    var bj = new Date(t + OFFSET);
+    var Y = bj.getUTCFullYear(), M = bj.getUTCMonth(), D = bj.getUTCDate();
+    var minutes = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+    var last = null;
+    for (var k = 0; k <= 11; k++)
+    {
+      var d = new Date(Date.UTC(Y, M, D - k));
+      var wd = d.getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      if (k === 0 && minutes < 15 * 60 + 25) continue;
+      last = d;
+      break;
+    }
+    if (!last) last = new Date(Date.UTC(Y, M, D));
+    var lastStr = fmtDateUTC(last);
+    var dayTs = tsOf(lastStr, 15);
+    var nightReady = (k === 0 && minutes >= 23 * 60 + 12) || (k > 0);
+    var nightAllowed = noNightDates().indexOf(lastStr) < 0;
+    var nightActive = nightReady && nightAllowed;
+    var per = {};
+    for (var i = 0; i < ALL.length; i++)
+    {
+      per[ALL[i]] = (nightActive && NIGHT_VARIETIES.indexOf(ALL[i]) >= 0)
+        ? tsOf(lastStr, 23) : dayTs;
+    }
+    return {
+      per: per,
+      authoritative: nightActive ? tsOf(lastStr, 23) : dayTs,
+      date: lastStr,
+      nightActive: nightActive,
+      nightSuppressed: nightReady && !nightAllowed
+    };
+  }
+  function cardCloseTs()
+  {
+    var out = {};
+    var cards = document.querySelectorAll('article.variety[data-close-ts]');
+    for (var i = 0; i < cards.length; i++)
+    {
+      var h = cards[i].querySelector('h3');
+      var name = h ? (h.textContent || '').trim() : '';
+      if (name) out[name] = cards[i].getAttribute('data-close-ts') || '';
+    }
+    return out;
+  }
+  function fmt(ms)
+  {
+    var d = new Date(ms + OFFSET);
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate())
+      + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
+  }
+  function reloadFresh()
+  {
+    location.replace(location.pathname + '?t=' + Date.now());
+  }
+  function showBanner(localStamp, asof, exp)
+  {
+    if (document.getElementById('frGuardBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'frGuardBanner';
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;'
+      + 'background:#b42318;color:#fff;padding:10px 14px;font-size:14px;line-height:1.6;'
+      + 'box-shadow:0 2px 12px rgba(0,0,0,.25);text-align:center;font-family:inherit';
+    var msg = '数据未更新到最新收盘节点：当前页面发布于 ' + (localStamp ? fmt(localStamp) : '未知')
+      + (asof ? '，数据截至 ' + asof : '') + '。按 v6 close_ts 口径，'
+      + exp.authoritative + ' 的收盘确认版应已发布'
+      + (exp.nightSuppressed ? '（今晚无夜盘，豁免夜盘要求，保持日盘15:00）' : '')
+      + '。已自动尝试绕过缓存重载，仍是旧版，说明收盘版自动发布任务未执行或失败。'
+      + '（若今日为休市日可忽略）';
+    bar.appendChild(document.createTextNode(msg));
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '重试';
+    btn.style.cssText = 'margin-left:10px;background:#fff;color:#b42318;border:0;'
+      + 'border-radius:4px;padding:2px 10px;cursor:pointer;font-size:13px';
+    btn.onclick = function ()
+    {
+      try { sessionStorage.removeItem(KEY); } catch (e) {}
+      reloadFresh();
+    };
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
+  }
+  function checkLocal()
+  {
+    var txt = pageText();
+    var localStamp = parseStamp(txt, '网站刷新');
+    var exp = expectedState(nowMs);
+    var cards = cardCloseTs();
+    var stale = false;
+    for (var i = 0; i < ALL.length; i++)
+    {
+      var name = ALL[i];
+      var got = cards[name] || '';
+      var want = exp.per[name];
+      if (!got || got < want) { stale = true; break; }
+    }
+    var meta = document.querySelector('meta[name="fr-close-ts"]');
+    var metaTs = meta ? (meta.getAttribute('content') || '') : '';
+    if (metaTs && metaTs < exp.authoritative) stale = true;
+    if (!stale) return;
+    try
+    {
+      if (!sessionStorage.getItem(KEY))
+      {
+        sessionStorage.setItem(KEY, '1');
+        reloadFresh();
+        return;
+      }
+    }
+    catch (e) { /* 隐私模式下 sessionStorage 不可用，直接告警 */ }
+    var asofStr = /数据截至[\uff1a:]\s*(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)/.exec(txt);
+    showBanner(localStamp, asofStr ? asofStr[1] : '', exp);
+  }
+  function probeOrigin()
+  {
+    if (!window.fetch) { checkLocal(); return; }
+    var localStamp = parseStamp(pageText(), '网站刷新');
+    fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html)
+      {
+        if (!html) { checkLocal(); return; }
+        var remoteStamp = parseStamp(html.replace(/<[^>]*>/g, ' '), '网站刷新');
+        if (remoteStamp && (!localStamp || remoteStamp > localStamp))
+        {
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          reloadFresh();
+          return;
+        }
+        checkLocal();
+      })
+      .catch(function () { checkLocal(); });
+  }
+  if (document.readyState === 'loading')
+  {
+    document.addEventListener('DOMContentLoaded', probeOrigin);
+  }
+  else
+  {
+    probeOrigin();
+  }
+})();
+</script>
