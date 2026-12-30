@@ -39,8 +39,9 @@ HQ_API = 'https://hq.sinajs.cn/list=' + ','.join('nf_' + s for s in CONTRACTS)
 
 def fetch_text(url, timeout=15):
     req = urllib.request.Request(url, headers={
-        'Referer': 'https://finance.sina.com.cn',
-        'User-Agent': 'Mozilla/5.0',
+        'Referer': 'https://finance.sina.com.cn/',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': '*/*',
     })
     return urllib.request.urlopen(req, timeout=timeout).read().decode('gbk', 'ignore')
 
@@ -55,7 +56,7 @@ def parse_hq():
     txt = fetch_text(HQ_API)
     out = {}
     for line in txt.strip().split('\n'):
-        m = re.search(r'hq_str_nf_([A-Z]{2}\d{4})="([^"]*)"', line)
+        m = re.search(r'hq_str_nf_([A-Z]{1,2}\d{4})="([^"]*)"', line)
         if not m:
             continue
         sym, body = m.group(1), m.group(2).split(',')
